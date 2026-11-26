@@ -1,11 +1,11 @@
 #!/bin/bash
 # Chạy bằng cron trên VPS (user deploy), mỗi 10 phút:
-#   */10 * * * * /home/deploy/vhn-repo/vps/tu-keo.sh >> /home/deploy/vhn-tu-keo.log 2>&1
+#   */10 * * * * $HOME/vhn-repo/vps/tu-keo.sh >> $HOME/vhn-tu-keo.log 2>&1
 # Kéo bản mới từ GitHub, kiểm tra an toàn, rồi đồng bộ dist/ vào webroot. Không có bản mới thì không làm gì.
 set -euo pipefail
-REPO=/home/deploy/vhn-repo
+REPO="$HOME/vhn-repo"
 WEB=/home/webdata/voucherhighlands.com.vn
-BK=/home/deploy/vhn-backup
+BK="$HOME/vhn-backup"
 LOCK=/tmp/vhn-tu-keo.lock
 exec 9>"$LOCK"; flock -n 9 || exit 0
 cd "$REPO"
