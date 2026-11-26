@@ -1,0 +1,346 @@
+{
+ "site": {
+  "domain": "https://voucherhighlands.com.vn",
+  "name": "Voucher Highlands Hôm Nay",
+  "allow_index": true,
+  "aff_url": "https://shorten.asia/Wrdb63MD",
+  "fb_page": "https://web.facebook.com/profile.php?id=61585818105377",
+  "ga4": "G-V3J8L7J8JZ"
+ },
+ "today": "26/11/2026",
+ "checked": "21/11/2026",
+ "month": "11/2026",
+ "expires": "30/11/2026",
+ "vouchers": [
+  {
+   "id": "65k",
+   "badge": "-65K",
+   "title": "Giảm 65K cho hóa đơn từ 249K",
+   "min": 249000,
+   "off": 65000,
+   "note": "Lời nhất tính theo phần trăm, hợp nhóm 4 người.",
+   "img": "/img/voucher-highlands-giam-65k-249k.webp",
+   "short": "Giảm 65K",
+   "cond": "Đơn từ 249K",
+   "best": true
+  },
+  {
+   "id": "50k",
+   "badge": "-50K",
+   "title": "Giảm 50K cho hóa đơn từ 199K",
+   "min": 199000,
+   "off": 50000,
+   "note": "Nhóm 3 người gọi 3 ly cỡ lớn là gần đủ ngưỡng.",
+   "img": "/img/voucher-highlands-giam-50k-199k.webp",
+   "short": "Giảm 50K",
+   "cond": "Đơn từ 199K"
+  },
+  {
+   "id": "40k",
+   "badge": "-40K",
+   "title": "Giảm 40K cho hóa đơn từ 169K",
+   "min": 169000,
+   "off": 40000,
+   "note": "Hợp 3 ly trà cỡ L.",
+   "img": "/img/voucher-highlands-giam-40k-169k.webp",
+   "short": "Giảm 40K",
+   "cond": "Đơn từ 169K"
+  },
+  {
+   "id": "30k",
+   "badge": "-30K",
+   "title": "Giảm 30K cho hóa đơn từ 135K",
+   "min": 135000,
+   "off": 30000,
+   "note": "Đi 2 người, 2 ly Freeze cỡ L là đủ.",
+   "img": "/img/voucher-highlands-giam-30k-135k.webp",
+   "short": "Giảm 30K",
+   "cond": "Đơn từ 135K"
+  },
+  {
+   "id": "2t1",
+   "badge": "2+1",
+   "title": "Mua 2 Trà, Freeze hoặc MatchaĐI cỡ L, tặng 1 PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S",
+   "min": 0,
+   "off": 0,
+   "note": "Ly tặng là cỡ S, chọn 1 trong 3 món cà phê.",
+   "img": "/img/voucher-highlands-mua-2-tang-1.webp",
+   "short": "Mua 2 tặng 1",
+   "cond": "Trà/Freeze/MatchaĐI L"
+  },
+  {
+   "id": "20pt",
+   "badge": "-20%",
+   "title": "Giảm đến 20% cho hóa đơn từ 500K",
+   "min": 500000,
+   "off": 0,
+   "note": "Cho đơn họp nhóm. Nhiều nguồn ghi chỉ dùng 14h–17h, xem điều kiện trong Zalo trước khi gọi.",
+   "img": "/img/voucher-highlands-giam-20-500k.webp",
+   "short": "Giảm 20%",
+   "cond": "Đơn từ 500K"
+  }
+ ],
+ "menu_checked": "09/11/2026",
+ "menu": [
+  {
+   "group": "Cà phê phin",
+   "items": [
+    [
+     "Phin Sữa Đá",
+     29,
+     39,
+     45
+    ],
+    [
+     "Phin Đen Đá",
+     29,
+     35,
+     39
+    ],
+    [
+     "Bạc Xỉu Đá",
+     29,
+     39,
+     45
+    ]
+   ]
+  },
+  {
+   "group": "PhinĐI",
+   "items": [
+    [
+     "PhinĐI Kem Sữa",
+     45,
+     49,
+     55
+    ],
+    [
+     "PhinĐI Hạnh Nhân",
+     45,
+     49,
+     55
+    ],
+    [
+     "PhinĐI Choco",
+     45,
+     49,
+     55
+    ],
+    [
+     "PhinĐI Kem Sữa Yến Mạch",
+     45,
+     49,
+     55
+    ]
+   ]
+  },
+  {
+   "group": "Cà phê máy",
+   "items": [
+    [
+     "Espresso",
+     45,
+     49,
+     55
+    ],
+    [
+     "Americano",
+     45,
+     49,
+     55
+    ],
+    [
+     "Americano Đào",
+     null,
+     55,
+     59
+    ],
+    [
+     "Cappuccino",
+     55,
+     59,
+     65
+    ],
+    [
+     "Latte",
+     55,
+     59,
+     65
+    ]
+   ]
+  },
+  {
+   "group": "Trà",
+   "items": [
+    [
+     "Trà Thạch Đào",
+     45,
+     55,
+     65
+    ],
+    [
+     "Trà Thanh Đào",
+     45,
+     55,
+     65
+    ],
+    [
+     "Trà Thạch Vải",
+     45,
+     55,
+     65
+    ],
+    [
+     "Trà Sen Vàng",
+     45,
+     55,
+     65
+    ],
+    [
+     "Trà Xanh Đậu Đỏ",
+     45,
+     55,
+     65
+    ],
+    [
+     "Trà Sen Vàng Cốm Non",
+     null,
+     55,
+     65
+    ]
+   ]
+  },
+  {
+   "group": "MatchaĐI",
+   "items": [
+    [
+     "MatchaĐI Latte",
+     59,
+     65,
+     69
+    ],
+    [
+     "MatchaĐI Latte Dâu Tây",
+     59,
+     65,
+     69
+    ],
+    [
+     "MatchaĐI Dừa Mây",
+     null,
+     69,
+     75
+    ]
+   ]
+  },
+  {
+   "group": "Freeze",
+   "items": [
+    [
+     "Freeze Trà Xanh",
+     55,
+     65,
+     69
+    ],
+    [
+     "Cookies & Cream",
+     55,
+     65,
+     69
+    ],
+    [
+     "Freeze Sô-cô-la",
+     55,
+     65,
+     69
+    ]
+   ]
+  },
+  {
+   "group": "Đồ uống khác",
+   "items": [
+    [
+     "Chanh Đá Xay",
+     39,
+     49,
+     55
+    ],
+    [
+     "Chanh Đá Viên",
+     null,
+     49,
+     null
+    ],
+    [
+     "Chanh Dây Đá Viên",
+     null,
+     49,
+     null
+    ],
+    [
+     "Sô-cô-la Đá/Nóng",
+     null,
+     59,
+     null
+    ],
+    [
+     "Sữa Tươi Nóng",
+     null,
+     49,
+     null
+    ]
+   ]
+  }
+ ],
+ "cakes": [
+  [
+   "Bánh Mì Que Chấm Sữa",
+   14
+  ],
+  [
+   "Bánh Mì Que Pate",
+   19
+  ],
+  [
+   "Bánh Mì Que Gà Phô Mai",
+   19
+  ],
+  [
+   "Croissant",
+   29
+  ],
+  [
+   "Bánh Chuối",
+   29
+  ],
+  [
+   "Bánh Su Kem",
+   29
+  ],
+  [
+   "Flan hũ",
+   29
+  ],
+  [
+   "Mousse Cacao",
+   35
+  ],
+  [
+   "Bánh Phô Mai Trà Xanh",
+   35
+  ],
+  [
+   "Bánh Phô Mai Chanh Dây",
+   35
+  ],
+  [
+   "Tiramisu",
+   39
+  ],
+  [
+   "Bánh Kem Tiramisu",
+   45
+  ]
+ ],
+ "expires_iso": "2026-11-30"
+}
