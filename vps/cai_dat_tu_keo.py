@@ -4,7 +4,7 @@
 
 Làm gì: SSH vào VPS bằng user deploy (mật khẩu đọc từ %USERPROFILE%\\.highland-voucher\\credentials, không in ra),
 cài git/rsync nếu thiếu, clone repo công khai vào ~/vhn-repo, thêm 1 dòng cron chạy vps/tu-keo.sh mỗi 10 phút.
-Không đụng nginx, không đụng site khác, không đổi file đang chạy (lần chạy đầu repo == site nên không đồng bộ gì).
+Không đụng nginx, không đụng site khác. Lần chạy thử đầu tiên sẽ đồng bộ bản trên GitHub (giống bản đang chạy) và sao lưu bản cũ vào ~/vhn-backup.
 Gỡ: crontab -e xoá dòng tu-keo.sh.
 """
 import os, shlex, paramiko
