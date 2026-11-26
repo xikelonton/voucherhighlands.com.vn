@@ -10,21 +10,25 @@ LOCK=/tmp/vhn-tu-keo.lock
 exec 9>"$LOCK"; flock -n 9 || exit 0
 cd "$REPO"
 git fetch -q --depth 1 origin main
-OLD=$(git rev-parse HEAD); NEW=$(git rev-parse origin/main)
+NEW=$(git rev-parse origin/main)
+OLD=$(cat "$HOME/vhn-da-deploy" 2>/dev/null || echo none)
 [ "$OLD" = "$NEW" ] && exit 0
+[ "$(cat "$HOME/vhn-loi" 2>/dev/null)" = "$NEW" ] && exit 0   # bản này đã lỗi, chờ commit mới
 git reset -q --hard origin/main
+fail(){ echo "$(date '+%F %T') DUNG: $1 ($NEW). Site giu ban cu."; echo "$NEW" > "$HOME/vhn-loi"; exit 1; }
 D="$REPO/dist"
 # Kiểm tra trước khi đưa lên: thiếu thứ gì thì dừng, site giữ nguyên.
 for f in index.html sitemap.xml robots.txt llms.txt favicon.svg google58b44dbf1d9fee00.html; do
-  [ -s "$D/$f" ] || { echo "$(date '+%F %T') DUNG: thieu $f ($NEW)"; git reset -q --hard "$OLD"; exit 1; }
+  [ -s "$D/$f" ] || fail "thieu $f"
 done
-grep -q 'noindex' "$D/index.html" && { echo "$(date '+%F %T') DUNG: index.html co noindex ($NEW)"; git reset -q --hard "$OLD"; exit 1; }
-grep -q 'shorten.asia' "$D/index.html" || { echo "$(date '+%F %T') DUNG: mat link Lay ma ($NEW)"; git reset -q --hard "$OLD"; exit 1; }
-N=$(find "$D" -name index.html | wc -l); [ "$N" -ge 6 ] || { echo "$(date '+%F %T') DUNG: chi co $N trang ($NEW)"; git reset -q --hard "$OLD"; exit 1; }
+grep -q 'noindex' "$D/index.html" && fail "index.html co noindex"
+grep -q 'shorten.asia' "$D/index.html" || fail "mat link Lay ma"
+N=$(find "$D" -name index.html | wc -l); [ "$N" -ge 6 ] || fail "chi co $N trang"
 # Sao lưu bản đang chạy (giữ 14 bản gần nhất) rồi đồng bộ.
 mkdir -p "$BK"; TS=$(date +%Y%m%d-%H%M%S)
 tar czf "$BK/site-$TS.tgz" -C "$WEB" .
 ls -1t "$BK"/site-*.tgz | tail -n +15 | xargs -r rm -f
 rsync -a --delete --exclude 'google58b44dbf1d9fee00.html' "$D/" "$WEB/"
 cp "$D/google58b44dbf1d9fee00.html" "$WEB/"
+echo "$NEW" > "$HOME/vhn-da-deploy"
 echo "$(date '+%F %T') OK $OLD -> $NEW, backup $BK/site-$TS.tgz"
