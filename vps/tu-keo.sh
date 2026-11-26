@@ -4,7 +4,7 @@
 # Kéo bản mới từ GitHub, kiểm tra an toàn, rồi đồng bộ dist/ vào webroot. Không có bản mới thì không làm gì.
 set -euo pipefail
 REPO="$HOME/vhn-repo"
-WEB=/home/webdata/voucherhighlands.com.vn
+WEB="${VHN_WEB:-/home/webdata/voucherhighlands.com.vn}"
 BK="$HOME/vhn-backup"
 LOCK=/tmp/vhn-tu-keo.lock
 exec 9>"$LOCK"; flock -n 9 || exit 0
