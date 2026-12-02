@@ -81,7 +81,7 @@ h1{font-size:26px;line-height:1.25;margin:22px 0 6px}h2{font-size:20px;margin:30
 .btn{display:inline-block;margin-top:6px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:8px;font-size:14px}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;margin:8px 0}
 th,td{border:1px solid var(--line);padding:7px 8px;text-align:left}th{background:#f3e9e1}
-.tbl{overflow-x:auto}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.tbl{overflow-x:auto}.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.toc a{color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.9em;text-decoration:none}h2[id]{scroll-margin-top:110px}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
 summary{font-weight:700;cursor:pointer}.src{font-size:13px;color:var(--mute);margin-top:26px}
 footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 """
@@ -284,21 +284,52 @@ def build():
                       ("Mua 2 tặng 1 có dùng chung mã giảm tiền được không?", "Không, mỗi hóa đơn chỉ 1 mã.")], "Mua 1 tặng 1", False,
                      f"Tháng {month} Highlands chưa có mã Mua 1 tặng 1. Đang có mã Mua 2 tặng 1: mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L, tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S. Mã miễn phí trong Zalo mini app Highlands, hạn {D['expires']}, dùng tại quầy, mỗi hóa đơn 1 mã."))
     # 4. Menu
-    tabs = ""
+    def slugify(t):
+        import unicodedata, re as _re
+        t = unicodedata.normalize("NFD", t.replace("Đ", "D").replace("đ", "d"))
+        t = "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
+        return _re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    tabs, toc, quick, sections = "", "", "", []
     for g in D["menu"]:
+        gid = slugify(g["group"])
         r = "".join(f"<tr><td>{E(n)}</td><td>{k(s)}</td><td>{k(m)}</td><td>{k(l)}</td></tr>" for n, s, m, l in g["items"])
-        tabs += f"<h2>{E(g['group'])}</h2><div class='tbl'><table><tr><th>Món</th><th>S</th><th>M</th><th>L</th></tr>{r}</table></div>"
+        tabs += f"<h2 id='{gid}'>{E(g['group'])} Highlands</h2><div class='tbl'><table><tr><th>Món</th><th>S</th><th>M</th><th>L</th></tr>{r}</table></div>"
+        toc += f'<a href="#{gid}">{E(g["group"])}</a>'
+        ps = [x for it in g["items"] for x in it[1:] if x]
+        quick += f"<tr><td><a href='#{gid}'>{E(g['group'])}</a></td><td>{len(g['items'])}</td><td>{min(ps)}K – {max(ps)}K</td></tr>"
+        sections.append({"@type": "MenuSection", "name": g["group"], "hasMenuItem": [
+            {"@type": "MenuItem", "name": n, "offers": [
+                {"@type": "Offer", "name": f"Cỡ {sz}", "price": v * 1000, "priceCurrency": "VND"}
+                for sz, v in (("S", s), ("M", m), ("L", l)) if v]} for n, s, m, l in g["items"]]})
+    cp = [c[1] for c in D["cakes"]]
+    quick += f"<tr><td><a href='#banh'>Bánh</a></td><td>{len(cp)}</td><td>{min(cp)}K – {max(cp)}K</td></tr>"
+    toc += '<a href="#banh">Bánh</a><a href="#goi-gi-cho-re">Gọi gì cho rẻ</a>'
+    sections.append({"@type": "MenuSection", "name": "Bánh", "hasMenuItem": [
+        {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": p * 1000, "priceCurrency": "VND"}} for n, p in D["cakes"]]})
+    menu_ld = {"@type": "Menu", "@id": S["domain"] + "/menu-highlands-coffee/#menu", "name": f"Menu Highlands Coffee {month}",
+               "inLanguage": "vi", "description": f"Giá đồ uống và bánh Highlands Coffee tại quầy, kiểm {D['menu_checked']} trên order.highlandscoffee.com.vn",
+               "hasMenuSection": sections}
+    nitems = sum(len(g["items"]) for g in D["menu"])
     cr = "".join(f"<tr><td>{E(n)}</td><td>{p}K</td></tr>" for n, p in D["cakes"])
     body = f"""<span class="stamp">Giá kiểm {D['menu_checked']} trên order.highlandscoffee.com.vn</span>
 <div class="tldr">Menu Highlands Coffee {month}: cà phê phin rẻ nhất 29K (cỡ S), PhinĐI 45–55K, trà 45–65K, Freeze 55–69K, MatchaĐI 59–75K, bánh từ 14K. Giá tại quầy, có thể chênh nhẹ ở sân bay và khu du lịch.</div>
-{tabs}<h2>Bánh</h2><div class="tbl"><table><tr><th>Bánh</th><th>Giá</th></tr>{cr}</table></div>
-<h2>Gọi gì cho rẻ</h2><ul><li>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</li><li>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</li><li>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>.</li></ul>
+<div class="toc" role="navigation" aria-label="Mục lục menu">{toc}</div>
+<h2 id="tom-tat">Giá Highlands theo nhóm món</h2><div class="tbl"><table><tr><th>Nhóm</th><th>Số món</th><th>Giá</th></tr>{quick}</table></div>
+<p>Bảng dưới có {nitems} đồ uống và {len(cp)} loại bánh. Mỗi đồ uống ghi giá cỡ S, M, L; dấu – là cỡ đó không bán. Cỡ lớn hơn thường đắt thêm 4K – 10K.</p>
+{tabs}<h2 id="banh">Bánh Highlands</h2><div class="tbl"><table><tr><th>Bánh</th><th>Giá</th></tr>{cr}</table></div>
+<h2 id="goi-gi-cho-re">Gọi gì cho rẻ</h2><ul><li>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</li><li>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</li><li>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>. Xem <a href="/">mã còn dùng được hôm nay</a>.</li><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L: xem <a href="/highlands-mua-1-tang-1/">mã Mua 2 tặng 1</a> trước khi gọi.</li></ul>
+<p>Đi muộn thì xem <a href="/gio-mo-cua-highlands/">giờ đóng cửa Highlands</a> trước.</p>
 <p class="src">Nguồn giá: order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
     urls.append(page("menu-highlands-coffee/", f"Menu Highlands Coffee {month} – Bảng Giá Từng Món S/M/L",
                      f"Menu Highlands {month}: giá từng món cỡ S, M, L (cà phê từ 29K, trà, Freeze, MatchaĐI, bánh từ 14K), kèm cách gom món dùng mã giảm giá.",
                      "Menu Highlands Coffee và bảng giá", body,
                      [("Món rẻ nhất ở Highlands là gì?", "Đồ uống: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S 29K. Đồ ăn: Bánh Mì Que Chấm Sữa 14K."),
-                      ("Món đắt nhất là gì?", "MatchaĐI Dừa Mây cỡ L 75K.")], "Menu & giá"))
+                      ("Món đắt nhất là gì?", "MatchaĐI Dừa Mây cỡ L 75K."),
+                      ("Cà phê sữa Highlands giá bao nhiêu?", "Phin Sữa Đá 29K cỡ S, 39K cỡ M, 45K cỡ L. Bạc Xỉu Đá cùng giá."),
+                      ("Trà Highlands giá bao nhiêu?", "Trà Thạch Đào, Trà Thanh Đào, Trà Thạch Vải, Trà Sen Vàng, Trà Xanh Đậu Đỏ đều 45K cỡ S, 55K cỡ M, 65K cỡ L. Trà Sen Vàng Cốm Non chỉ có cỡ M 55K và L 65K."),
+                      ("Highlands có những cỡ ly nào?", "Đa số đồ uống có 3 cỡ S, M, L. Một số món chỉ bán cỡ M hoặc M và L, bảng ghi dấu – ở cỡ không bán."),
+                      ("Dùng mã giảm giá cho món nào trong menu?", "Mã giảm theo tổng hóa đơn nên áp dụng cho mọi món tại quầy khi đủ ngưỡng, mỗi hóa đơn 1 mã. Mã Mua 2 tặng 1 chỉ cho nhóm món ghi trong điều kiện mã.")],
+                     "Menu & giá", extra=[menu_ld]))
     # 5. Giờ mở cửa
     body = """<span class="stamp">Theo trang cửa hàng chính thức, đối chiếu 21/11/2026</span>
 <div class="tldr">Phần lớn cửa hàng Highlands mặt phố mở <b>7:00 – 23:00</b> mỗi ngày. Có nơi mở sớm từ 6:00, cửa hàng trong tòa văn phòng đóng 22:00, vài điểm ở sân bay Tân Sơn Nhất mở cả ngày đêm.</div>
