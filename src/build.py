@@ -333,6 +333,8 @@ def build():
     # 5. Giờ mở cửa
     body = """<span class="stamp">Theo trang cửa hàng chính thức, đối chiếu 21/11/2026</span>
 <div class="tldr">Phần lớn cửa hàng Highlands mặt phố mở <b>7:00 – 23:00</b> mỗi ngày. Có nơi mở sớm từ 6:00, cửa hàng trong tòa văn phòng đóng 22:00, vài điểm ở sân bay Tân Sơn Nhất mở cả ngày đêm.</div>
+""" + f"""<p class="ans">Trước khi đi: hôm nay có <b>{n} mã Highlands</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="gio-mo-cua-box">Xem mã hôm nay</a> · <a href="/menu-highlands-coffee/">Menu và giá từng món</a></p>
+""" + """<h2>Highlands mấy giờ đóng cửa?</h2><p>Cửa hàng mặt phố thường đóng lúc <b>23:00</b>, cửa hàng trong tòa văn phòng đóng 22:00, cửa hàng phục vụ giờ hành chính đóng 18:00. Đi muộn thì xem giờ của đúng cửa hàng theo cách ở dưới.</p>
 <h2>Theo loại cửa hàng</h2><div class="tbl"><table><tr><th>Loại</th><th>Giờ thường gặp</th></tr>
 <tr><td>Mặt phố</td><td>7:00 – 23:00</td></tr><tr><td>Mở sớm (vd. phố đi bộ Nguyễn Huệ)</td><td>6:00 hoặc 6:30 – 23:00</td></tr>
 <tr><td>Trong tòa văn phòng</td><td>7:00 – 22:00</td></tr><tr><td>Phục vụ giờ hành chính</td><td>7:00 – 18:00, có nơi nghỉ Chủ nhật</td></tr>
@@ -341,10 +343,12 @@ def build():
 <h2>Cách xem giờ của đúng cửa hàng gần bạn</h2><ol><li>Mở trang hệ thống cửa hàng trên highlandscoffee.com.vn.</li><li>Chọn tỉnh và quận.</li><li>Mỗi cửa hàng ghi giờ mở và đóng cửa.</li></ol>
 <p>Lưu ý: mã giảm giá Zalo không dùng ở cửa hàng sân bay, nên nếu định dùng mã thì chọn cửa hàng mặt phố.</p>
 <p class="src">Nguồn: highlandscoffee.com.vn, mục hệ thống cửa hàng, đối chiếu 21/11/2026.</p>"""
-    urls.append(page("gio-mo-cua-highlands/", "Highlands Mấy Giờ Mở Cửa, Mấy Giờ Đóng Cửa? (2026)",
+    urls.append(page("gio-mo-cua-highlands/", "Highlands Mấy Giờ Mở Cửa, Mấy Giờ Đóng Cửa? Đa Số 7h–23h (2026)",
                      "Highlands Coffee mở cửa mấy giờ: đa số 7:00–23:00, có nơi từ 6:00, tòa văn phòng đóng 22:00, sân bay 24/24. Số liệu từ trang cửa hàng chính thức.",
                      "Highlands mấy giờ mở cửa, mấy giờ đóng cửa?", body,
-                     [("Highlands có mở 24/24 không?", "Chỉ một số điểm trong sân bay Tân Sơn Nhất. Cửa hàng mặt phố thường đóng lúc 23:00."),
+                     [("Highlands mấy giờ đóng cửa?", "Đa số cửa hàng mặt phố đóng lúc 23:00, trong tòa văn phòng 22:00, cửa hàng giờ hành chính 18:00. Vài điểm ở sân bay Tân Sơn Nhất mở 24/24."),
+                      ("Highlands mở cửa từ mấy giờ?", "Đa số mở từ 7:00, một số cửa hàng mở sớm từ 6:00 hoặc 6:30."),
+                      ("Highlands có mở 24/24 không?", "Chỉ một số điểm trong sân bay Tân Sơn Nhất. Cửa hàng mặt phố thường đóng lúc 23:00."),
                       ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa"))
     # 6. Giới thiệu
     body = f"""<p>Voucher Highlands Hôm Nay là trang tổng hợp độc lập, không thuộc Highlands Coffee. Mỗi sáng trang mở Zalo mini app Highlands, ghi lại mã đang có, ngưỡng hóa đơn và hạn dùng, rồi gỡ mã đã hết.</p>
