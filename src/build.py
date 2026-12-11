@@ -90,6 +90,7 @@ PAGES = [  # slug, nav label, icon
     ("", "Hôm nay", "🎟️"),
     ("ma-giam-gia-highlands-coffee/", "Mã giảm giá", "💸"),
     ("highlands-mua-1-tang-1/", "Mua 1 tặng 1", "🎁"),
+    ("khuyen-mai-highlands/", "Ưu đãi thẻ", "💳"),
     ("menu-highlands-coffee/", "Menu & giá", "☕"),
     ("gio-mo-cua-highlands/", "Giờ mở cửa", "🕖"),
     ("gioi-thieu/", "Giới thiệu", "ℹ️"),
@@ -231,7 +232,7 @@ def build():
 <tr><td>3</td><td>3 Trà L (65K)</td><td>195K</td><td>-40K</td><td>155K</td></tr>
 <tr><td>3</td><td>3 Freeze L</td><td>207K</td><td>-50K</td><td>157K</td></tr>
 <tr><td>4</td><td>4 Trà L</td><td>260K</td><td>-65K</td><td>195K</td></tr></table></div>
-<p>Giá từng món xem ở <a href="/menu-highlands-coffee/">menu Highlands kèm giá</a>.</p>
+<p>Giá từng món xem ở <a href="/menu-highlands-coffee/">menu Highlands kèm giá</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">ưu đãi thẻ đang chạy</a>.</p>
 <h2>3 bước lấy và dùng mã</h2><ol><li>Bấm "Lấy mã qua Zalo", mini app Highlands mở ra, chọn mã và bấm nhận.</li>
 <li>Ra quầy gọi món trước, sau đó đưa mã cho nhân viên quét rồi mới trả tiền.</li>
 <li>Có app HighlandsĐI thì đưa thêm mã thành viên để tích điểm.</li></ol>
@@ -350,6 +351,43 @@ def build():
                       ("Highlands mở cửa từ mấy giờ?", "Đa số mở từ 7:00, một số cửa hàng mở sớm từ 6:00 hoặc 6:30."),
                       ("Highlands có mở 24/24 không?", "Chỉ một số điểm trong sân bay Tân Sơn Nhất. Cửa hàng mặt phố thường đóng lúc 23:00."),
                       ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa"))
+    # 5b. Khuyến mãi ngân hàng, ví, chương trình có thời hạn (bot thêm vào data.json "promos")
+    tday = iso(D["today"])
+    live = [p for p in D.get("promos", []) if p["start"] <= tday <= p["end"]]
+    done = [p for p in D.get("promos", []) if p["end"] < tday]
+    def dm(x):
+        return x[8:10] + "/" + x[5:7] + "/" + x[:4]
+    secs, rows, plist = "", "", []
+    for p in live:
+        rows += f"<tr><td><a href='#{p['id']}'>{E(p['short'])}</a></td><td>{E(p['name'].split(': ', 1)[-1])}</td><td>{dm(p['end'])}</td></tr>"
+        lis = "".join(f"<li>{E(x)}</li>" for x in p["points"])
+        bud = " hoặc đến khi hết ngân sách" if p.get("or_budget") else ""
+        secs += (f"<h2 id='{p['id']}'>{E(p['name'])}</h2><p><b>Thời gian:</b> {dm(p['start'])} – {dm(p['end'])}{bud}. <b>Dành cho:</b> {E(p['who'])}</p>"
+                 f"<ul>{lis}</ul><p><b>Tính thử:</b> {E(p['tip'])}</p>"
+                 f"<p class='src'>Nguồn: <a href='{E(p['source'])}' rel='nofollow noopener' target='_blank'>{E(p['source_name'])}</a>, đối chiếu {p['checked']}.</p>")
+        plist.append({"@type": "Offer", "name": p["name"], "url": S["domain"] + "/khuyen-mai-highlands/#" + p["id"],
+                      "validFrom": p["start"], "validThrough": p["end"] + "T23:59:59+07:00",
+                      "offeredBy": {"@type": "Organization", "name": "Highlands Coffee"}})
+    if not live:
+        secs = "<p>Hiện chưa có ưu đãi thẻ ngân hàng hay ví nào còn hạn mà trang xác minh được từ nguồn chính thức. Mã giảm giá Zalo vẫn dùng bình thường.</p>"
+    old = "".join(f"<li>{E(p['name'])} ({dm(p['start'])} – {dm(p['end'])})</li>" for p in done[-8:])
+    names_live = ", ".join(p["short"] for p in live) or "chưa có chương trình nào"
+    body = f"""<span class="stamp">{len(live)} ưu đãi thẻ còn hạn · đối chiếu nguồn ngân hàng</span>
+<div class="tldr">Ngoài <a href="/#ma">mã Zalo hôm nay</a>, một số ngân hàng có ưu đãi riêng khi trả tiền ở Highlands bằng thẻ. Trang này chỉ ghi chương trình có trang chính thức của ngân hàng hoặc ví, kèm hạn và điều kiện thẻ.</div>
+{('<h2>Đang chạy</h2><div class="tbl"><table><tr><th>Thẻ / ví</th><th>Ưu đãi</th><th>Đến</th></tr>' + rows + '</table></div>') if live else ''}
+{secs}
+<h2>Dùng chung với mã Zalo được không?</h2><p>Các trang thể lệ ở trên không ghi rõ. Mã Zalo vẫn theo luật mỗi hóa đơn 1 mã. Muốn cộng cả hai, hỏi nhân viên trước khi quét mã, vì nhiều chương trình thẻ chỉ tính trên hóa đơn chưa giảm.</p>
+<h2>Không có thẻ ở trên thì sao</h2><p>Dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a> (giảm 30K–65K) hoặc <a href="/highlands-mua-1-tang-1/">Mua 2 tặng 1</a>, lấy miễn phí qua Zalo, không cần thẻ ngân hàng nào.</p>
+{('<h2>Đã kết thúc</h2><ul>' + old + '</ul>') if old else ''}"""
+    urls.append(page("khuyen-mai-highlands/", f"Khuyến Mãi Highlands {month} – Ưu Đãi Thẻ Ngân Hàng Còn Hạn",
+                     f"Khuyến mãi Highlands Coffee tháng {month} khi trả bằng thẻ: {names_live}. Ghi rõ mức giảm, thẻ nào được dùng, cửa hàng không áp dụng, hạn.",
+                     f"Khuyến mãi Highlands tháng {month}: ưu đãi thẻ ngân hàng", body,
+                     [("Highlands có giảm giá khi trả bằng thẻ ngân hàng không?", f"Có, tháng {month} đang có: {names_live}. Mỗi chương trình có điều kiện thẻ riêng, xem từng mục trên trang."),
+                      ("Ưu đãi thẻ có dùng khi đặt ShopeeFood, GrabFood không?", "Các chương trình ở đây tính khi thanh toán tại quầy Highlands. Đặt qua ứng dụng giao đồ ăn thì theo khuyến mãi của ứng dụng đó."),
+                      ("Làm sao biết thẻ Sacombank của mình có được không?", "Xem 6 số đầu trên thẻ, nếu nằm trong danh sách ở mục Sacombank là được.")] if live else None,
+                     "Khuyến mãi", False,
+                     (f"Tháng {month} có {len(live)} ưu đãi Highlands khi trả bằng thẻ: " + "; ".join(p["name"] + " (đến " + dm(p["end"]) + ")" for p in live) + ". Mã giảm giá Zalo vẫn dùng riêng, mỗi hóa đơn 1 mã.") if live else "",
+                     [{"@type": "ItemList", "name": f"Ưu đãi thẻ Highlands tháng {month}", "itemListElement": [{"@type": "ListItem", "position": i, "item": o} for i, o in enumerate(plist, 1)]}] if plist else None))
     # 6. Giới thiệu
     body = f"""<p>Voucher Highlands Hôm Nay là trang tổng hợp độc lập, không thuộc Highlands Coffee. Mỗi sáng trang mở Zalo mini app Highlands, ghi lại mã đang có, ngưỡng hóa đơn và hạn dùng, rồi gỡ mã đã hết.</p>
 <h2>Cách kiểm tra</h2><ul><li>Mã: đối chiếu trực tiếp trong Zalo mini app Highlands, ghi ngày kiểm ở mỗi mã.</li><li>Giá món: đối chiếu trên order.highlandscoffee.com.vn.</li><li>Giờ mở cửa: theo trang hệ thống cửa hàng chính thức.</li><li>Thông tin chỉ thấy ở 1 nguồn thì ghi rõ "chưa chắc" hoặc không đăng.</li></ul>
@@ -371,6 +409,7 @@ def build():
     names = {"": "Voucher Highlands hôm nay: mã còn dùng được, ngưỡng hóa đơn, hạn dùng",
              "ma-giam-gia-highlands-coffee/": "Bảng mã giảm giá Highlands theo hóa đơn, cách gom món đủ ngưỡng, lý do mã bị từ chối",
              "highlands-mua-1-tang-1/": "Highlands mua 1 tặng 1 / mua 2 tặng 1: tháng này có không, món áp dụng",
+             "khuyen-mai-highlands/": "Khuyến mãi Highlands khi trả bằng thẻ ngân hàng/ví: chương trình còn hạn, điều kiện thẻ",
              "menu-highlands-coffee/": "Menu Highlands Coffee kèm giá từng món cỡ S/M/L và bánh",
              "gio-mo-cua-highlands/": "Giờ mở cửa, đóng cửa Highlands theo loại cửa hàng",
              "gioi-thieu/": "Ai làm trang, cách kiểm tra mã, liên hệ"}

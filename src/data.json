@@ -342,5 +342,46 @@
    45
   ]
  ],
- "expires_iso": "2026-12-31"
+ "expires_iso": "2026-12-31",
+ "promos": [
+  {
+   "id": "vcb-jcb-apple-pay",
+   "name": "Vietcombank JCB chạm Apple Pay: giảm 30%, tối đa 100K",
+   "short": "Vietcombank JCB + Apple Pay",
+   "kind": "Thẻ ngân hàng",
+   "start": "2026-08-08",
+   "end": "2026-12-31",
+   "or_budget": true,
+   "source": "https://www.vietcombank.com.vn/vi-VN/KHCN/Truy-cap-nhanh/Tin-noi-bat/Articles/2026/08/07/JCB-cham-Apple-Pay-tai-Highland",
+   "source_name": "vietcombank.com.vn",
+   "checked": "11/12/2026",
+   "points": [
+    "Giảm 30% hóa đơn, tối đa 100.000đ, cho hóa đơn từ 100.000đ.",
+    "Phải là thẻ tín dụng Vietcombank JCB đã thêm vào Apple Pay, thanh toán bằng cách chạm iPhone hoặc Apple Watch tại quầy.",
+    "Áp dụng ở cửa hàng Highlands tham gia chương trình. Ngân hàng không công bố giới hạn số lần, chỉ ghi kết thúc sớm nếu hết ngân sách."
+   ],
+   "tip": "Mức trần 100K chạm tới khi hóa đơn khoảng 334K. Hóa đơn 4 ly Trà L (260K) được giảm 78K, còn trả 182K. Đi 1–2 người thì hóa đơn 100K–140K được giảm 30K–42K.",
+   "who": "Người dùng iPhone có thẻ tín dụng Vietcombank JCB."
+  },
+  {
+   "id": "sacombank-visa-tang-banh",
+   "name": "Sacombank Visa: mua ly cỡ L tặng bánh đến 45K",
+   "short": "Sacombank Visa",
+   "kind": "Thẻ ngân hàng",
+   "start": "2026-10-01",
+   "end": "2026-12-31",
+   "or_budget": false,
+   "source": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/uu-dai-cua-doi-tac/highlands-coffee.html",
+   "source_name": "sacombank.com.vn",
+   "checked": "11/12/2026",
+   "points": [
+    "Mua 1 đồ uống cỡ L bất kỳ (trừ Phin Đen Đá), tặng 1 bánh giá đến 45.000đ. Chạy 01/10 – 31/12/2026.",
+    "Thêm ưu đãi từ 16/11 đến 31/12/2026: mua đồ uống dòng sữa yến mạch, tặng 1 bánh mì que hoặc croissant, chỉ trước 12:00 mỗi ngày.",
+    "Thẻ Visa tín dụng hoặc thanh toán quốc tế Sacombank cá nhân, 6 số đầu thuộc: 401520, 422151, 423238, 436438, 455376, 466243, 469654, 472074, 472075, 486265.",
+    "Không áp dụng ở sân bay, cửa hàng trong Lotte Mart, Aeon Mall, Sense City, VinWonders, GrandWorld, SunWorld, một số bảo tàng, khu du lịch, cơ sở RMIT, xe Highlands (trailer) và cửa hàng nhượng quyền."
+   ],
+   "tip": "Bánh đắt nhất trong mức 45K là Bánh Kem Tiramisu 45K, Tiramisu 39K. Một ly Trà L 65K kèm Tiramisu tặng là lời 39K, tương đương giảm khoảng 37%.",
+   "who": "Chủ thẻ Visa Sacombank có 6 số đầu nằm trong danh sách."
+  }
+ ]
 }

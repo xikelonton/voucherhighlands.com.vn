@@ -13,8 +13,15 @@ Chỉ sửa repo này. Không đụng voucher-highlands.com.vn, 2ly.vn, nginx, F
    Chỉ nhận khi: nguồn chính thức HOẶC ≥ 2 nguồn độc lập khớp giá trị, ngưỡng hóa đơn, hạn. Không dùng voucher-highlands.com.vn làm nguồn.
    Mã mới phải có ảnh thẻ trong `src/img/` (đặt tên voucher-highlands-<mo-ta>.webp). Chưa có ảnh thì dùng lại ảnh cùng mức, ghi vào báo cáo.
    Mua 1 tặng 1 có đợt mới đã xác minh: sửa đoạn trạng thái trong trang Mua 1 tặng 1 (build.py) cho đúng.
+3b. Khuyến mãi mới ngoài mã Zalo (trang /khuyen-mai-highlands/, dữ liệu `promos` trong `src/data.json`). Mỗi lượt:
+   - Tìm: "Highlands Coffee ưu đãi thẻ ngân hàng tháng MM/YYYY", "Highlands Coffee MoMo/ZaloPay/ShopeePay tháng MM", "Highlands Coffee món mới tháng MM YYYY khuyến mãi", trang khuyến mãi của các ngân hàng/ví (vietcombank, sacombank, vpbank, vib, techcombank, momo.vn...).
+   - Chỉ thêm khi: chương trình có tên riêng (ngân hàng, ví, dịp lễ, món mới), có trang CHÍNH THỨC của ngân hàng/ví/Highlands hoặc ≥ 2 nguồn độc lập khớp nhau, có ngày bắt đầu và kết thúc rõ, còn ≥ 5 ngày. Không lấy đợt năm trước, không lấy trang tổng hợp làm nguồn, không dùng voucher-highlands.com.vn.
+   - Đã có `id` trong `promos` thì bỏ qua (chỉ cập nhật `checked` nếu mở lại được nguồn).
+   - Thêm 1 phần tử: id (slug ngắn), name, short, kind, start/end (YYYY-MM-DD), or_budget, source, source_name, checked, points (2–4 ý lấy từ thể lệ, viết lại bằng lời của mình, không chép), tip (1 ví dụ tính tiền bằng giá trong `menu`/`cakes` của data.json, tính đúng), who.
+   - Hết hạn: build tự chuyển sang "Đã kết thúc", không cần xóa. Tối đa thêm 1 chương trình mỗi lượt. KHÔNG tạo trang riêng cho từng chương trình, KHÔNG tạo hàng loạt trang (bài học bản cập nhật spam 08/2026). Cần trang riêng thì hỏi Long.
+   - Có thêm chương trình mới thì báo Long 1 dòng: tên, hạn, nguồn.
 4. Quy tắc nội dung: "mỗi hóa đơn/đơn dùng được 1 mã", KHÔNG bao giờ viết "1 mã/tuần". Không đếm ngược, không "chỉ còn X", không đánh giá sao.
-5. `python3 src/build.py`, rồi kiểm: 6 trang, không có noindex, còn `shorten.asia`, còn `dist/google58b44dbf1d9fee00.html`, JSON-LD parse được, `dist/llms.txt` có mã mới.
+5. `python3 src/build.py`, rồi kiểm: 7 trang, không có noindex, còn `shorten.asia`, còn `dist/google58b44dbf1d9fee00.html`, JSON-LD parse được, `dist/llms.txt` có mã mới.
 6. Chỉ commit khi `dist/` đổi. Commit message tiếng Việt ngắn: "Cập nhật dd/mm: ...". Push `main`.
 7. Ghi 1 dòng vào `/mnt/project-files/top10/site-moi/TRANG-THAI.md` và báo kết quả (≤ 5 dòng) cho Long. Không có gì đổi ngoài ngày thì không cần nhắn.
 
