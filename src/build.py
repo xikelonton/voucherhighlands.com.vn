@@ -242,7 +242,7 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
 <meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="{S["name"]}">
-<meta property="og:image" content="{S["domain"]}{D["vouchers"][0]["img"]}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{S["domain"]}/img/voucher-highlands-hom-nay-og.jpg"><meta name="twitter:card" content="summary_large_image">
 {preload}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#a3241c">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>{ga}
