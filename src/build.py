@@ -85,6 +85,32 @@ th,td{border:1px solid var(--line);padding:7px 8px;text-align:left}th{background
 summary{font-weight:700;cursor:pointer}.src{font-size:13px;color:var(--mute);margin-top:26px}
 footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 """
+# 11/12/2026: giống site cũ. Máy tính: bấm "Lấy mã" hiện mã QR (mã nằm trong Zalo mini app, chỉ mở trên điện thoại).
+# Điện thoại: chuyển thẳng sang link lấy mã như cũ.
+QR = """<div id="qr" class="qr" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qrT">
+<button type="button" class="qr-x" aria-label="Đóng">×</button>
+<p id="qrT" class="qr-t">Quét mã để lấy voucher trên điện thoại</p>
+<p>Mã Highlands nằm trong Zalo mini app, chỉ mở được trên điện thoại. Mở <b>Zalo</b> hoặc camera, quét mã dưới đây.</p>
+<div id="qrC" class="qr-c"></div>
+<a id="qrD" class="qr-d" href="#" rel="nofollow sponsored" data-direct="1">Mở trên máy tính này (cần Zalo PC)</a></div></div>
+<style>.qr{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px}.qr[hidden]{display:none}
+.qr-card{position:relative;max-width:360px;width:100%;background:#fff;border-radius:16px;padding:28px 24px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.qr-card p{margin:0 0 14px;font-size:15px;line-height:1.5}.qr-card .qr-t{margin-bottom:8px;font-size:18px;font-weight:800;color:var(--brand)}
+.qr-c{display:flex;justify-content:center;min-height:220px;margin-bottom:14px}.qr-c img,.qr-c canvas{width:220px;height:220px}
+.qr-d{font-size:13px;color:var(--mute)}.qr-x{position:absolute;top:6px;right:12px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#666}</style>
+<script>(function(){var desk=!/Android|iPhone|iPad|iPod|Mobile|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
+if(!desk)return;var m=document.getElementById("qr"),c=document.getElementById("qrC"),d=document.getElementById("qrD"),lib=null;
+function load(cb){if(window.QRCode)return cb();if(lib)return lib.addEventListener("load",cb);lib=document.createElement("script");
+lib.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";lib.onload=cb;
+lib.onerror=function(){c.textContent="Không tải được mã QR, hãy mở trang này trên điện thoại."};document.head.appendChild(lib)}
+function hide(){m.hidden=true}m.addEventListener("click",function(e){if(e.target===m||e.target.classList.contains("qr-x"))hide()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*=shorten]");
+if(!a||a.hasAttribute("data-direct")||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+var u=a.href,src=a.dataset.src||"";d.href=u;c.innerHTML="";m.hidden=false;
+load(function(){c.innerHTML="";new QRCode(c,{text:u,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})});
+if(typeof gtag==="function")gtag("event","voucher_qr_shown",{placement:src,page_path:location.pathname})})})();</script>"""
+
 
 PAGES = [  # slug, nav label, icon
     ("", "Hôm nay", "🎟️"),
@@ -138,7 +164,7 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
     if S["ga4"]:
         ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={S["ga4"]}"></script>'
               f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{S["ga4"]}");'
-              'document.addEventListener("click",function(e){var a=e.target.closest("a[href*=shorten]");if(a)gtag("event","click_voucher",{placement:a.dataset.src||"",page_path:location.pathname,transport_type:"beacon"})});</script>')
+              'document.addEventListener("click",function(e){var a=e.target.closest("a[href*=shorten]");if(a)gtag("event","click_voucher",{placement:a.dataset.src||"",page_path:location.pathname,device:(!/Android|iPhone|iPad|iPod|Mobile|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))?"desktop":"mobile",transport_type:"beacon"})});</script>')
     doc = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
@@ -152,7 +178,7 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
 <script>(function(){{var h=document.getElementById("hd"),t=0;function f(){{h.classList.toggle("sc",scrollY>24)}}addEventListener("scroll",function(){{if(!t){{t=1;requestAnimationFrame(function(){{f();t=0}})}}}},{{passive:true}});f();var a=h.querySelector("nav a.on");if(a&&a.scrollIntoView)a.parentNode.scrollLeft=a.offsetLeft-16}})();</script>
 <main class="wrap"><h1>{E(h1)}</h1><p class="upd">Cập nhật {D["today"]}</p>{('<p class="tldr ans">' + ans + "</p>") if ans else ""}{body}{faq_html(faqs) if faqs else ""}</main>{sticky(slug or "home") if stick else ""}
 <footer><div class="wrap">Trang tổng hợp độc lập, không thuộc Highlands Coffee. Mã lấy miễn phí trong Zalo mini app Highlands; một số nút là liên kết tiếp thị.
-Theo dõi bài mỗi sáng trên <a href="{S["fb_page"]}" rel="nofollow">Facebook</a>. Cập nhật {D["checked"]}.</div></footer></body></html>"""
+Theo dõi bài mỗi sáng trên <a href="{S["fb_page"]}" rel="nofollow">Facebook</a>. Cập nhật {D["checked"]}.</div></footer>{QR}</body></html>"""
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8").write(doc)
     return url
