@@ -141,7 +141,7 @@ Theo dõi bài mỗi sáng trên <a href="https://web.facebook.com/profile.php?i
 <script>(function(){var desk=!/Android|iPhone|iPad|iPod|Mobile|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
 if(!desk)return;var m=document.getElementById("qr"),c=document.getElementById("qrC"),d=document.getElementById("qrD"),lib=null;
 function load(cb){if(window.QRCode)return cb();if(lib)return lib.addEventListener("load",cb);lib=document.createElement("script");
-lib.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";lib.onload=cb;
+lib.src="/js/qrcode.min.js";lib.onload=cb;
 lib.onerror=function(){c.textContent="Không tải được mã QR, hãy mở trang này trên điện thoại."};document.head.appendChild(lib)}
 function hide(){m.hidden=true}m.addEventListener("click",function(e){if(e.target===m||e.target.classList.contains("qr-x"))hide()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
