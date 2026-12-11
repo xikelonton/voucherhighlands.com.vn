@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//voucherhighlands.com.vn//nhac-ma//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nhac-ma-thang@voucherhighlands.com.vn
+DTSTAMP:20261212T000000Z
+DTSTART:20270101T013000Z
+DTEND:20270101T014500Z
+RRULE:FREQ=MONTHLY;BYMONTHDAY=1
+SUMMARY:Mã Highlands tháng mới đã có
+DESCRIPTION:Mở https://voucherhighlands.com.vn/ để xem mã Highlands tháng này (miễn phí qua Zalo).
+URL:https://voucherhighlands.com.vn/?utm_source=lich&utm_medium=ics
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mã Highlands tháng mới
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
