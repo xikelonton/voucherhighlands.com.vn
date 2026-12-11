@@ -170,7 +170,8 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="{S["name"]}">
+<meta property="og:image" content="{S["domain"]}{D["vouchers"][0]["img"]}"><meta name="twitter:card" content="summary_large_image">
 {preload}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#a3241c">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>{ga}
@@ -258,17 +259,17 @@ def build():
 <tr><td>3</td><td>3 Trà L (65K)</td><td>195K</td><td>-40K</td><td>155K</td></tr>
 <tr><td>3</td><td>3 Freeze L</td><td>207K</td><td>-50K</td><td>157K</td></tr>
 <tr><td>4</td><td>4 Trà L</td><td>260K</td><td>-65K</td><td>195K</td></tr></table></div>
-<p>Giá từng món xem ở <a href="/menu-highlands-coffee/">menu Highlands kèm giá</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">ưu đãi thẻ đang chạy</a>.</p>
+<p>Giá từng món xem ở <a href="/menu-highlands-coffee/">menu Highland Coffee kèm giá</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">ưu đãi thẻ đang chạy</a>.</p>
 <h2>3 bước lấy và dùng mã</h2><ol><li>Bấm "Lấy mã qua Zalo", mini app Highlands mở ra, chọn mã và bấm nhận.</li>
 <li>Ra quầy gọi món trước, sau đó đưa mã cho nhân viên quét rồi mới trả tiền.</li>
 <li>Có app HighlandsĐI thì đưa thêm mã thành viên để tích điểm.</li></ol>
 <figure class="vid"><video controls preload="none" playsinline width="1080" height="1920" poster="/video/huong-dan-lay-ma.jpg"><source src="/video/huong-dan-lay-ma.mp4" type="video/mp4"></video><figcaption>Video 30 giây: cách lấy mã và dùng tại quầy</figcaption></figure>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"VideoObject","name":"Cách lấy voucher Highlands miễn phí qua Zalo","description":"Hướng dẫn 30 giây: chọn mã hợp hóa đơn, bấm Lấy mã ngay, nhận mã trong Zalo và đưa nhân viên quét tại quầy.","thumbnailUrl":S["domain"]+"/video/huong-dan-lay-ma.jpg","contentUrl":S["domain"]+"/video/huong-dan-lay-ma.mp4","uploadDate":"2026-11-26","duration":"PT30S"},ensure_ascii=False)}</script>
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
-    faqs = RULES + [("Bao giờ có mã tháng mới?", "Mã tháng mới thường lên đầu tháng. Trang này cập nhật ngay khi có.")]
-    urls.append(page("", f"Voucher Highlands Hôm Nay {dd} – {n} Mã Còn Dùng Được",
-                     f"Voucher Highlands hôm nay {dd}: giảm 30K–65K theo hóa đơn, Mua 2 tặng 1, giảm 20% đơn 500K. Ghi rõ ngưỡng, hạn dùng và ngày kiểm tra.",
-                     "Voucher Highlands hôm nay", body, faqs, None, True,
+    faqs = RULES + [("Voucher Highland hôm nay có những mã nào?", f"Hôm nay có {n} mã Highlands còn hạn đến {D['expires']}: {money_codes()}, Mua 2 tặng 1 và giảm đến 20% cho đơn từ 500K. Tất cả lấy miễn phí trong Zalo mini app Highlands."), ("Bao giờ có mã tháng mới?", "Mã tháng mới thường lên đầu tháng. Trang này cập nhật ngay khi có.")]
+    urls.append(page("", f"Voucher Highland Hôm Nay {dd}: {n} Mã Highlands Coffee Còn Dùng",
+                     f"Voucher Highland hôm nay {dd}: mã Highlands giảm 30K–65K theo hóa đơn, Mua 2 tặng 1, giảm 20% đơn 500K. Ghi rõ ngưỡng, hạn dùng và ngày kiểm tra.",
+                     f"Voucher Highland hôm nay: {n} mã còn dùng được", body, faqs, None, True,
                      f"Hôm nay {dd} có {n} mã Highlands Coffee còn dùng được đến {D['expires']}: {money_codes()}, 1 mã Mua 2 tặng 1 và 1 mã giảm đến 20% cho đơn từ 500K. Mã lấy miễn phí trong Zalo mini app Highlands, dùng tại quầy, mỗi hóa đơn 1 mã.",
                      [offers_list()]))
     # 2. Mã giảm giá
@@ -278,7 +279,7 @@ def build():
 <div class="tldr">Mã giảm giá Highlands Coffee xếp theo <b>mức hóa đơn</b>, để biết gọi thêm gì cho đủ ngưỡng và vì sao mã đôi khi bị quầy từ chối.</div>
 <h2>Bảng mã theo hóa đơn</h2><div class="tbl"><table><tr><th>Hóa đơn từ</th><th>Giảm</th><th>Tương đương</th><th>Hạn</th></tr>{rows}
 <tr><td>500K</td><td>đến 20%</td><td>≤20%</td><td>{D['expires'][:5]}</td></tr></table></div>
-<p>Ngoài ra có mã <a href="/highlands-mua-1-tang-1/">Mua 2 tặng 1</a>.</p>
+<p>Ngoài ra có mã <a href="/highlands-mua-1-tang-1/">Highland mua 2 tặng 1</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">khuyến mãi Highlands theo thẻ</a>.</p>
 <h2>Thiếu vài nghìn cho đủ ngưỡng thì gọi thêm gì</h2>
 <p>Món rẻ nhất để bù là Bánh Mì Que Chấm Sữa 14K, Bánh Mì Que Pate 19K, hoặc nâng 1 ly lên cỡ lớn hơn (thường thêm 4–10K). Ví dụ 2 Trà cỡ M (110K) + 1 Bánh Chuối 29K = 139K, đủ dùng mã -30K.</p>
 <h2>Lấy mã rồi mà quầy báo không dùng được</h2><div class="tbl"><table><tr><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
@@ -290,9 +291,9 @@ def build():
 <tr><td>Mã hết hạn</td><td>Mã tháng thường hết vào ngày cuối tháng</td></tr></table></div>
 <h2>Mã đang có</h2>{cards('ma-giam-gia')}
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}. Giá món theo order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
-    urls.append(page("ma-giam-gia-highlands-coffee/", f"Mã Giảm Giá Highlands Coffee {month} – Bảng Mã Theo Hóa Đơn",
+    urls.append(page("ma-giam-gia-highlands-coffee/", f"Mã Giảm Giá Highland Coffee {month} – Bảng Mã Theo Hóa Đơn",
                      f"Bảng mã giảm giá Highlands Coffee tháng {month} theo mức hóa đơn 135K–500K, cách gom món cho đủ ngưỡng và lý do mã bị từ chối.",
-                     "Mã giảm giá Highlands Coffee", body, RULES + [("Mã giảm giá Highlands lấy ở đâu?", "Trong Zalo mini app Highlands, miễn phí. Không cần mua mã của ai.")], "Mã giảm giá", True,
+                     f"Mã giảm giá Highland Coffee tháng {month}", body, RULES + [("Mã giảm giá Highlands lấy ở đâu?", "Trong Zalo mini app Highlands, miễn phí. Không cần mua mã của ai."), ("Mã Highland nào lời nhất?", "Tính theo phần trăm thì mã giảm 65K cho hóa đơn từ 249K lời nhất, khoảng 26%. Đi 1–2 người thì mã giảm 30K cho đơn từ 135K dễ dùng hơn."), ("Có mã Highlands cho ShopeeFood, GrabFood không?", "Mã Zalo không dùng khi đặt giao hàng. Đặt qua ứng dụng thì dùng mã của chính ứng dụng đó.")], "Mã giảm giá", True,
                      f"Tháng {month} Highlands Coffee có các mã giảm tiền theo hóa đơn: {money_codes()}, cộng mã giảm đến 20% cho đơn từ 500K. Ngưỡng tính trên tổng tiền trước giảm, mỗi hóa đơn 1 mã, hạn {D['expires']}, chỉ dùng tại quầy, không dùng ở sân bay hay khi đặt ShopeeFood, GrabFood.",
                      [offers_list()]))
     # 3. Mua 1 tặng 1
@@ -304,7 +305,7 @@ def build():
 <p>Muốn biết ngay khi có đợt mới, theo dõi trang Facebook "Voucher Highlands Hôm Nay", bài cập nhật mỗi sáng.</p>
 <h2>Ghi lại theo tháng</h2><div class="tbl"><table><tr><th>Tháng</th><th>Mua 1 tặng 1</th><th>Mua 2 tặng 1</th></tr><tr><td>{month}</td><td>Chưa có</td><td>Có (Trà/Freeze/MatchaĐI L → cà phê S)</td></tr></table></div>
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
-    urls.append(page("highlands-mua-1-tang-1/", f"Highlands Mua 1 Tặng 1, Mua 2 Tặng 1 {month} – Có Không?",
+    urls.append(page("highlands-mua-1-tang-1/", f"Highland Mua 1 Tặng 1, Mua 2 Tặng 1 Tháng {month} – Có Không?",
                      f"Highlands mua 1 tặng 1 tháng {month} có không, mua 2 tặng 1 áp dụng món nào, ly tặng cỡ gì và cách biết khi có đợt mới.",
                      "Highlands mua 1 tặng 1 và mua 2 tặng 1", body,
                      [("Ly tặng có đổi size được không?", "Ly tặng là cỡ S theo điều kiện mã. Muốn lớn hơn thì hỏi quầy có cho bù tiền không."),
@@ -319,7 +320,7 @@ def build():
     tabs, toc, quick, sections = "", "", "", []
     for g in D["menu"]:
         gid = slugify(g["group"])
-        r = "".join(f"<tr><td>{E(n)}</td><td>{k(s)}</td><td>{k(m)}</td><td>{k(l)}</td></tr>" for n, s, m, l in g["items"])
+        r = "".join(f"<tr id='{slugify(n)}'><td>{E(n)}</td><td>{k(s)}</td><td>{k(m)}</td><td>{k(l)}</td></tr>" for n, s, m, l in g["items"])
         tabs += f"<h2 id='{gid}'>{E(g['group'])} Highlands</h2><div class='tbl'><table><tr><th>Món</th><th>S</th><th>M</th><th>L</th></tr>{r}</table></div>"
         toc += f'<a href="#{gid}">{E(g["group"])}</a>'
         ps = [x for it in g["items"] for x in it[1:] if x]
@@ -336,25 +337,35 @@ def build():
     menu_ld = {"@type": "Menu", "@id": S["domain"] + "/menu-highlands-coffee/#menu", "name": f"Menu Highlands Coffee {month}",
                "inLanguage": "vi", "description": f"Giá đồ uống và bánh Highlands Coffee tại quầy, kiểm {D['menu_checked']} trên order.highlandscoffee.com.vn",
                "hasMenuSection": sections}
+    allit = {n: (s, m, l) for g in D["menu"] for n, s, m, l in g["items"]}
+    def pr(n):
+        s, m, l = allit[n]
+        return ", ".join(f"{v}K cỡ {z}" for z, v in (("S", s), ("M", m), ("L", l)) if v)
+    hot_names = [n for n in ["Trà Sen Vàng Cốm Non", "MatchaĐI Latte Dâu Tây", "Americano Đào", "PhinĐI Kem Sữa", "Phin Sữa Đá", "MatchaĐI Latte", "Freeze Trà Xanh"] if n in allit]
+    hot = "<ul>" + "".join(f"<li><a href='#{slugify(n)}'>{E(n)}</a>: {pr(n)}.</li>" for n in hot_names) + "</ul>"
+    item_faqs = [(f"{n} Highland giá bao nhiêu?", f"{n} giá {pr(n)} tại quầy (kiểm {D['menu_checked']}).") for n in hot_names[:4]]
     nitems = sum(len(g["items"]) for g in D["menu"])
     cr = "".join(f"<tr><td>{E(n)}</td><td>{p}K</td></tr>" for n, p in D["cakes"])
     body = f"""<span class="stamp">Giá kiểm {D['menu_checked']} trên order.highlandscoffee.com.vn</span>
 <div class="tldr">Menu Highlands Coffee {month}: cà phê phin rẻ nhất 29K (cỡ S), PhinĐI 45–55K, trà 45–65K, Freeze 55–69K, MatchaĐI 59–75K, bánh từ 14K. Giá tại quầy, có thể chênh nhẹ ở sân bay và khu du lịch.</div>
 <div class="toc" role="navigation" aria-label="Mục lục menu">{toc}</div>
-<h2 id="tom-tat">Giá Highlands theo nhóm món</h2><div class="tbl"><table><tr><th>Nhóm</th><th>Số món</th><th>Giá</th></tr>{quick}</table></div>
+<h2 id="tom-tat">Thực đơn Highlands theo nhóm món</h2><div class="tbl"><table><tr><th>Nhóm</th><th>Số món</th><th>Giá</th></tr>{quick}</table></div>
 <p>Bảng dưới có {nitems} đồ uống và {len(cp)} loại bánh. Mỗi đồ uống ghi giá cỡ S, M, L; dấu – là cỡ đó không bán. Cỡ lớn hơn thường đắt thêm 4K – 10K.</p>
 {tabs}<h2 id="banh">Bánh Highlands</h2><div class="tbl"><table><tr><th>Bánh</th><th>Giá</th></tr>{cr}</table></div>
+<h2 id="hoi-nhieu">Giá các món hay được hỏi</h2>{hot}
 <h2 id="goi-gi-cho-re">Gọi gì cho rẻ</h2><ul><li>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</li><li>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</li><li>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>. Xem <a href="/">mã còn dùng được hôm nay</a>.</li><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L: xem <a href="/highlands-mua-1-tang-1/">mã Mua 2 tặng 1</a> trước khi gọi.</li></ul>
 <p>Đi muộn thì xem <a href="/gio-mo-cua-highlands/">giờ đóng cửa Highlands</a> trước.</p>
 <p class="src">Nguồn giá: order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
-    urls.append(page("menu-highlands-coffee/", f"Menu Highlands Coffee {month} – Bảng Giá Từng Món S/M/L",
+    urls.append(page("menu-highlands-coffee/", f"Menu Highland Coffee {month} – Bảng Giá Highlands Từng Món S/M/L",
                      f"Menu Highlands {month}: giá từng món cỡ S, M, L (cà phê từ 29K, trà, Freeze, MatchaĐI, bánh từ 14K), kèm cách gom món dùng mã giảm giá.",
-                     "Menu Highlands Coffee và bảng giá", body,
+                     "Menu Highland Coffee và bảng giá Highlands mới nhất", body,
                      [("Món rẻ nhất ở Highlands là gì?", "Đồ uống: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S 29K. Đồ ăn: Bánh Mì Que Chấm Sữa 14K."),
                       ("Món đắt nhất là gì?", "MatchaĐI Dừa Mây cỡ L 75K."),
                       ("Cà phê sữa Highlands giá bao nhiêu?", "Phin Sữa Đá 29K cỡ S, 39K cỡ M, 45K cỡ L. Bạc Xỉu Đá cùng giá."),
                       ("Trà Highlands giá bao nhiêu?", "Trà Thạch Đào, Trà Thanh Đào, Trà Thạch Vải, Trà Sen Vàng, Trà Xanh Đậu Đỏ đều 45K cỡ S, 55K cỡ M, 65K cỡ L. Trà Sen Vàng Cốm Non chỉ có cỡ M 55K và L 65K."),
                       ("Highlands có những cỡ ly nào?", "Đa số đồ uống có 3 cỡ S, M, L. Một số món chỉ bán cỡ M hoặc M và L, bảng ghi dấu – ở cỡ không bán."),
+                      *item_faqs,
+                      ("Menu Highland ở sân bay có khác không?", "Cửa hàng sân bay và khu du lịch có thể bán giá cao hơn bảng này và không nhận mã giảm giá Zalo."),
                       ("Dùng mã giảm giá cho món nào trong menu?", "Mã giảm theo tổng hóa đơn nên áp dụng cho mọi món tại quầy khi đủ ngưỡng, mỗi hóa đơn 1 mã. Mã Mua 2 tặng 1 chỉ cho nhóm món ghi trong điều kiện mã.")],
                      "Menu & giá", extra=[menu_ld]))
     # 5. Giờ mở cửa
@@ -405,7 +416,7 @@ def build():
 <h2>Dùng chung với mã Zalo được không?</h2><p>Các trang thể lệ ở trên không ghi rõ. Mã Zalo vẫn theo luật mỗi hóa đơn 1 mã. Muốn cộng cả hai, hỏi nhân viên trước khi quét mã, vì nhiều chương trình thẻ chỉ tính trên hóa đơn chưa giảm.</p>
 <h2>Không có thẻ ở trên thì sao</h2><p>Dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a> (giảm 30K–65K) hoặc <a href="/highlands-mua-1-tang-1/">Mua 2 tặng 1</a>, lấy miễn phí qua Zalo, không cần thẻ ngân hàng nào.</p>
 {('<h2>Đã kết thúc</h2><ul>' + old + '</ul>') if old else ''}"""
-    urls.append(page("khuyen-mai-highlands/", f"Khuyến Mãi Highlands {month} – Ưu Đãi Thẻ Ngân Hàng Còn Hạn",
+    urls.append(page("khuyen-mai-highlands/", f"Khuyến Mãi Highland {month} – Ưu Đãi Thẻ Ngân Hàng Còn Hạn",
                      f"Khuyến mãi Highlands Coffee tháng {month} khi trả bằng thẻ: {names_live}. Ghi rõ mức giảm, thẻ nào được dùng, cửa hàng không áp dụng, hạn.",
                      f"Khuyến mãi Highlands tháng {month}: ưu đãi thẻ ngân hàng", body,
                      [("Highlands có giảm giá khi trả bằng thẻ ngân hàng không?", f"Có, tháng {month} đang có: {names_live}. Mỗi chương trình có điều kiện thẻ riêng, xem từng mục trên trang."),
