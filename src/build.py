@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Site tĩnh voucherhighlands.com.vn. Sửa data.json rồi chạy: python3 build.py -> ../dist/"""
 import json, os, html, datetime
+from art import SPRITE, use, voucher_art, GROUP_ART
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,6 +85,148 @@ th,td{border:1px solid var(--line);padding:7px 8px;text-align:left}th{background
 .tbl{overflow-x:auto}.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.toc a{color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.9em;text-decoration:none}h2[id]{scroll-margin-top:110px}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
 summary{font-weight:700;cursor:pointer}.src{font-size:13px;color:var(--mute);margin-top:26px}
 footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* 12/2026 giao diện mobile: thẻ mã dạng vé, hình minh họa tự vẽ */
+.ph{display:flex;align-items:center;gap:12px;margin:14px 0 4px}.ph>div{flex:1;min-width:0}.ph h1{margin:0 0 4px}.ph .upd{margin:0}
+.ph-art{flex:0 0 auto;width:84px;height:84px;padding:8px;border-radius:22px;background:radial-gradient(circle at 30% 30%,#fff,#f6e6d8);box-shadow:inset 0 0 0 1px var(--line)}
+@media(min-width:640px){.ph-art{width:110px;height:110px}}
+.hero{background:linear-gradient(135deg,#fff4e0,#ffe3d6);border:1px solid #f3d2bf;border-radius:16px;padding:10px 12px;margin:8px 0 12px}
+.hero .stamp{background:#1f7a4d;color:#fff;font-size:14px;padding:4px 10px}
+.hero p{margin:6px 0 8px;font-size:14px;line-height:1.45}
+.pick{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 2px}.pick::-webkit-scrollbar{display:none}.pick b{flex:0 0 auto;font-size:13px}
+.pick button{flex:0 0 auto;font:inherit;font-size:13px;font-weight:700;border:1.5px solid #e0a11b;background:#fff;color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
+.pick button.on{background:#e0a11b;color:#2a1d17}
+.tks{display:grid;gap:12px;margin:12px 0}
+@media(min-width:640px){.tks{grid-template-columns:1fr 1fr}}
+.tk{--c:#c0392b;position:relative;display:flex;background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(90,30,20,.10);border:1px solid var(--line);transition:transform .15s,box-shadow .15s;scroll-margin-top:120px}
+.tk:nth-child(6n+2){--c:#d35400}.tk:nth-child(6n+3){--c:#1f7a4d}.tk:nth-child(6n+4){--c:#2a6f9e}.tk:nth-child(6n+5){--c:#8e3fa8}.tk:nth-child(6n+6){--c:#7a4a2a}
+.tk.best{border:2px solid #e0a11b;box-shadow:0 6px 20px rgba(224,161,27,.30)}
+.tk.hl{animation:hl 1.6s 2}@keyframes hl{50%{box-shadow:0 0 0 6px rgba(224,161,27,.55)}}
+.tk.gone{opacity:.45;filter:grayscale(1)}
+.tk-l{position:relative;flex:0 0 104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px;color:#fff;text-decoration:none;border-radius:15px 0 0 15px;background:var(--c);background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));text-align:center}
+.tk-l:after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:2px dashed rgba(255,255,255,.75)}
+.tk-l svg{width:52px;height:52px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.tk-l .v{font-size:25px;font-weight:900;line-height:1;letter-spacing:-.5px}.tk-l small{font-size:11px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.5px}
+.tk-r{flex:1;min-width:0;padding:10px 12px 12px;display:flex;flex-direction:column}
+.tk-r:before,.tk-r:after{content:"";position:absolute;left:96px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.tk-r:before{top:-9px;box-shadow:inset 0 -1px 0 var(--line)}.tk-r:after{bottom:-9px;box-shadow:inset 0 1px 0 var(--line)}
+.tk h3{font-size:17px;margin:0;line-height:1.3}.tk h3 span{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.tk .rib{position:static;align-self:flex-start;margin:0 0 4px;font-size:11px;padding:2px 8px}
+.tk .note{font-size:13px;line-height:1.45;margin:4px 0 6px}
+.tk .meta{margin:0 0 8px;font-size:12px}.tk .meta span{white-space:nowrap}.tk .sv{color:var(--c);font-weight:800}
+.tk .btn{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;min-height:44px;font-size:16px;border-radius:12px;background:linear-gradient(180deg,#d9432f,var(--brand2));box-shadow:0 3px 0 #5b120e;animation:pulse 2.4s infinite}
+.tk .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b120e}
+@media(prefers-reduced-motion:reduce){.tk .btn,.tk.hl{animation:none}}
+.vstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:10px -16px 6px;padding-left:16px;scrollbar-width:none;scroll-snap-type:x proximity}.vstrip::-webkit-scrollbar{display:none}
+.vs{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-width:150px;padding:8px 12px 8px 8px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(90,30,20,.08)}
+.vs svg{width:36px;height:36px;flex:0 0 auto}.vs b{display:block;color:var(--brand);font-size:15px;line-height:1.2}.vs small{display:block;font-size:12px;color:var(--mute)}
+.vs-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px;font-weight:800;font-size:15px}.vs-h a{flex:0 0 auto;font-size:13px;font-weight:700}
+.steps{display:grid;gap:10px;margin:12px 0;padding:0;list-style:none;counter-reset:st}
+@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:st;position:relative;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.steps li svg{flex:0 0 52px;width:52px;height:52px}
+.steps li:before{content:counter(st);position:absolute;top:-8px;left:-6px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(min-width:640px){.gcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gcards a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 8px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(90,30,20,.06)}
+.gcards svg{width:46px;height:46px}.gcards b{font-size:15px}.gcards span{font-size:13px;color:var(--mute)}.gcards i{font-style:normal;font-weight:800;color:var(--brand);font-size:14px}
+h2 .hi{width:30px;height:30px;vertical-align:-7px;margin-right:6px}
+.combo{display:grid;gap:10px;margin:12px 0}@media(min-width:640px){.combo{grid-template-columns:1fr 1fr}}
+.combo div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid #e0a11b;border-radius:12px;padding:10px 12px;font-size:15px}
+.combo svg{flex:0 0 46px;width:46px;height:46px}
+.hrs{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.hrs li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hrs .lb{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}.hrs .lb span{color:var(--brand);white-space:nowrap}
+.bar{position:relative;height:12px;margin-top:6px;border-radius:6px;background:repeating-linear-gradient(90deg,#f1e4da 0 calc(25% - 1px),#e6d3c4 calc(25% - 1px) 25%)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#e0a11b,#c0392b)}
+.bar-x{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);padding:0 13px;margin-top:10px}.bar-x+.hrs{margin-top:4px}
+.eq{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 8px;margin:12px 0;text-align:center;font-size:13px;color:var(--mute)}
+.eq figure{margin:0;display:flex;flex-direction:column;align-items:center}.eq svg{width:58px;height:58px}.eq .op{font-size:26px;font-weight:900;color:var(--brand)}
+.eq figcaption b{display:block;color:var(--ink);font-size:14px}
+.lad{display:grid;gap:8px;margin:12px 0}.lad div{display:flex;align-items:center;gap:8px;font-size:14px}
+.lad span{flex:0 0 64px;font-weight:700;text-align:right}.lad i{display:block;height:30px;border-radius:8px;background:linear-gradient(90deg,#ffd166,#e0a11b);color:#2a1d17;font-style:normal;font-weight:800;font-size:13px;line-height:30px;padding:0 10px;white-space:nowrap;min-width:max-content}
+.fixes{display:grid;gap:8px;margin:12px 0}@media(min-width:640px){.fixes{grid-template-columns:1fr 1fr}}
+.fixes div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.fixes svg{flex:0 0 36px;width:36px;height:36px}.fixes b{display:block;font-size:15px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px rgba(90,30,20,.06)}
+.pcard h2{margin-top:0;display:flex;gap:10px;align-items:center}.pcard h2 svg{flex:0 0 44px;width:44px;height:44px}
+.feat{display:grid;gap:10px;margin:12px 0;padding:0;list-style:none}@media(min-width:640px){.feat{grid-template-columns:1fr 1fr}}
+.feat li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.feat svg{flex:0 0 42px;width:42px;height:42px}
+.tbl table{border-radius:12px;overflow:hidden;border:1px solid var(--line)}th{background:#a3241c;color:#fff;border-color:#a3241c}tr:nth-child(even) td{background:#fdf8f3}
+details{border-radius:12px}details[open]{box-shadow:0 2px 10px rgba(90,30,20,.08)}summary{list-style:none;display:flex;justify-content:space-between;gap:8px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--brand);font-size:20px;line-height:1}details[open] summary:after{content:"–"}
+.tldr{border-radius:12px;box-shadow:0 2px 8px rgba(90,30,20,.05)}
+
+.mtoc{position:sticky;top:96px;z-index:15;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px;padding:8px 16px;background:rgba(251,247,242,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}.mtoc::-webkit-scrollbar{display:none}
+.mtoc a{flex:0 0 auto;white-space:nowrap;font-weight:700;padding:6px 12px;transition:background .2s,color .2s}.mtoc a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mg h2{scroll-margin-top:170px}.mi{scroll-margin-top:170px}
+.szpick{display:flex;align-items:center;gap:6px;margin:12px 0;font-size:14px;font-weight:700}.szpick button{font:inherit;min-width:44px;min-height:36px;border:1.5px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;padding:4px 10px}.szpick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mlist,.cakes,.hot{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+@media(min-width:640px){.mlist{grid-template-columns:1fr 1fr}.cakes{grid-template-columns:repeat(3,1fr)}}
+.mi{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 1px 6px rgba(90,30,20,.05)}
+.mi>svg{flex:0 0 40px;width:40px;height:40px;background:#fbf1e8;border-radius:12px;padding:4px}.mi>div{flex:1;min-width:0}.mi b{display:block;font-size:15px;line-height:1.3;margin-bottom:4px}
+.szs{display:flex;gap:6px}.sz{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:14px;color:var(--brand);background:#fdf0e6;border-radius:8px;padding:3px 8px 3px 4px;transition:opacity .2s,transform .2s}
+.sz i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--brand);border-radius:5px;width:18px;height:18px;display:grid;place-items:center}
+.sz.no{color:#b9aca3;background:#f4efea;font-weight:600}.sz.no i{background:#cfc4bb}
+body[data-z=S] .sz:not([data-z=S]),body[data-z=M] .sz:not([data-z=M]),body[data-z=L] .sz:not([data-z=L]){opacity:.25}
+body[data-z=S] .sz[data-z=S],body[data-z=M] .sz[data-z=M],body[data-z=L] .sz[data-z=L]{transform:scale(1.12)}
+.mi:target{outline:3px solid #e0a11b;outline-offset:2px}
+.cakes{grid-template-columns:1fr 1fr}.cakes li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px}
+.cakes svg{width:42px;height:42px}.cakes b{font-size:14px;line-height:1.3}.cakes i{font-style:normal;font-weight:800;color:var(--brand)}
+.mcta{display:flex;align-items:center;gap:12px;margin:18px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff4e0,#ffe3d6);border:1px solid #f3d2bf}
+.mcta>svg{flex:0 0 48px;width:48px;height:48px}.mcta div{flex:1;font-size:13px;color:var(--mute)}.mcta b{display:block;color:var(--ink);font-size:15px}.mcta .btn{margin:0;flex:0 0 auto;padding:10px 14px;border-radius:10px}
+.hot li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:8px 12px;font-size:15px}.hot a{font-weight:700;text-decoration:none}
+
+/* 12/2026 menu trên cùng: gọn, thanh tab gạch chân, icon tự vẽ, nút ☰ mở bảng tất cả trang */
+header{background:linear-gradient(120deg,#b8261d,#8a1a14 70%,#6e140f)}
+.top{padding:8px 0 4px;gap:8px}header.sc .top{padding:6px 0 2px}
+.logo{font-size:16px;gap:8px;min-width:0}.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo i{width:30px;height:30px;border-radius:9px}
+.hact{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cta{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;font-size:14px}.cta svg{width:20px;height:20px}
+.mbtn{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-content:center;gap:4px;cursor:pointer;padding:0}
+.mbtn i{display:block;width:18px;height:2px;border-radius:2px;background:#fff}.mbtn:active{transform:scale(.94)}
+nav{gap:2px;padding:0;margin:0 -16px;padding:0 12px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+nav a{position:relative;gap:6px;font-size:14px;font-weight:600;padding:9px 10px 11px;border-radius:0;background:none;color:rgba(255,255,255,.82)}
+nav a svg{width:20px;height:20px;padding:2px;border-radius:6px;background:rgba(255,255,255,.92)}
+nav a:hover{background:none;color:#fff}
+nav a.on{background:none;color:#fff;box-shadow:none;font-weight:800}nav a.on:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#ffd166}
+.mnav{position:fixed;inset:0;z-index:60;background:rgba(30,10,6,.5);display:flex;align-items:flex-start;justify-content:center;padding:10px}.mnav[hidden]{display:none}
+.mnav-in{width:100%;max-width:520px;background:var(--bg);border-radius:20px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:dn .18s ease-out}
+@keyframes dn{from{transform:translateY(-12px);opacity:0}}
+.mnav-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:17px}.mnav-x{width:40px;height:40px;border:0;border-radius:12px;background:#f1e4da;font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+.mnav-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mnav-g a{display:grid;grid-template-columns:36px 1fr;column-gap:8px;align-items:center;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.mnav-g a.on{border:2px solid var(--brand)}.mnav-g svg{grid-row:1/3;width:36px;height:36px}.mnav-g b{font-size:14px;line-height:1.2}.mnav-g span{font-size:12px;color:var(--mute);line-height:1.3}
+.mnav-cta{display:block;text-align:center;margin-top:12px;padding:12px;font-size:16px;border-radius:12px}
+html.lock{overflow:hidden}
+@media(min-width:760px){.mbtn{display:none}nav{mask-image:none;-webkit-mask-image:none;margin:0}}
+@media(prefers-reduced-motion:reduce){.mnav-in{animation:none}}
+.mtoc{top:92px}
+
+/* 12/2026 máy tính: khung rộng, menu 1 hàng, cột mã bên phải */
+.side{display:none}
+@media(min-width:1024px){
+.wrap{max-width:1160px;padding:0 24px}
+header .wrap{display:flex;align-items:center;gap:20px}.top{display:contents}.logo{order:0;flex:0 0 auto}nav{order:1;flex:0 1 auto;margin:0 0 0 auto;padding:0;justify-content:flex-start}.hact{order:2}
+nav a{padding:20px 7px;font-size:14px;gap:5px}nav a svg{width:18px;height:18px}nav a.on:after{left:7px;right:7px}header.sc nav a{padding:14px 7px}
+.logo small{display:none}
+main.wrap{display:block}main.two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+.col{max-width:780px}main:not(.two) .col{max-width:none}
+.two .vstrip,.two .vs-h{display:none}
+.side{display:block;position:sticky;top:92px;margin-top:22px}
+.side-in{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 28px rgba(90,30,20,.10)}
+.side-h{margin:0;font-weight:800;font-size:17px}.side-s{margin:2px 0 10px;font-size:13px;color:var(--ok);font-weight:600}
+.side .vs{min-width:0;margin:0 0 8px;box-shadow:none;transition:border-color .15s,transform .15s}.side .vs:hover{border-color:var(--brand);transform:translateX(2px)}
+.side .vs span{flex:1}.side .vs i{font-style:normal;font-size:13px;font-weight:800;color:#fff;background:var(--brand);padding:6px 10px;border-radius:8px;white-space:nowrap}
+.side-all{display:block;text-align:center;font-weight:700;font-size:14px;margin-top:6px}
+h1{font-size:34px}.ph-art{width:120px;height:120px}
+.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 20px}.hero p{margin:0;flex:1;min-width:260px}.pick{flex:0 0 100%;margin:0;padding:0}
+.tks{grid-template-columns:repeat(3,1fr);gap:16px}
+.steps{grid-template-columns:repeat(3,1fr)}.gcards{grid-template-columns:repeat(4,1fr)}.mlist{grid-template-columns:1fr 1fr}.cakes{grid-template-columns:repeat(4,1fr)}
+.mtoc{top:66px;margin:10px 0;padding:8px 0;border-radius:0}
+footer .wrap{max-width:1160px}
+}
+@media(min-width:1024px) and (max-width:1199px){nav a svg{display:none}}
+.gcards a{display:grid;grid-template-columns:40px 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;gap:0 8px}.gcards a svg{grid-row:1/4;width:40px;height:40px}.gcards b{font-size:14px;line-height:1.25}.gcards span{font-size:12px}.gcards i{font-size:13px}
 """
 # 11/12/2026: giống site cũ. Máy tính: bấm "Lấy mã" hiện mã QR (mã nằm trong Zalo mini app, chỉ mở trên điện thoại).
 # Điện thoại: chuyển thẳng sang link lấy mã như cũ.
@@ -112,6 +255,11 @@ load(function(){c.innerHTML="";new QRCode(c,{text:u,width:220,height:220,correct
 if(typeof gtag==="function")gtag("event","voucher_qr_shown",{placement:src,page_path:location.pathname})})})();</script>"""
 
 
+NAV_ART = {"": "i-tk", "ma-giam-gia-highlands-coffee/": "i-bill", "highlands-mua-1-tang-1/": "i-gift", "khuyen-mai-highlands/": "i-card",
+           "menu-highlands-coffee/": "d-pd", "gio-mo-cua-highlands/": "i-clock", "gioi-thieu/": "i-shield"}
+NAV_SUB = {"": "Mã còn dùng được", "ma-giam-gia-highlands-coffee/": "Theo mức hóa đơn", "highlands-mua-1-tang-1/": "Tháng này có không",
+           "khuyen-mai-highlands/": "Thẻ ngân hàng, ví", "menu-highlands-coffee/": "Giá từng món S/M/L", "gio-mo-cua-highlands/": "Mở, đóng cửa mấy giờ",
+           "gioi-thieu/": "Cách kiểm tra mã"}
 PAGES = [  # slug, nav label, icon
     ("", "Hôm nay", "🎟️"),
     ("ma-giam-gia-highlands-coffee/", "Mã giảm giá", "💸"),
@@ -133,7 +281,7 @@ def faq_html(faqs):
         f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faqs)
 
 
-def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans="", extra=None):
+def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans="", extra=None, art=None, top=""):
     url = S["domain"] + "/" + slug
     graph = [
         {"@type": "Organization", "@id": S["domain"] + "/#org", "name": S["name"], "url": S["domain"] + "/",
@@ -157,9 +305,13 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
             {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]})
     if faqs:
         graph.append(faq_schema(faqs))
-    preload = f'<link rel="preload" as="image" href="{D["vouchers"][0]["img"]}" fetchpriority="high">' if stick else ""
+    preload = ""  # 12/2026: thẻ mã là SVG nội tuyến, không còn ảnh cần preload
     robots = "index,follow,max-image-preview:large" if S["allow_index"] else "noindex,nofollow"
-    nav = "".join(f'<a href="/{s}"{" class=on aria-current=page" if s == slug else ""}><span aria-hidden="true">{ic}</span>{E(l)}</a>' for s, l, ic in PAGES)
+    nav = "".join(f'<a href="/{s}"{" class=on aria-current=page" if s == slug else ""}>{use(NAV_ART.get(s, "i-tk"))}{E(l)}</a>' for s, l, ic in PAGES)
+    drawer = ('<div id="mnav" class="mnav" hidden><div class="mnav-in" role="dialog" aria-modal="true" aria-label="Tất cả trang">'
+              '<div class="mnav-h"><b>Voucher Highlands</b><button type="button" class="mnav-x" aria-label="Đóng menu">×</button></div><div class="mnav-g">'
+              + "".join(f'<a href="/{s}"{" class=on aria-current=page" if s == slug else ""}>{use(NAV_ART.get(s, "i-tk"))}<b>{E(l)}</b><span>{E(NAV_SUB.get(s, ""))}</span></a>' for s, l, ic in PAGES)
+              + f'</div><a class="btn mnav-cta" href="/#ma" data-src="menu-drawer">🎟️ Xem {len(D["vouchers"])} mã dùng được hôm nay</a></div></div>')
     ga = ""
     if S["ga4"]:
         ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={S["ga4"]}"></script>'
@@ -171,13 +323,16 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
 <meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="{S["name"]}">
-<meta property="og:image" content="{S["domain"]}{D["vouchers"][0]["img"]}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{S["domain"]}/img/voucher-highlands-hom-nay-og.jpg"><meta name="twitter:card" content="summary_large_image">
 {preload}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#a3241c">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>{ga}
-</head><body{" class=has-sticky" if stick else ""}><header id="hd"><div class="wrap"><div class="top"><a class="logo" href="/"><i><svg viewBox="8 6 48 50" width="22" height="22" aria-hidden="true"><path d="M14 24h32l-3 24a6 6 0 0 1-6 5H23a6 6 0 0 1-6-5z" fill="#a3241c"/><path d="M46 28h3a6 6 0 0 1 0 12h-4" stroke="#a3241c" stroke-width="4" fill="none"/><path d="M24 10c-3 3 3 5 0 9M32 10c-3 3 3 5 0 9" stroke="#e0a23a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="25" cy="32" r="3.2" fill="#fff"/><circle cx="35" cy="43" r="3.2" fill="#fff"/><path d="M37 30L23 45" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></i><span>Voucher Highlands<small>Mã còn dùng được hôm nay</small></span></a><a class="cta" href="/#ma" data-src="top-cta">🎟️ Lấy mã</a></div><nav aria-label="Menu chính">{nav}</nav></div></header>
-<script>(function(){{var h=document.getElementById("hd"),t=0;function f(){{h.classList.toggle("sc",scrollY>24)}}addEventListener("scroll",function(){{if(!t){{t=1;requestAnimationFrame(function(){{f();t=0}})}}}},{{passive:true}});f();var a=h.querySelector("nav a.on");if(a&&a.scrollIntoView)a.parentNode.scrollLeft=a.offsetLeft-16}})();</script>
-<main class="wrap"><h1>{E(h1)}</h1><p class="upd">Cập nhật {D["today"]}</p>{('<p class="tldr ans">' + ans + "</p>") if ans else ""}{body}{faq_html(faqs) if faqs else ""}</main>{sticky(slug or "home") if stick else ""}
+</head><body{" class=has-sticky" if stick else ""}>{SPRITE}<header id="hd"><div class="wrap"><div class="top"><a class="logo" href="/"><i><svg viewBox="8 6 48 50" width="22" height="22" aria-hidden="true"><path d="M14 24h32l-3 24a6 6 0 0 1-6 5H23a6 6 0 0 1-6-5z" fill="#a3241c"/><path d="M46 28h3a6 6 0 0 1 0 12h-4" stroke="#a3241c" stroke-width="4" fill="none"/><path d="M24 10c-3 3 3 5 0 9M32 10c-3 3 3 5 0 9" stroke="#e0a23a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="25" cy="32" r="3.2" fill="#fff"/><circle cx="35" cy="43" r="3.2" fill="#fff"/><path d="M37 30L23 45" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></i><span>Voucher Highlands<small>Mã còn dùng được hôm nay</small></span></a><span class="hact"><a class="cta" href="/#ma" data-src="top-cta">{use("i-tk")}Lấy mã</a><button type="button" class="mbtn" aria-label="Mở menu" aria-controls="mnav" aria-expanded="false"><i></i><i></i><i></i></button></span></div><nav aria-label="Menu chính">{nav}</nav></div></header>{drawer}
+<script>(function(){{var h=document.getElementById("hd"),t=0;function f(){{h.classList.toggle("sc",scrollY>24)}}addEventListener("scroll",function(){{if(!t){{t=1;requestAnimationFrame(function(){{f();t=0}})}}}},{{passive:true}});f();var a=h.querySelector("nav a.on");if(a&&a.scrollIntoView)a.parentNode.scrollLeft=a.offsetLeft-16;
+var m=document.getElementById("mnav"),b=h.querySelector(".mbtn");function sh(o){{m.hidden=!o;b.setAttribute("aria-expanded",o);document.documentElement.classList.toggle("lock",o);if(o)m.querySelector(".mnav-x").focus()}}
+b.addEventListener("click",function(){{sh(m.hidden)}});m.addEventListener("click",function(e){{if(e.target===m||e.target.closest(".mnav-x"))sh(false)}});
+document.addEventListener("keydown",function(e){{if(e.key==="Escape"&&!m.hidden)sh(false)}})}})();</script>
+<main class="wrap{' two' if slug else ''}"><div class="col"><div class="ph"><div><h1>{E(h1)}</h1><p class="upd">Cập nhật {D["today"]}</p></div>{use(art, "ph-art") if art else ""}</div>{top}{('<p class="tldr ans">' + ans + "</p>") if ans else ""}{body}{faq_html(faqs) if faqs else ""}</div>{side(slug.strip("/") or "home") if slug else ""}</main>{sticky(slug or "home") if stick else ""}
 <footer><div class="wrap">Trang tổng hợp độc lập, không thuộc Highlands Coffee. Mã lấy miễn phí trong Zalo mini app Highlands; một số nút là liên kết tiếp thị.
 Theo dõi bài mỗi sáng trên <a href="{S["fb_page"]}" rel="nofollow">Facebook</a>. Cập nhật {D["checked"]}.</div></footer>{QR}</body></html>"""
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
@@ -206,35 +361,69 @@ def iso(dmy):
     return f"{y}-{m}-{d}"
 
 
+def save_txt(v):
+    if v["id"] == "20pt":
+        return "Tối đa 20%"
+    if v["off"] and v["min"]:
+        return f"Tiết kiệm ~{round(v['off'] * 100 / v['min'])}%"
+    return "Miễn phí 1 ly"
+
+
 def cards(page_id, eager=2):
+    # 12/2026: thẻ mã dạng vé, 1 cột trên điện thoại, hình đồ uống tự vẽ (không dùng ảnh có logo Highlands).
     out = []
-    for i, v in enumerate(D["vouchers"]):
-        pct = f"Tiết kiệm ~{round(v['off'] * 100 / v['min'])}%" if v["off"] and v["min"] else "Miễn phí 1 ly"
-        if v["id"] == "20pt":
-            pct = "Tối đa 20%"
+    for v in D["vouchers"]:
         best = '<span class="rib">🔥 Lời nhất</span>' if v.get("best") else ""
-        load = "eager" if i < eager else "lazy"
         href = aff(v['id'], page_id)
-        out.append(f"""<article class="vc{' best' if v.get('best') else ''}">
-<a class="pic" href="{href}" data-src="{v['id']}-img" rel="nofollow sponsored" aria-label="Lấy mã {E(v['short'])}">
-<img src="{v['img']}" width="400" height="600" loading="{load}" decoding="async" alt="Voucher Highlands {E(v['short'])} {E(v['cond'])}">{best}
-<span class="save">{pct}</span></a>
-<div class="vb"><h3><span class="amt">{E(v['short'])}</span> <span class="cond">{E(v['cond'])}</span></h3>
+        big = v["badge"].lstrip("-")
+        lab = "Giảm" if v["badge"].startswith("-") else "Ưu đãi"
+        out.append(f"""<article class="tk{' best' if v.get('best') else ''}" id="v-{v['id']}" data-min="{v['min']}">
+<a class="tk-l" href="{href}" data-src="{v['id']}-img" rel="nofollow sponsored" aria-label="Lấy mã {E(v['short'])} {E(v['cond'])}">{use(voucher_art(v))}<small>{lab}</small><span class="v">{E(big)}</span></a>
+<div class="tk-r">{best}<h3>{E(v['short'])} <span>{E(v['cond'])}</span></h3>
 <p class="full">{E(v['title'])}</p><p class="note">{E(v['note'])}</p>
-<p class="meta"><span class="ok">✓ Kiểm tra {D['checked'][:5]}</span> <span class="left" data-exp="{D['expires_iso']}">HSD {D['expires'][:5]}</span></p>
+<p class="meta"><span class="sv">{save_txt(v)}</span> <span class="ok">✓ Kiểm {D['checked'][:5]}</span> <span class="left" data-exp="{D['expires_iso']}">HSD {D['expires'][:5]}</span></p>
 <a class="btn" data-src="{v['id']}" href="{href}" rel="nofollow sponsored">Lấy mã ngay <span aria-hidden="true">→</span></a></div></article>""")
     js = ("<script>(function(){var n=new Date();document.querySelectorAll('.left[data-exp]').forEach(function(e){"
           "var d=Math.ceil((new Date(e.dataset.exp+'T23:59:59+07:00')-n)/864e5);"
-          "if(d<0){e.textContent='Đã hết hạn';e.closest('.vc').classList.add('gone')}"
+          "if(d<0){e.textContent='Đã hết hạn';e.closest('.tk').classList.add('gone')}"
           "else if(d<=3){e.textContent='⏰ Còn '+(d||'<1')+' ngày';e.classList.add('hot')}"
           "else e.textContent='Còn '+d+' ngày'})})();</script>")
-    return '<div class="grid">' + "".join(out) + "</div>" + js
+    return '<div class="tks">' + "".join(out) + "</div>" + js
+
+
+def side(page_id):
+    # Máy tính: cột phải dính theo khi cuộn, luôn có danh sách mã để lấy ngay.
+    items = "".join(
+        f'<a class="vs" href="{aff(v["id"], page_id)}" data-src="{v["id"]}-side" rel="nofollow sponsored">{use(voucher_art(v))}'
+        f'<span><b>{E(v["short"])}</b><small>{E(v["cond"])}</small></span><i>Lấy mã</i></a>' for v in D["vouchers"])
+    return (f'<aside class="side" aria-label="Mã dùng được hôm nay"><div class="side-in"><p class="side-h">🎟️ {len(D["vouchers"])} mã dùng được hôm nay</p>'
+            f'<p class="side-s">Hạn {D["expires"]} · kiểm {D["checked"][:5]}</p>{items}<a class="side-all" href="/#ma">Xem chi tiết từng mã →</a></div></aside>')
+
+
+def vstrip(page_id, title="Mã dùng được hôm nay"):
+    # Dải mã nhỏ cuộn ngang cho các trang nội dung: bấm là lấy mã ngay, không phải quay về trang chủ.
+    items = "".join(
+        f'<a class="vs" href="{aff(v["id"], page_id)}" data-src="{v["id"]}-strip" rel="nofollow sponsored">{use(voucher_art(v))}'
+        f'<span><b>{E(v["short"])}</b><small>{E(v["cond"])}</small></span></a>' for v in D["vouchers"])
+    return (f'<div class="vs-h"><span>🎟️ {E(title)}</span><a href="/#ma">Xem tất cả</a></div>'
+            f'<div class="vstrip" aria-label="Mã giảm giá đang có">{items}</div>')
 
 
 def sticky(page_id):
     v = next((x for x in D["vouchers"] if x.get("best")), D["vouchers"][0])
     return (f'<div class="sticky"><div><b>{E(v["short"])}</b> {E(v["cond"])}<small>Miễn phí qua Zalo · 1 chạm</small></div>'
             f'<a class="btn" data-src="sticky" href="{aff(v["id"], page_id)}" rel="nofollow sponsored">Lấy mã →</a></div>')
+
+
+HOURS = [("Mặt phố", "7:00 – 23:00", 7, 23), ("Mở sớm (vd. phố đi bộ Nguyễn Huệ)", "6:00 hoặc 6:30 – 23:00", 6, 23),
+         ("Trong tòa văn phòng", "7:00 – 22:00", 7, 22), ("Phục vụ giờ hành chính", "7:00 – 18:00, có nơi nghỉ Chủ nhật", 7, 18),
+         ("Sân bay Tân Sơn Nhất", "Một số điểm 24/24", 0, 24)]
+
+
+def hours_bars():
+    li = "".join(f'<li><div class="lb">{E(n)}<span>{E(t)}</span></div><div class="bar"><i style="left:{a*100/24:.1f}%;width:{(b-a)*100/24:.1f}%"></i></div></li>'
+                 for n, t, a, b in HOURS)
+    return f'<div class="bar-x" aria-hidden="true"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div><ul class="hrs">{li}</ul>'
 
 
 RULES = [
@@ -251,33 +440,45 @@ def build():
     dd = D["today"][:5]
     urls = []
     # 1. Trang chủ
-    body = f"""<span class="stamp">Hôm nay <span id="dd">{dd}</span>: {n} mã còn dùng được</span><script>(function(){{var d=new Date(),e=document.getElementById("dd");if(e&&d<=new Date("{D['expires_iso']}T23:59:59+07:00"))e.textContent=("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)}})();</script>
-
-<p class="lead" id="ma">Bấm vào mã muốn dùng, Zalo mở ra, nhận mã và đưa nhân viên quét tại quầy.</p>{cards('home')}
+    have = {v["id"] for v in D["vouchers"]}
+    picks = "".join(f'<button type="button" data-p="{i}">{t}</button>' for i, t in
+                    (("30k", "2 người"), ("40k", "3 người"), ("65k", "4 người"), ("20pt", "Nhóm 6+"), ("2t1", "Mua 3 ly")) if i in have)
+    ans_home = f"Hôm nay {dd} có {n} mã Highlands Coffee còn dùng được đến {D['expires']}: {money_codes()}, 1 mã Mua 2 tặng 1 và 1 mã giảm đến 20% cho đơn từ 500K. Mã lấy miễn phí trong Zalo mini app Highlands, dùng tại quầy, mỗi hóa đơn 1 mã."
+    body = f"""<div class="hero" id="ma"><span class="stamp">✓ Hôm nay <span id="dd">{dd}</span>: {n} mã còn dùng được</span><script>(function(){{var d=new Date(),e=document.getElementById("dd");if(e&&d<=new Date("{D['expires_iso']}T23:59:59+07:00"))e.textContent=("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)}})();</script>
+<p class="lead">Bấm <b>Lấy mã ngay</b>, Zalo mở ra, nhận mã và đưa nhân viên quét tại quầy. Miễn phí, mỗi hóa đơn 1 mã.</p>
+{('<div class="pick" role="group" aria-label="Chọn mã theo số người"><b>Đi mấy người?</b>' + picks + '</div>') if picks else ''}</div>
+<script>(function(){{var g=document.querySelector(".pick");if(!g)return;g.addEventListener("click",function(e){{var b=e.target.closest("button");if(!b)return;
+g.querySelectorAll("button").forEach(function(x){{x.classList.toggle("on",x===b)}});var c=document.getElementById("v-"+b.dataset.p);if(!c)return;
+document.querySelectorAll(".tk.hl").forEach(function(x){{x.classList.remove("hl")}});c.scrollIntoView({{behavior:"smooth",block:"center"}});void c.offsetWidth;c.classList.add("hl");
+if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})}})();</script>
+{cards('home')}
+<p class="tldr ans">{ans_home}</p>
 <h2>Đi mấy người thì dùng mã nào</h2><div class="tbl"><table><tr><th>Số người</th><th>Gọi gì</th><th>Tổng</th><th>Mã hợp nhất</th><th>Còn trả</th></tr>
 <tr><td>2</td><td>2 Freeze L (69K)</td><td>138K</td><td>-30K</td><td>108K</td></tr>
 <tr><td>3</td><td>3 Trà L (65K)</td><td>195K</td><td>-40K</td><td>155K</td></tr>
 <tr><td>3</td><td>3 Freeze L</td><td>207K</td><td>-50K</td><td>157K</td></tr>
 <tr><td>4</td><td>4 Trà L</td><td>260K</td><td>-65K</td><td>195K</td></tr></table></div>
 <p>Giá từng món xem ở <a href="/menu-highlands-coffee/">menu Highland Coffee kèm giá</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">ưu đãi thẻ đang chạy</a>.</p>
-<h2>3 bước lấy và dùng mã</h2><ol><li>Bấm "Lấy mã qua Zalo", mini app Highlands mở ra, chọn mã và bấm nhận.</li>
-<li>Ra quầy gọi món trước, sau đó đưa mã cho nhân viên quét rồi mới trả tiền.</li>
-<li>Có app HighlandsĐI thì đưa thêm mã thành viên để tích điểm.</li></ol>
+<h2>3 bước lấy và dùng mã</h2><ol class="steps"><li>{use("i-phone")}<span>Bấm "Lấy mã ngay", mini app Highlands trong Zalo mở ra, chọn mã và bấm nhận.</span></li>
+<li>{use("i-scan")}<span>Ra quầy gọi món trước, sau đó đưa mã cho nhân viên quét rồi mới trả tiền.</span></li>
+<li>{use("i-star")}<span>Có app HighlandsĐI thì đưa thêm mã thành viên để tích điểm.</span></li></ol>
 <figure class="vid"><video controls preload="none" playsinline width="1080" height="1920" poster="/video/huong-dan-lay-ma.jpg"><source src="/video/huong-dan-lay-ma.mp4" type="video/mp4"></video><figcaption>Video 30 giây: cách lấy mã và dùng tại quầy</figcaption></figure>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"VideoObject","name":"Cách lấy voucher Highlands miễn phí qua Zalo","description":"Hướng dẫn 30 giây: chọn mã hợp hóa đơn, bấm Lấy mã ngay, nhận mã trong Zalo và đưa nhân viên quét tại quầy.","thumbnailUrl":S["domain"]+"/video/huong-dan-lay-ma.jpg","contentUrl":S["domain"]+"/video/huong-dan-lay-ma.mp4","uploadDate":"2026-11-26","duration":"PT30S"},ensure_ascii=False)}</script>
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
     faqs = RULES + [("Voucher Highland hôm nay có những mã nào?", f"Hôm nay có {n} mã Highlands còn hạn đến {D['expires']}: {money_codes()}, Mua 2 tặng 1 và giảm đến 20% cho đơn từ 500K. Tất cả lấy miễn phí trong Zalo mini app Highlands."), ("Bao giờ có mã tháng mới?", "Mã tháng mới thường lên đầu tháng. Trang này cập nhật ngay khi có.")]
     urls.append(page("", f"Voucher Highland Hôm Nay {dd}: {n} Mã Highlands Coffee Còn Dùng",
                      f"Voucher Highland hôm nay {dd}: mã Highlands giảm 30K–65K theo hóa đơn, Mua 2 tặng 1, giảm 20% đơn 500K. Ghi rõ ngưỡng, hạn dùng và ngày kiểm tra.",
-                     f"Voucher Highland hôm nay: {n} mã còn dùng được", body, faqs, None, True,
-                     f"Hôm nay {dd} có {n} mã Highlands Coffee còn dùng được đến {D['expires']}: {money_codes()}, 1 mã Mua 2 tặng 1 và 1 mã giảm đến 20% cho đơn từ 500K. Mã lấy miễn phí trong Zalo mini app Highlands, dùng tại quầy, mỗi hóa đơn 1 mã.",
-                     [offers_list()]))
+                     f"Voucher Highland hôm nay: {n} mã còn dùng được", body, faqs, None, True, "", [offers_list()]))
     # 2. Mã giảm giá
+    mx = max(v["min"] for v in D["vouchers"]) or 1
+    ladder = '<div class="lad" aria-hidden="true">' + "".join(
+        f'<div><span>{v["min"]//1000}K</span><i style="width:{max(30, round(v["min"]*100/mx))}%">{E(v["badge"])} · {save_txt(v)}</i></div>'
+        for v in sorted(D["vouchers"], key=lambda x: x["min"]) if v["min"]) + "</div>"
     rows = "".join(f"<tr><td>{v['min']//1000}K</td><td>{v['off']//1000}K</td><td>~{round(v['off']*100/v['min'])}%</td><td>{D['expires'][:5]}</td></tr>"
                    for v in D["vouchers"] if v["off"])
     body = f"""<span class="stamp">Bảng mã tháng {month} · kiểm tra {D['checked']}</span>
 <div class="tldr">Mã giảm giá Highlands Coffee xếp theo <b>mức hóa đơn</b>, để biết gọi thêm gì cho đủ ngưỡng và vì sao mã đôi khi bị quầy từ chối.</div>
-<h2>Bảng mã theo hóa đơn</h2><div class="tbl"><table><tr><th>Hóa đơn từ</th><th>Giảm</th><th>Tương đương</th><th>Hạn</th></tr>{rows}
+<h2>Bảng mã theo hóa đơn</h2>{ladder}<div class="tbl"><table><tr><th>Hóa đơn từ</th><th>Giảm</th><th>Tương đương</th><th>Hạn</th></tr>{rows}
 <tr><td>500K</td><td>đến 20%</td><td>≤20%</td><td>{D['expires'][:5]}</td></tr></table></div>
 <p>Ngoài ra có mã <a href="/highlands-mua-1-tang-1/">Highland mua 2 tặng 1</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">khuyến mãi Highlands theo thẻ</a>.</p>
 <h2>Thiếu vài nghìn cho đủ ngưỡng thì gọi thêm gì</h2>
@@ -293,12 +494,13 @@ def build():
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}. Giá món theo order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
     urls.append(page("ma-giam-gia-highlands-coffee/", f"Mã Giảm Giá Highland Coffee {month} – Bảng Mã Theo Hóa Đơn",
                      f"Bảng mã giảm giá Highlands Coffee tháng {month} theo mức hóa đơn 135K–500K, cách gom món cho đủ ngưỡng và lý do mã bị từ chối.",
-                     f"Mã giảm giá Highland Coffee tháng {month}", body, RULES + [("Mã giảm giá Highlands lấy ở đâu?", "Trong Zalo mini app Highlands, miễn phí. Không cần mua mã của ai."), ("Mã Highland nào lời nhất?", "Tính theo phần trăm thì mã giảm 65K cho hóa đơn từ 249K lời nhất, khoảng 26%. Đi 1–2 người thì mã giảm 30K cho đơn từ 135K dễ dùng hơn."), ("Có mã Highlands cho ShopeeFood, GrabFood không?", "Mã Zalo không dùng khi đặt giao hàng. Đặt qua ứng dụng thì dùng mã của chính ứng dụng đó.")], "Mã giảm giá", True,
+                     f"Mã giảm giá Highland Coffee tháng {month}", body, RULES + [("Mã giảm giá Highlands lấy ở đâu?", "Trong Zalo mini app Highlands, miễn phí. Không cần mua mã của ai."), ("Mã Highland nào lời nhất?", "Tính theo phần trăm thì mã giảm 65K cho hóa đơn từ 249K lời nhất, khoảng 26%. Đi 1–2 người thì mã giảm 30K cho đơn từ 135K dễ dùng hơn."), ("Có mã Highlands cho ShopeeFood, GrabFood không?", "Mã Zalo không dùng khi đặt giao hàng. Đặt qua ứng dụng thì dùng mã của chính ứng dụng đó.")], "Mã giảm giá", True, art="i-tk", top=vstrip("ma-giam-gia"), ans=
                      f"Tháng {month} Highlands Coffee có các mã giảm tiền theo hóa đơn: {money_codes()}, cộng mã giảm đến 20% cho đơn từ 500K. Ngưỡng tính trên tổng tiền trước giảm, mỗi hóa đơn 1 mã, hạn {D['expires']}, chỉ dùng tại quầy, không dùng ở sân bay hay khi đặt ShopeeFood, GrabFood.",
-                     [offers_list()]))
+                     extra=[offers_list()]))
     # 3. Mua 1 tặng 1
     body = f"""<span class="stamp">Tình trạng {dd}: Mua 2 tặng 1 đang có · Mua 1 tặng 1 chưa có đợt mới</span>
-<h2>Mua 2 tặng 1 tháng {month}</h2><ul><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L</li><li>Tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S</li><li>Hạn {D['expires']}, dùng tại quầy, 1 mã mỗi hóa đơn</li></ul>
+<h2>Mua 2 tặng 1 tháng {month}</h2>
+<div class="eq" aria-hidden="true"><figure>{use("d-tra")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">+</span><figure>{use("d-mt")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">=</span><figure>{use("d-phin")}<figcaption><b>Tặng ly S</b>cà phê</figcaption></figure></div><ul><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L</li><li>Tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S</li><li>Hạn {D['expires']}, dùng tại quầy, 1 mã mỗi hóa đơn</li></ul>
 <p>Mẹo: đi 3 người thì 2 người gọi trà hoặc Freeze cỡ L, người thứ ba nhận ly cà phê tặng. Ví dụ 2 Trà Thạch Đào L (130K) là có thêm 1 Phin Đen Đá S (29K).</p>
 <a class="btn" data-src="2t1" href="{aff('2t1', 'mua-1-tang-1')}" rel="nofollow sponsored">Lấy mã Mua 2 tặng 1</a>
 <h2>Highlands có mua 1 tặng 1 không?</h2><p>Tháng {month} chưa thấy mã Mua 1 tặng 1 trong Zalo. Những đợt trước mã này lên bất chợt và hết rất nhanh. Các bài cũ trên mạng ghi "thứ 3, thứ 5" hay "thứ 3, thứ 6", nhưng Highlands không công bố lịch cố định nào.</p>
@@ -309,7 +511,7 @@ def build():
                      f"Highlands mua 1 tặng 1 tháng {month} có không, mua 2 tặng 1 áp dụng món nào, ly tặng cỡ gì và cách biết khi có đợt mới.",
                      "Highlands mua 1 tặng 1 và mua 2 tặng 1", body,
                      [("Ly tặng có đổi size được không?", "Ly tặng là cỡ S theo điều kiện mã. Muốn lớn hơn thì hỏi quầy có cho bù tiền không."),
-                      ("Mua 2 tặng 1 có dùng chung mã giảm tiền được không?", "Không, mỗi hóa đơn chỉ 1 mã.")], "Mua 1 tặng 1", False,
+                      ("Mua 2 tặng 1 có dùng chung mã giảm tiền được không?", "Không, mỗi hóa đơn chỉ 1 mã.")], "Mua 1 tặng 1", False, art="i-gift", top=vstrip("mua-1-tang-1"), ans=
                      f"Tháng {month} Highlands chưa có mã Mua 1 tặng 1. Đang có mã Mua 2 tặng 1: mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L, tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S. Mã miễn phí trong Zalo mini app Highlands, hạn {D['expires']}, dùng tại quầy, mỗi hóa đơn 1 mã."))
     # 4. Menu
     def slugify(t):
@@ -320,17 +522,20 @@ def build():
     tabs, toc, quick, sections = "", "", "", []
     for g in D["menu"]:
         gid = slugify(g["group"])
-        r = "".join(f"<tr id='{slugify(n)}'><td>{E(n)}</td><td>{k(s)}</td><td>{k(m)}</td><td>{k(l)}</td></tr>" for n, s, m, l in g["items"])
-        tabs += f"<h2 id='{gid}'>{E(g['group'])} Highlands</h2><div class='tbl'><table><tr><th>Món</th><th>S</th><th>M</th><th>L</th></tr>{r}</table></div>"
+        ga = GROUP_ART.get(g['group'], 'd-hot')
+        r = "".join(f"<li class='mi' id='{slugify(n)}'>{use(ga)}<div><b>{E(n)}</b><span class='szs'>" + "".join(
+            f"<span class='sz{'' if v else ' no'}' data-z='{z}'><i>{z}</i>{k(v)}</span>" for z, v in (("S", s), ("M", m), ("L", l))) + "</span></div></li>"
+            for n, s, m, l in g["items"])
+        tabs += f"<section class='mg' aria-labelledby='{gid}'><h2 id='{gid}'>{use(ga, 'hi')}{E(g['group'])} Highlands</h2><ul class='mlist'>{r}</ul></section>"
         toc += f'<a href="#{gid}">{E(g["group"])}</a>'
         ps = [x for it in g["items"] for x in it[1:] if x]
-        quick += f"<tr><td><a href='#{gid}'>{E(g['group'])}</a></td><td>{len(g['items'])}</td><td>{min(ps)}K – {max(ps)}K</td></tr>"
+        quick += f"<a href='#{gid}'>{use(GROUP_ART.get(g['group'], 'd-hot'))}<b>{E(g['group'])}</b><span>{len(g['items'])} món</span><i>{min(ps)}K – {max(ps)}K</i></a>"
         sections.append({"@type": "MenuSection", "name": g["group"], "hasMenuItem": [
             {"@type": "MenuItem", "name": n, "offers": [
                 {"@type": "Offer", "name": f"Cỡ {sz}", "price": v * 1000, "priceCurrency": "VND"}
                 for sz, v in (("S", s), ("M", m), ("L", l)) if v]} for n, s, m, l in g["items"]]})
     cp = [c[1] for c in D["cakes"]]
-    quick += f"<tr><td><a href='#banh'>Bánh</a></td><td>{len(cp)}</td><td>{min(cp)}K – {max(cp)}K</td></tr>"
+    quick += f"<a href='#banh'>{use('d-banh')}<b>Bánh</b><span>{len(cp)} loại</span><i>{min(cp)}K – {max(cp)}K</i></a>"
     toc += '<a href="#banh">Bánh</a><a href="#goi-gi-cho-re">Gọi gì cho rẻ</a>'
     sections.append({"@type": "MenuSection", "name": "Bánh", "hasMenuItem": [
         {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": p * 1000, "priceCurrency": "VND"}} for n, p in D["cakes"]]})
@@ -342,18 +547,25 @@ def build():
         s, m, l = allit[n]
         return ", ".join(f"{v}K cỡ {z}" for z, v in (("S", s), ("M", m), ("L", l)) if v)
     hot_names = [n for n in ["Trà Sen Vàng Cốm Non", "MatchaĐI Latte Dâu Tây", "Americano Đào", "PhinĐI Kem Sữa", "Phin Sữa Đá", "MatchaĐI Latte", "Freeze Trà Xanh"] if n in allit]
-    hot = "<ul>" + "".join(f"<li><a href='#{slugify(n)}'>{E(n)}</a>: {pr(n)}.</li>" for n in hot_names) + "</ul>"
+    hot = "<ul class='hot'>" + "".join(f"<li><a href='#{slugify(n)}'>{E(n)}</a>: {pr(n)}.</li>" for n in hot_names) + "</ul>"
     item_faqs = [(f"{n} Highland giá bao nhiêu?", f"{n} giá {pr(n)} tại quầy (kiểm {D['menu_checked']}).") for n in hot_names[:4]]
     nitems = sum(len(g["items"]) for g in D["menu"])
-    cr = "".join(f"<tr><td>{E(n)}</td><td>{p}K</td></tr>" for n, p in D["cakes"])
+    cr = "".join(f"<li>{use('d-banh')}<b>{E(n)}</b><i>{p}K</i></li>" for n, p in D["cakes"])
     body = f"""<span class="stamp">Giá kiểm {D['menu_checked']} trên order.highlandscoffee.com.vn</span>
 <div class="tldr">Menu Highlands Coffee {month}: cà phê phin rẻ nhất 29K (cỡ S), PhinĐI 45–55K, trà 45–65K, Freeze 55–69K, MatchaĐI 59–75K, bánh từ 14K. Giá tại quầy, có thể chênh nhẹ ở sân bay và khu du lịch.</div>
-<div class="toc" role="navigation" aria-label="Mục lục menu">{toc}</div>
-<h2 id="tom-tat">Thực đơn Highlands theo nhóm món</h2><div class="tbl"><table><tr><th>Nhóm</th><th>Số món</th><th>Giá</th></tr>{quick}</table></div>
+<div class="toc mtoc" role="navigation" aria-label="Mục lục menu">{toc}</div>
+<h2 id="tom-tat">Thực đơn Highlands theo nhóm món</h2><div class="gcards">{quick}</div>
 <p>Bảng dưới có {nitems} đồ uống và {len(cp)} loại bánh. Mỗi đồ uống ghi giá cỡ S, M, L; dấu – là cỡ đó không bán. Cỡ lớn hơn thường đắt thêm 4K – 10K.</p>
-{tabs}<h2 id="banh">Bánh Highlands</h2><div class="tbl"><table><tr><th>Bánh</th><th>Giá</th></tr>{cr}</table></div>
+<div class="szpick" role="group" aria-label="Xem giá theo cỡ ly"><span>Xem giá cỡ:</span><button type="button" class="on" data-z="">Tất cả</button><button type="button" data-z="S">S</button><button type="button" data-z="M">M</button><button type="button" data-z="L">L</button></div>
+{tabs}<section class="mg" aria-labelledby="banh"><h2 id="banh">{use("d-banh", "hi")}Bánh Highlands</h2><ul class="cakes">{cr}</ul></section>
+<div class="mcta">{use("i-tk")}<div><b>Gọi đủ 135K là giảm 30K</b><span>Lấy mã miễn phí qua Zalo trước khi ra quầy.</span></div><a class="btn" href="/#ma" data-src="menu-cta">Xem mã</a></div>
 <h2 id="hoi-nhieu">Giá các món hay được hỏi</h2>{hot}
-<h2 id="goi-gi-cho-re">Gọi gì cho rẻ</h2><ul><li>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</li><li>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</li><li>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>. Xem <a href="/">mã còn dùng được hôm nay</a>.</li><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L: xem <a href="/highlands-mua-1-tang-1/">mã Mua 2 tặng 1</a> trước khi gọi.</li></ul>
+<script>(function(){{var t=document.querySelector(".mtoc"),h=document.getElementById("hd");if(!t||!h)return;
+function top(){{t.style.top=h.offsetHeight+"px"}}top();addEventListener("resize",top);addEventListener("scroll",function(){{top()}},{{passive:true}});
+var ls=[].slice.call(t.querySelectorAll("a")),ss=ls.map(function(a){{return document.querySelector(a.getAttribute("href"))}});
+if("IntersectionObserver" in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{var i=ss.indexOf(e.target);ls.forEach(function(a,j){{a.classList.toggle("on",i===j)}});var a=ls[i];if(a)t.scrollTo({{left:a.offsetLeft-16,behavior:"smooth"}})}}}})}},{{rootMargin:"-45% 0px -50% 0px"}});ss.forEach(function(x){{x&&io.observe(x)}})}}
+var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e){{var b=e.target.closest("button");if(!b)return;p.querySelectorAll("button").forEach(function(x){{x.classList.toggle("on",x===b)}});document.body.dataset.z=b.dataset.z}})}})();</script>
+<h2 id="goi-gi-cho-re">Gọi gì cho rẻ</h2><div class="combo"><div>{use("d-phin")}<span>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</span></div><div>{use("d-banh")}<span>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</span></div><div>{use("i-people")}<span>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>. Xem <a href="/">mã còn dùng được hôm nay</a>.</span></div><div>{use("i-gift")}<span>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L: xem <a href="/highlands-mua-1-tang-1/">mã Mua 2 tặng 1</a> trước khi gọi.</span></div></div>
 <p>Đi muộn thì xem <a href="/gio-mo-cua-highlands/">giờ đóng cửa Highlands</a> trước.</p>
 <p class="src">Nguồn giá: order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
     urls.append(page("menu-highlands-coffee/", f"Menu Highland Coffee {month} – Bảng Giá Highlands Từng Món S/M/L",
@@ -367,16 +579,13 @@ def build():
                       *item_faqs,
                       ("Menu Highland ở sân bay có khác không?", "Cửa hàng sân bay và khu du lịch có thể bán giá cao hơn bảng này và không nhận mã giảm giá Zalo."),
                       ("Dùng mã giảm giá cho món nào trong menu?", "Mã giảm theo tổng hóa đơn nên áp dụng cho mọi món tại quầy khi đủ ngưỡng, mỗi hóa đơn 1 mã. Mã Mua 2 tặng 1 chỉ cho nhóm món ghi trong điều kiện mã.")],
-                     "Menu & giá", extra=[menu_ld]))
+                     "Menu & giá", extra=[menu_ld], art="d-pd", top=vstrip("menu", "Lấy mã trước khi gọi món")))
     # 5. Giờ mở cửa
     body = """<span class="stamp">Theo trang cửa hàng chính thức, đối chiếu 21/11/2026</span>
 <div class="tldr">Phần lớn cửa hàng Highlands mặt phố mở <b>7:00 – 23:00</b> mỗi ngày. Có nơi mở sớm từ 6:00, cửa hàng trong tòa văn phòng đóng 22:00, vài điểm ở sân bay Tân Sơn Nhất mở cả ngày đêm.</div>
 """ + f"""<p class="ans">Trước khi đi: hôm nay có <b>{n} mã Highlands</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="gio-mo-cua-box">Xem mã hôm nay</a> · <a href="/menu-highlands-coffee/">Menu và giá từng món</a></p>
 """ + """<h2>Highlands mấy giờ đóng cửa?</h2><p>Cửa hàng mặt phố thường đóng lúc <b>23:00</b>, cửa hàng trong tòa văn phòng đóng 22:00, cửa hàng phục vụ giờ hành chính đóng 18:00. Đi muộn thì xem giờ của đúng cửa hàng theo cách ở dưới.</p>
-<h2>Theo loại cửa hàng</h2><div class="tbl"><table><tr><th>Loại</th><th>Giờ thường gặp</th></tr>
-<tr><td>Mặt phố</td><td>7:00 – 23:00</td></tr><tr><td>Mở sớm (vd. phố đi bộ Nguyễn Huệ)</td><td>6:00 hoặc 6:30 – 23:00</td></tr>
-<tr><td>Trong tòa văn phòng</td><td>7:00 – 22:00</td></tr><tr><td>Phục vụ giờ hành chính</td><td>7:00 – 18:00, có nơi nghỉ Chủ nhật</td></tr>
-<tr><td>Sân bay Tân Sơn Nhất</td><td>Một số điểm 24/24</td></tr></table></div>
+<h2>Theo loại cửa hàng</h2>""" + hours_bars() + """
 <p>Trong mẫu 26 cửa hàng ở Quận 1 và Tân Bình (không tính sân bay), 21 cửa hàng mở 7:00 – 23:00.</p>
 <h2>Cách xem giờ của đúng cửa hàng gần bạn</h2><ol><li>Mở trang hệ thống cửa hàng trên highlandscoffee.com.vn.</li><li>Chọn tỉnh và quận.</li><li>Mỗi cửa hàng ghi giờ mở và đóng cửa.</li></ol>
 <p>Lưu ý: mã giảm giá Zalo không dùng ở cửa hàng sân bay, nên nếu định dùng mã thì chọn cửa hàng mặt phố.</p>
@@ -387,7 +596,7 @@ def build():
                      [("Highlands mấy giờ đóng cửa?", "Đa số cửa hàng mặt phố đóng lúc 23:00, trong tòa văn phòng 22:00, cửa hàng giờ hành chính 18:00. Vài điểm ở sân bay Tân Sơn Nhất mở 24/24."),
                       ("Highlands mở cửa từ mấy giờ?", "Đa số mở từ 7:00, một số cửa hàng mở sớm từ 6:00 hoặc 6:30."),
                       ("Highlands có mở 24/24 không?", "Chỉ một số điểm trong sân bay Tân Sơn Nhất. Cửa hàng mặt phố thường đóng lúc 23:00."),
-                      ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa"))
+                      ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa", art="i-clock", top=vstrip("gio-mo-cua", "Lấy mã trước khi đi")))
     # 5b. Khuyến mãi ngân hàng, ví, chương trình có thời hạn (bot thêm vào data.json "promos")
     tday = iso(D["today"])
     live = [p for p in D.get("promos", []) if p["start"] <= tday <= p["end"]]
@@ -399,9 +608,9 @@ def build():
         rows += f"<tr><td><a href='#{p['id']}'>{E(p['short'])}</a></td><td>{E(p['name'].split(': ', 1)[-1])}</td><td>{dm(p['end'])}</td></tr>"
         lis = "".join(f"<li>{E(x)}</li>" for x in p["points"])
         bud = " hoặc đến khi hết ngân sách" if p.get("or_budget") else ""
-        secs += (f"<h2 id='{p['id']}'>{E(p['name'])}</h2><p><b>Thời gian:</b> {dm(p['start'])} – {dm(p['end'])}{bud}. <b>Dành cho:</b> {E(p['who'])}</p>"
+        secs += (f"<section class='pcard'><h2 id='{p['id']}'>{use('i-card')}<span>{E(p['name'])}</span></h2><p><b>Thời gian:</b> {dm(p['start'])} – {dm(p['end'])}{bud}. <b>Dành cho:</b> {E(p['who'])}</p>"
                  f"<ul>{lis}</ul><p><b>Tính thử:</b> {E(p['tip'])}</p>"
-                 f"<p class='src'>Nguồn: <a href='{E(p['source'])}' rel='nofollow noopener' target='_blank'>{E(p['source_name'])}</a>, đối chiếu {p['checked']}.</p>")
+                 f"<p class='src'>Nguồn: <a href='{E(p['source'])}' rel='nofollow noopener' target='_blank'>{E(p['source_name'])}</a>, đối chiếu {p['checked']}.</p></section>")
         plist.append({"@type": "Offer", "name": p["name"], "url": S["domain"] + "/khuyen-mai-highlands/#" + p["id"],
                       "validFrom": p["start"], "validThrough": p["end"] + "T23:59:59+07:00",
                       "offeredBy": {"@type": "Organization", "name": "Highlands Coffee"}})
@@ -422,16 +631,16 @@ def build():
                      [("Highlands có giảm giá khi trả bằng thẻ ngân hàng không?", f"Có, tháng {month} đang có: {names_live}. Mỗi chương trình có điều kiện thẻ riêng, xem từng mục trên trang."),
                       ("Ưu đãi thẻ có dùng khi đặt ShopeeFood, GrabFood không?", "Các chương trình ở đây tính khi thanh toán tại quầy Highlands. Đặt qua ứng dụng giao đồ ăn thì theo khuyến mãi của ứng dụng đó."),
                       ("Làm sao biết thẻ Sacombank của mình có được không?", "Xem 6 số đầu trên thẻ, nếu nằm trong danh sách ở mục Sacombank là được.")] if live else None,
-                     "Khuyến mãi", False,
+                     "Khuyến mãi", False, art="i-card", top=vstrip("khuyen-mai", "Không có thẻ? Dùng mã Zalo"), ans=
                      (f"Tháng {month} có {len(live)} ưu đãi Highlands khi trả bằng thẻ: " + "; ".join(p["name"] + " (đến " + dm(p["end"]) + ")" for p in live) + ". Mã giảm giá Zalo vẫn dùng riêng, mỗi hóa đơn 1 mã.") if live else "",
-                     [{"@type": "ItemList", "name": f"Ưu đãi thẻ Highlands tháng {month}", "itemListElement": [{"@type": "ListItem", "position": i, "item": o} for i, o in enumerate(plist, 1)]}] if plist else None))
+                     extra=[{"@type": "ItemList", "name": f"Ưu đãi thẻ Highlands tháng {month}", "itemListElement": [{"@type": "ListItem", "position": i, "item": o} for i, o in enumerate(plist, 1)]}] if plist else None))
     # 6. Giới thiệu
     body = f"""<p>Voucher Highlands Hôm Nay là trang tổng hợp độc lập, không thuộc Highlands Coffee. Mỗi sáng trang mở Zalo mini app Highlands, ghi lại mã đang có, ngưỡng hóa đơn và hạn dùng, rồi gỡ mã đã hết.</p>
-<h2>Cách kiểm tra</h2><ul><li>Mã: đối chiếu trực tiếp trong Zalo mini app Highlands, ghi ngày kiểm ở mỗi mã.</li><li>Giá món: đối chiếu trên order.highlandscoffee.com.vn.</li><li>Giờ mở cửa: theo trang hệ thống cửa hàng chính thức.</li><li>Thông tin chỉ thấy ở 1 nguồn thì ghi rõ "chưa chắc" hoặc không đăng.</li></ul>
+<h2>Cách kiểm tra</h2><ul class="feat"><li>{use("i-tk")}<span>Mã: đối chiếu trực tiếp trong Zalo mini app Highlands, ghi ngày kiểm ở mỗi mã.</span></li><li>{use("i-bill")}<span>Giá món: đối chiếu trên order.highlandscoffee.com.vn.</span></li><li>{use("i-store")}<span>Giờ mở cửa: theo trang hệ thống cửa hàng chính thức.</span></li><li>{use("i-shield")}<span>Thông tin chỉ thấy ở 1 nguồn thì ghi rõ "chưa chắc" hoặc không đăng.</span></li></ul>
 <h2>Liên hệ</h2><p>Báo mã sai hoặc hết hạn qua <a href="{S['fb_page']}" rel="nofollow">trang Facebook</a>.</p>
 <h2>Liên kết tiếp thị</h2><p>Một số nút "Lấy mã" là liên kết tiếp thị. Bạn không trả thêm đồng nào, mã vẫn miễn phí.</p>"""
     urls.append(page("gioi-thieu/", "Giới Thiệu – Voucher Highlands Hôm Nay", "Ai làm trang Voucher Highlands Hôm Nay, cách kiểm tra mã mỗi sáng và liên hệ.",
-                     "Giới thiệu", body, None, "Giới thiệu"))
+                     "Giới thiệu", body, None, "Giới thiệu", art="i-shield"))
     import shutil
     shutil.copytree(os.path.join(HERE, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(HERE, "video"), os.path.join(OUT, "video"), dirs_exist_ok=True)
