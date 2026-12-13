@@ -110,7 +110,7 @@ footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--line);font
 .tk-r{flex:1;min-width:0;padding:10px 12px 12px;display:flex;flex-direction:column}
 .tk-r:before,.tk-r:after{content:"";position:absolute;left:96px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
 .tk-r:before{top:-9px;box-shadow:inset 0 -1px 0 var(--line)}.tk-r:after{bottom:-9px;box-shadow:inset 0 1px 0 var(--line)}
-.tk h3{font-size:17px;margin:0;line-height:1.3}.tk h3 span{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.tk-p{float:right;width:88px;margin:0 0 6px 10px;text-align:center}.tk-p img{display:block;width:88px;height:132px;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15);background:#f1e4da}.tk-p figcaption{font-size:10px;line-height:1.3;color:var(--mute);margin-top:3px}.tk-r{display:block}.tk .meta,.tk .btn{clear:both}.tk h3{font-size:17px;margin:0;line-height:1.3}.tk h3 span{display:block;font-size:14px;color:var(--mute);font-weight:600}
 .tk .rib{position:static;align-self:flex-start;margin:0 0 4px;font-size:11px;padding:2px 8px}
 .tk .note{font-size:13px;line-height:1.45;margin:4px 0 6px}
 .tk .meta{margin:0 0 8px;font-size:12px}.tk .meta span{white-space:nowrap}.tk .sv{color:var(--c);font-weight:800}
@@ -369,17 +369,27 @@ def save_txt(v):
     return "Miễn phí 1 ly"
 
 
+def photo(v, href, eager):
+    # 13/12 (Long): ảnh khuyến mãi thật của từng mã (ảnh Highlands, ghi nguồn), bấm ảnh cũng lấy mã.
+    if not v.get("img"):
+        return ""
+    lz = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<figure class="tk-p"><a href="{href}" data-src="{v["id"]}-anh" rel="nofollow sponsored">'
+            f'<img src="{v["img"]}" width="400" height="600" {lz} decoding="async" alt="Ảnh khuyến mãi Highlands: {E(v["title"])}"></a>'
+            f'<figcaption>Ảnh: Highlands Coffee</figcaption></figure>')
+
+
 def cards(page_id, eager=2):
     # 12/2026: thẻ mã dạng vé, 1 cột trên điện thoại, hình đồ uống tự vẽ (không dùng ảnh có logo Highlands).
     out = []
-    for v in D["vouchers"]:
+    for i, v in enumerate(D["vouchers"]):
         best = '<span class="rib">🔥 Lời nhất</span>' if v.get("best") else ""
         href = aff(v['id'], page_id)
         big = v["badge"].lstrip("-")
         lab = "Giảm" if v["badge"].startswith("-") else "Ưu đãi"
         out.append(f"""<article class="tk{' best' if v.get('best') else ''}" id="v-{v['id']}" data-min="{v['min']}">
 <a class="tk-l" href="{href}" data-src="{v['id']}-img" rel="nofollow sponsored" aria-label="Lấy mã {E(v['short'])} {E(v['cond'])}">{use(voucher_art(v))}<small>{lab}</small><span class="v">{E(big)}</span></a>
-<div class="tk-r">{best}<h3>{E(v['short'])} <span>{E(v['cond'])}</span></h3>
+<div class="tk-r">{photo(v, href, i < eager)}{best}<h3>{E(v['short'])} <span>{E(v['cond'])}</span></h3>
 <p class="full">{E(v['title'])}</p><p class="note">{E(v['note'])}</p>
 <p class="meta"><span class="sv">{save_txt(v)}</span> <span class="ok">✓ Kiểm {D['checked'][:5]}</span> <span class="left" data-exp="{D['expires_iso']}">HSD {D['expires'][:5]}</span></p>
 <a class="btn" data-src="{v['id']}" href="{href}" rel="nofollow sponsored">Lấy mã ngay <span aria-hidden="true">→</span></a></div></article>""")
