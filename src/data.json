@@ -80,7 +80,29 @@
    "cond": "Đơn từ 500K"
   }
  ],
- "menu_checked": "09/11/2026",
+ "menu_checked": "14/12/2026",
+ "menu_new": [
+  "PhinĐI Hạnh Nhân Sữa Yến Mạch",
+  "PhinĐI Choco Sữa Yến Mạch",
+  "Latte Sữa Yến Mạch",
+  "Cappuccino Sữa Yến Mạch",
+  "Tắc/Quất Đá Viên",
+  "Chanh Nóng",
+  "Bánh Su Kem Leng Keng",
+  "Bánh Kem Hương Dâu",
+  "Bánh Sữa Chua Phô Mai",
+  "Bánh Phô Mai Caramel"
+ ],
+ "uudai": {
+  "note": "Kiểm tay promo.highlandscoffee.com.vn/uudai3 và /uudai4. status: ket-thuc | dang-chay",
+  "log": [
+   [
+    "14/12/2026",
+    "ket-thuc",
+    "ket-thuc"
+   ]
+  ]
+ },
  "menu": [
   {
    "group": "Cà phê phin",
@@ -131,6 +153,18 @@
      45,
      49,
      55
+    ],
+    [
+     "PhinĐI Hạnh Nhân Sữa Yến Mạch",
+     45,
+     49,
+     55
+    ],
+    [
+     "PhinĐI Choco Sữa Yến Mạch",
+     45,
+     49,
+     55
     ]
    ]
   },
@@ -163,6 +197,18 @@
     ],
     [
      "Latte",
+     55,
+     59,
+     65
+    ],
+    [
+     "Latte Sữa Yến Mạch",
+     null,
+     55,
+     null
+    ],
+    [
+     "Cappuccino Sữa Yến Mạch",
      55,
      59,
      65
@@ -288,6 +334,18 @@
      null,
      49,
      null
+    ],
+    [
+     "Tắc/Quất Đá Viên",
+     null,
+     49,
+     null
+    ],
+    [
+     "Chanh Nóng",
+     null,
+     49,
+     null
     ]
    ]
   }
@@ -334,11 +392,27 @@
    35
   ],
   [
+   "Bánh Phô Mai Caramel",
+   35
+  ],
+  [
+   "Bánh Su Kem Leng Keng",
+   35
+  ],
+  [
    "Tiramisu",
    39
   ],
   [
+   "Bánh Sữa Chua Phô Mai",
+   39
+  ],
+  [
    "Bánh Kem Tiramisu",
+   45
+  ],
+  [
+   "Bánh Kem Hương Dâu",
    45
   ]
  ],
