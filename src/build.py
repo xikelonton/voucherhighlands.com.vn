@@ -230,6 +230,7 @@ h1{font-size:34px}.ph-art{width:120px;height:120px}
 .steps{grid-template-columns:repeat(3,1fr)}.gcards{grid-template-columns:repeat(4,1fr)}.mlist{grid-template-columns:1fr 1fr}.cakes{grid-template-columns:repeat(4,1fr)}
 .mtoc{top:66px;margin:10px 0;padding:8px 0;border-radius:0}
 footer .wrap{max-width:1160px}
+footer .fl{display:block;margin-top:10px;line-height:2}footer .fl a{color:inherit;white-space:nowrap}.tw{overflow-x:auto}.ht caption{text-align:left;font-size:13px;color:var(--mute);padding:6px 0}.ht th,.ht td{padding:8px 10px;text-align:left;border-top:1px solid var(--line)}.ht td{font-variant-numeric:tabular-nums}
 }
 @media(min-width:1024px) and (max-width:1199px){nav a svg{display:none}}
 .gcards a{display:grid;grid-template-columns:40px 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;gap:0 8px}.gcards a svg,.gcards a .dimg{grid-row:1/4;width:40px;height:40px}.gcards b{font-size:14px;line-height:1.25}.gcards span{font-size:12px}.gcards i{font-size:13px}
@@ -280,6 +281,13 @@ PAGES = [  # slug, nav label, icon
     ("gio-mo-cua-highlands/", "Giờ mở cửa", "🕖"),
     ("gioi-thieu/", "Giới thiệu", "ℹ️"),
 ]
+
+
+# 14/12: chân trang link tới mọi trang (trang video, UUDAI trước chỉ có 1 link nội bộ).
+FOOT_LINKS = " · ".join(f'<a href="/{u}">{t}</a>' for u, t in [
+    ("", "Voucher hôm nay"), ("ma-giam-gia-highlands-coffee/", "Mã giảm giá Highlands"), ("highlands-mua-1-tang-1/", "Mua 1 tặng 1"),
+    ("khuyen-mai-highlands/", "Khuyến mãi thẻ"), ("menu-highlands-coffee/", "Menu Highlands"), ("gio-mo-cua-highlands/", "Giờ mở cửa Highlands"),
+    ("uudai3-uudai4-highlands/", "UUDAI3, UUDAI4"), ("video-cach-lay-ma-highlands/", "Video cách lấy mã"), ("gioi-thieu/", "Giới thiệu")])
 
 
 def faq_schema(faqs):
@@ -345,7 +353,8 @@ b.addEventListener("click",function(){{sh(m.hidden)}});m.addEventListener("click
 document.addEventListener("keydown",function(e){{if(e.key==="Escape"&&!m.hidden)sh(false)}})}})();</script>
 <main class="wrap{' two' if slug else ''}"><div class="col"><div class="ph"><div><h1>{E(h1)}</h1><p class="upd">Cập nhật {D["today"]}</p></div>{use(art, "ph-art") if art else ""}</div>{top}{('<p class="tldr ans">' + ans + "</p>") if ans else ""}{body}{faq_html(faqs) if faqs else ""}</div>{side(slug.strip("/") or "home") if slug else ""}</main>{sticky(slug or "home") if stick else ""}
 <footer><div class="wrap">Trang tổng hợp độc lập, không thuộc Highlands Coffee. Mã lấy miễn phí trong Zalo mini app Highlands; một số nút là liên kết tiếp thị.
-Theo dõi bài mỗi sáng trên <a href="{S["fb_page"]}" rel="nofollow">Facebook</a>. Cập nhật {D["checked"]}.</div></footer>{QR}</body></html>"""
+Theo dõi bài mỗi sáng trên <a href="{S["fb_page"]}" rel="me">Facebook</a>. Cập nhật {D["checked"]}.
+<p class="fl">{FOOT_LINKS}</p></div></footer>{QR}</body></html>"""
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8").write(doc)
     return url
@@ -399,13 +408,19 @@ def dish(name, fallback, cls="", size=160):
     return use(fallback, cls)
 
 
+def small(src):
+    # 14/12: ảnh mã hiển thị 88px (dải mã 30px) nhưng file gốc 400x600 → dùng bản -nho (176x264) nếu có.
+    s2 = src.replace(".webp", "-nho.webp")
+    return s2 if os.path.exists(os.path.join(HERE, s2.lstrip("/"))) else src
+
+
 def photo(v, href, eager):
     # 13/12 (Long): ảnh khuyến mãi thật của từng mã (ảnh Highlands, ghi nguồn), bấm ảnh cũng lấy mã.
     if not v.get("img"):
         return ""
     lz = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<figure class="tk-p"><a href="{href}" data-src="{v["id"]}-anh" rel="nofollow sponsored">'
-            f'<img src="{v["img"]}" width="400" height="600" {lz} decoding="async" alt="Ảnh khuyến mãi Highlands: {E(v["title"])}"></a>'
+            f'<img src="{small(v["img"])}" width="176" height="264" {lz} decoding="async" alt="Ảnh khuyến mãi Highlands: {E(v["title"])}"></a>'
             f'<figcaption>Ảnh: Highlands Coffee</figcaption></figure>')
 
 
@@ -434,7 +449,7 @@ def cards(page_id, eager=2):
 def vthumb(v):
     # Ảnh nhỏ = ảnh khuyến mãi thật của chính mã đó (mỗi mã một ảnh), chưa có ảnh thì dùng hình tự vẽ.
     if v.get("img"):
-        return f'<img class="vimg" src="{v["img"]}" width="72" height="108" loading="lazy" decoding="async" alt="">'
+        return f'<img class="vimg" src="{small(v["img"])}" width="72" height="108" loading="lazy" decoding="async" alt="">'
     return use(voucher_art(v))
 
 
@@ -462,9 +477,28 @@ def sticky(page_id):
             f'<a class="btn" data-src="sticky" href="{aff(v["id"], page_id)}" rel="nofollow sponsored">Lấy mã →</a></div>')
 
 
-HOURS = [("Mặt phố", "7:00 – 23:00", 7, 23), ("Mở sớm (vd. phố đi bộ Nguyễn Huệ)", "6:00 hoặc 6:30 – 23:00", 6, 23),
-         ("Trong tòa văn phòng", "7:00 – 22:00", 7, 22), ("Phục vụ giờ hành chính", "7:00 – 18:00, có nơi nghỉ Chủ nhật", 7, 18),
-         ("Sân bay Tân Sơn Nhất", "Một số điểm 24/24", 0, 24)]
+HOURS = [("Mặt phố (64% số quán)", "7:00 – 23:00", 7, 23), ("Mở sớm (vd. phố đi bộ Nguyễn Huệ)", "6:00 hoặc 6:30 – 22:00/23:00", 6.5, 23),
+         ("Trong TTTM (Vincom, AEON, Lotte…)", "7:00 hoặc 8:00 – 22:00", 8, 22), ("Trong tòa văn phòng", "7:00 – 22:00", 7, 22),
+         ("Phục vụ giờ hành chính", "7:00 – 18:00, có nơi nghỉ Chủ nhật", 7, 18),
+         ("Sân bay Tân Sơn Nhất", "3 điểm mở 24/24", 0, 24)]
+
+# 14/12/2026: đếm trên trang hệ thống cửa hàng highlandscoffee.com.vn (735 quán hiện trên trang, 630 quán ghi giờ rõ).
+# Cột: vùng, số quán, mở 7:00, đóng 23:00, đóng 22:00. Đếm lại khi sửa (xem tools/dem-gio-cua-hang.md).
+HOURS_STAT = {"checked": "14/12/2026", "listed": 735, "n": 630, "open7": 550, "open_early": 45, "c23": 405, "c22": 161, "c_early": 54,
+              "rows": [("Cả nước", 630, 550, 405, 161), ("TP.HCM", 324, 290, 217, 83), ("Hà Nội", 87, 81, 65, 12),
+                       ("Tỉnh, thành khác", 219, 179, 123, 66), ("Trong TTTM", 49, 30, 16, 33)]}
+
+
+def pct(a, b):
+    return f"{round(a * 100 / b)}%"
+
+
+def hours_table():
+    H = HOURS_STAT
+    tr = "".join(f"<tr><th scope=row>{E(r)}</th><td>{n}</td><td>{pct(o, n)}</td><td>{pct(c3, n)}</td><td>{pct(c2, n)}</td></tr>" for r, n, o, c3, c2 in H["rows"])
+    return (f'<div class="tw"><table class="ht"><caption>Giờ mở, đóng cửa của {H["n"]} quán Highlands, kiểm {H["checked"]}</caption>'
+            f'<thead><tr><th scope=col>Khu vực</th><th scope=col>Số quán</th><th scope=col>Mở 7:00</th><th scope=col>Đóng 23:00</th><th scope=col>Đóng 22:00</th></tr></thead>'
+            f'<tbody>{tr}</tbody></table></div>')
 
 
 def hours_bars():
@@ -638,23 +672,30 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                       ("Menu Highland ở sân bay có khác không?", "Cửa hàng sân bay và khu du lịch có thể bán giá cao hơn bảng này và không nhận mã giảm giá Zalo."),
                       ("Dùng mã giảm giá cho món nào trong menu?", "Mã giảm theo tổng hóa đơn nên áp dụng cho mọi món tại quầy khi đủ ngưỡng, mỗi hóa đơn 1 mã. Mã Mua 2 tặng 1 chỉ cho nhóm món ghi trong điều kiện mã.")],
                      "Menu & giá", extra=[menu_ld], art="d-pd", top=vstrip("menu", "Lấy mã trước khi gọi món")))
-    # 5. Giờ mở cửa
-    body = """<span class="stamp">Theo trang cửa hàng chính thức, đối chiếu 21/11/2026</span>
-<div class="tldr">Phần lớn cửa hàng Highlands mặt phố mở <b>7:00 – 23:00</b> mỗi ngày. Có nơi mở sớm từ 6:00, cửa hàng trong tòa văn phòng đóng 22:00, vài điểm ở sân bay Tân Sơn Nhất mở cả ngày đêm.</div>
-""" + f"""<p class="ans">Trước khi đi: hôm nay có <b>{n} mã Highlands</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="gio-mo-cua-box">Xem mã hôm nay</a> · <a href="/menu-highlands-coffee/">Menu và giá từng món</a></p>
-""" + """<h2>Highlands mấy giờ đóng cửa?</h2><p>Cửa hàng mặt phố thường đóng lúc <b>23:00</b>, cửa hàng trong tòa văn phòng đóng 22:00, cửa hàng phục vụ giờ hành chính đóng 18:00. Đi muộn thì xem giờ của đúng cửa hàng theo cách ở dưới.</p>
+    # 5. Giờ mở cửa (14/12: số liệu đếm cả nước, tiêu đề nêu "thống kê" để tăng CTR khi Google đã trả lời sẵn giờ)
+    HS = HOURS_STAT
+    body = """""" + f"""<span class="stamp">Đếm {HS['n']} quán trên trang cửa hàng chính thức, kiểm {HS['checked']}</span>
+<div class="tldr">Highlands mở cửa lúc <b>7:00</b> ({pct(HS['open7'], HS['n'])} số quán) và đóng cửa lúc <b>23:00</b> ({pct(HS['c23'], HS['n'])}) hoặc <b>22:00</b> ({pct(HS['c22'], HS['n'])}). Quán trong trung tâm thương mại thường đóng 22:00, quán trong tòa văn phòng có thể đóng 18:00, 3 điểm ở sân bay Tân Sơn Nhất mở 24/24.</div>
+<p class="ans">Trước khi đi: hôm nay có <b>{n} mã Highlands</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="gio-mo-cua-box">Xem mã hôm nay</a> · <a href="/menu-highlands-coffee/">Menu và giá từng món</a></p>
+""" + """<h2>Highlands mấy giờ đóng cửa?</h2><p>Quán mặt phố thường đóng lúc <b>23:00</b>. Khoảng 1/4 số quán đóng sớm hơn lúc 22:00, nhiều nhất là quán trong trung tâm thương mại và tòa văn phòng. Quán phục vụ giờ hành chính đóng 17:00 – 18:00. Đi muộn thì xem giờ của đúng quán theo cách ở dưới.</p>
+<h2>Highlands mấy giờ mở cửa?</h2><p>Đa số mở lúc <b>7:00</b>. Có """ + str(HS['open_early']) + """ quán mở sớm 6:00 – 6:30, quán trong trung tâm thương mại thường mở 8:00 vì theo giờ của tòa nhà.</p>
 <h2>Theo loại cửa hàng</h2>""" + hours_bars() + """
-<p>Trong mẫu 26 cửa hàng ở Quận 1 và Tân Bình (không tính sân bay), 21 cửa hàng mở 7:00 – 23:00.</p>
+<h2>Hà Nội, TP.HCM và các tỉnh</h2>""" + hours_table() + """
+<p>Hà Nội có tỷ lệ quán mở đến 23:00 cao nhất. Ở các tỉnh, gần 1/3 số quán đóng 22:00. Số liệu đếm trên """ + str(HS['listed']) + """ quán đang hiện trên trang hệ thống cửa hàng, bỏ qua quán không ghi giờ rõ.</p>
 <h2>Cách xem giờ của đúng cửa hàng gần bạn</h2><ol><li>Mở trang hệ thống cửa hàng trên highlandscoffee.com.vn.</li><li>Chọn tỉnh và quận.</li><li>Mỗi cửa hàng ghi giờ mở và đóng cửa.</li></ol>
 <p>Lưu ý: mã giảm giá Zalo không dùng ở cửa hàng sân bay, nên nếu định dùng mã thì chọn cửa hàng mặt phố.</p>
-<p class="src">Nguồn: highlandscoffee.com.vn, mục hệ thống cửa hàng, đối chiếu 21/11/2026.</p>"""
-    urls.append(page("gio-mo-cua-highlands/", "Highlands Mấy Giờ Mở Cửa, Mấy Giờ Đóng Cửa? Đa Số 7h–23h (2026)",
-                     "Highlands Coffee mở cửa mấy giờ: đa số 7:00–23:00, có nơi từ 6:00, tòa văn phòng đóng 22:00, sân bay 24/24. Số liệu từ trang cửa hàng chính thức.",
+<p class="src">Nguồn: highlandscoffee.com.vn, mục hệ thống cửa hàng, đếm """ + HS['checked'] + """ (lần đối chiếu trước 21/11/2026).</p>"""
+    urls.append(page("gio-mo-cua-highlands/", f"Highlands Mấy Giờ Mở Cửa, Đóng Cửa? Thống Kê {HS['n']} Quán {HS['checked'][3:]}",
+                     f"Đếm {HS['n']} quán trên trang chính thức ({HS['checked'][:5]}): {pct(HS['open7'], HS['n'])} mở 7:00, {pct(HS['c23'], HS['n'])} đóng 23:00, {pct(HS['c22'], HS['n'])} đóng 22:00. Giờ ở Hà Nội, TP.HCM, Vincom, AEON, sân bay.",
                      "Highlands mấy giờ mở cửa, mấy giờ đóng cửa?", body,
-                     [("Highlands mấy giờ đóng cửa?", "Đa số cửa hàng mặt phố đóng lúc 23:00, trong tòa văn phòng 22:00, cửa hàng giờ hành chính 18:00. Vài điểm ở sân bay Tân Sơn Nhất mở 24/24."),
-                      ("Highlands mở cửa từ mấy giờ?", "Đa số mở từ 7:00, một số cửa hàng mở sớm từ 6:00 hoặc 6:30."),
+                     [("Highlands mấy giờ đóng cửa?", f"{pct(HS['c23'], HS['n'])} số quán đóng lúc 23:00, {pct(HS['c22'], HS['n'])} đóng lúc 22:00 (nhiều nhất trong trung tâm thương mại, tòa văn phòng), quán giờ hành chính đóng 17:00 – 18:00. 3 điểm ở sân bay Tân Sơn Nhất mở 24/24."),
+                      ("Highlands mở cửa từ mấy giờ?", f"{pct(HS['open7'], HS['n'])} số quán mở lúc 7:00, một số quán mở sớm 6:00 hoặc 6:30, quán trong trung tâm thương mại thường mở 8:00."),
+                      ("Highlands Hà Nội mấy giờ đóng cửa?", "Đa số đóng 23:00: 65 trên 87 quán ở Hà Nội có ghi giờ (75%). 12 quán đóng 22:00, vài quán trong tòa văn phòng đóng sớm hơn."),
+                      ("Highlands TP.HCM mấy giờ đóng cửa?", "217 trên 324 quán (67%) đóng 23:00, 83 quán (26%) đóng 22:00. Quán trong tòa văn phòng, bệnh viện có thể đóng 17:00 – 19:00."),
+                      ("Highlands trong Vincom, AEON mấy giờ đóng cửa?", "Thường đóng 22:00 theo giờ trung tâm thương mại: 33 trên 49 quán trong TTTM. Nhiều quán mở 8:00, có nơi 10:00."),
+                      ("Highlands sân bay mở đến mấy giờ?", "Ở Tân Sơn Nhất có 3 điểm mở 24/24 (ga quốc tế và 2 kiosk). Quán ở các sân bay khác đa số 7:00 – 23:00. Mã Zalo không dùng được ở sân bay."),
                       ("2Land mấy giờ đóng cửa?", "2Land là cách gọi tắt Highlands Coffee, giờ giống hệt: đa số đóng 23:00, tòa văn phòng 22:00."),
-                      ("Highlands có mở 24/24 không?", "Chỉ một số điểm trong sân bay Tân Sơn Nhất. Cửa hàng mặt phố thường đóng lúc 23:00."),
+                      ("Highlands có mở 24/24 hay qua đêm không?", "Chỉ 3 điểm trong sân bay Tân Sơn Nhất. Quán ngoài sân bay đóng muộn nhất lúc 23:00."),
                       ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa", art="i-clock", top=vstrip("gio-mo-cua", "Lấy mã trước khi đi")))
     # 5b. Khuyến mãi ngân hàng, ví, chương trình có thời hạn (bot thêm vào data.json "promos")
     tday = iso(D["today"])
@@ -685,7 +726,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
 <h2>Không có thẻ ở trên thì sao</h2><p>Dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a> (giảm 30K–65K) hoặc <a href="/highlands-mua-1-tang-1/">Mua 2 tặng 1</a>, lấy miễn phí qua Zalo, không cần thẻ ngân hàng nào.</p>
 {('<h2>Đã kết thúc</h2><ul>' + old + '</ul>') if old else ''}"""
     urls.append(page("khuyen-mai-highlands/", f"Khuyến Mãi Highland {month} – Ưu Đãi Thẻ Ngân Hàng Còn Hạn",
-                     f"Khuyến mãi Highlands Coffee tháng {month} khi trả bằng thẻ: {names_live}. Ghi rõ mức giảm, thẻ nào được dùng, cửa hàng không áp dụng, hạn.",
+                     f"Khuyến mãi Highlands Coffee tháng {month} khi trả bằng thẻ: {names_live}. Mức giảm, thẻ nào được dùng, hạn.",
                      f"Khuyến mãi Highlands tháng {month}: ưu đãi thẻ ngân hàng", body,
                      [("Highlands có giảm giá khi trả bằng thẻ ngân hàng không?", f"Có, tháng {month} đang có: {names_live}. Mỗi chương trình có điều kiện thẻ riêng, xem từng mục trên trang."),
                       ("Ưu đãi thẻ có dùng khi đặt ShopeeFood, GrabFood không?", "Các chương trình ở đây tính khi thanh toán tại quầy Highlands. Đặt qua ứng dụng giao đồ ăn thì theo khuyến mãi của ứng dụng đó."),
