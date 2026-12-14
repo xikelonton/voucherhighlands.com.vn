@@ -175,6 +175,7 @@ body[data-z=S] .sz:not([data-z=S]),body[data-z=M] .sz:not([data-z=M]),body[data-
 body[data-z=S] .sz[data-z=S],body[data-z=M] .sz[data-z=M],body[data-z=L] .sz[data-z=L]{transform:scale(1.12)}
 .dimg{object-fit:cover;border-radius:12px;background:#fff;display:block}.mi>.dimg{flex:0 0 56px;width:56px;height:56px}.cakes .dimg{width:72px;height:72px}.gcards .dimg{width:52px;height:52px}.combo .dimg{flex:0 0 52px;width:52px;height:52px}.eq .dimg{width:64px;height:64px}h2 .dimg.hi{display:inline-block;width:34px;height:34px;vertical-align:-9px;margin-right:8px;border-radius:9px}.vs .vimg{flex:0 0 auto;width:30px;height:44px;object-fit:cover;border-radius:6px}
 .mi:target{outline:3px solid #e0a11b;outline-offset:2px}
+.vlink{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:inherit;margin:14px 0}.vlink img{width:60px;height:107px;object-fit:cover;border-radius:10px}.vlink b{color:var(--brand)}.watch video{display:block;width:100%;max-width:360px;height:auto;margin:6px auto 0;border-radius:16px;background:#000}
 .cakes{grid-template-columns:1fr 1fr}.cakes li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px}
 .cakes svg{width:42px;height:42px}.cakes b{font-size:14px;line-height:1.3}.cakes i{font-style:normal;font-weight:800;color:var(--brand)}
 .mcta{display:flex;align-items:center;gap:12px;margin:18px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff4e0,#ffe3d6);border:1px solid #f3d2bf}
@@ -503,8 +504,7 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
 <h2>3 bước lấy và dùng mã</h2><ol class="steps"><li>{use("i-phone")}<span>Bấm "Lấy mã ngay", mini app Highlands trong Zalo mở ra, chọn mã và bấm nhận.</span></li>
 <li>{use("i-scan")}<span>Ra quầy gọi món trước, sau đó đưa mã cho nhân viên quét rồi mới trả tiền.</span></li>
 <li>{use("i-star")}<span>Có app HighlandsĐI thì đưa thêm mã thành viên để tích điểm.</span></li></ol>
-<figure class="vid"><video controls preload="none" playsinline width="1080" height="1920" poster="/video/huong-dan-lay-ma.jpg"><source src="/video/huong-dan-lay-ma.mp4" type="video/mp4"></video><figcaption>Video 30 giây: cách lấy mã và dùng tại quầy</figcaption></figure>
-<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"VideoObject","name":"Cách lấy voucher Highlands miễn phí qua Zalo","description":"Hướng dẫn 30 giây: chọn mã hợp hóa đơn, bấm Lấy mã ngay, nhận mã trong Zalo và đưa nhân viên quét tại quầy.","thumbnailUrl":S["domain"]+"/video/huong-dan-lay-ma.jpg","contentUrl":S["domain"]+"/video/huong-dan-lay-ma.mp4","uploadDate":"2026-11-26","duration":"PT30S"},ensure_ascii=False)}</script>
+<a class="vlink" href="/video-cach-lay-ma-highlands/"><img src="/video/huong-dan-lay-ma.jpg" width="120" height="213" loading="lazy" alt="Video cách lấy mã Highlands"><span><b>Xem video 30 giây</b> cách lấy mã trong Zalo và dùng tại quầy</span></a>
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
     faqs = RULES + [("Voucher Highland hôm nay có những mã nào?", f"Hôm nay có {n} mã Highlands còn hạn đến {D['expires']}: {money_codes()}, Mua 2 tặng 1 và giảm đến 20% cho đơn từ 500K. Tất cả lấy miễn phí trong Zalo mini app Highlands."), ("Bao giờ có mã tháng mới?", "Mã tháng mới thường lên đầu tháng. Trang này cập nhật ngay khi có.")]
     urls.append(page("", f"Voucher Highland Hôm Nay {dd}: {n} Mã Highlands Coffee Còn Dùng",
@@ -689,6 +689,21 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                      (f"Tháng {month} có {len(live)} ưu đãi Highlands khi trả bằng thẻ: " + "; ".join(p["name"] + " (đến " + dm(p["end"]) + ")" for p in live) + ". Mã giảm giá Zalo vẫn dùng riêng, mỗi hóa đơn 1 mã.") if live else "",
                      extra=[{"@type": "ItemList", "name": f"Ưu đãi thẻ Highlands tháng {month}", "itemListElement": [{"@type": "ListItem", "position": i, "item": o} for i, o in enumerate(plist, 1)]}] if plist else None))
     # 6. Giới thiệu
+    # 14/12 (Long): GSC báo "Video isn't on a watch page" cho video ở trang chủ → trang xem video riêng, video là nội dung chính.
+    vld = {"@type": "VideoObject", "@id": S["domain"] + "/video-cach-lay-ma-highlands/#video", "name": "Cách lấy voucher Highlands miễn phí qua Zalo",
+           "description": "Hướng dẫn 30 giây: chọn mã hợp hóa đơn, bấm Lấy mã ngay, nhận mã trong Zalo mini app Highlands và đưa nhân viên quét tại quầy.",
+           "thumbnailUrl": [S["domain"] + "/video/huong-dan-lay-ma.jpg"], "contentUrl": S["domain"] + "/video/huong-dan-lay-ma.mp4",
+           "uploadDate": "2026-11-26T08:00:00+07:00", "duration": "PT30S", "inLanguage": "vi"}
+    body = f"""<figure class="watch"><video controls preload="metadata" playsinline width="1080" height="1920" poster="/video/huong-dan-lay-ma.jpg"><source src="/video/huong-dan-lay-ma.mp4" type="video/mp4"></video><figcaption>Video 30 giây · quay trên chính trang này</figcaption></figure>
+<h2>Trong video có gì</h2><ol><li>Chọn mã hợp với tổng hóa đơn (tháng này: {money_codes()}, Mua 2 tặng 1).</li><li>Bấm "Lấy mã ngay": Zalo mini app Highlands mở ra, bấm nhận mã. Miễn phí, không cần đăng ký thêm.</li><li>Ra quầy gọi món trước, đưa mã cho nhân viên quét rồi mới trả tiền. Mỗi hóa đơn dùng 1 mã.</li></ol>
+<p>Hôm nay có <b>{n} mã</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="video-box">Xem mã hôm nay</a> · <a href="/ma-giam-gia-highlands-coffee/">Bảng mã theo hóa đơn</a></p>
+<p class="src">Video do Voucher Highlands Hôm Nay quay ngày 26/11/2026. Mã: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
+    urls.append(page("video-cach-lay-ma-highlands/", "Video Cách Lấy Mã Highlands Miễn Phí Qua Zalo (30 Giây)",
+                     "Video 30 giây hướng dẫn lấy voucher Highlands miễn phí trong Zalo mini app và dùng mã tại quầy, mỗi hóa đơn 1 mã.",
+                     "Video: cách lấy mã Highlands miễn phí qua Zalo", body,
+                     [("Lấy mã Highlands có mất tiền không?", "Không. Mã lấy miễn phí trong Zalo mini app Highlands."),
+                      ("Dùng mã Highlands ở đâu?", "Tại quầy cửa hàng Highlands mặt phố, không dùng ở sân bay hay khi đặt ShopeeFood, GrabFood.")],
+                     "Video cách lấy mã", extra=[vld]))
     # 14/12 (Long): trang UUDAI3/UUDAI4 – 2 trang ưu đãi không thường xuyên của Highlands. Kiểm tay, ghi vào data.json "uudai".
     U = D.get("uudai", {}).get("log", [])
     if U:
@@ -744,6 +759,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
              "menu-highlands-coffee/": "Menu Highlands Coffee kèm giá từng món cỡ S/M/L và bánh",
              "gio-mo-cua-highlands/": "Giờ mở cửa, đóng cửa Highlands theo loại cửa hàng",
              "uudai3-uudai4-highlands/": "UUDAI3, UUDAI4 Highlands là gì, tình trạng mỗi lần kiểm",
+             "video-cach-lay-ma-highlands/": "Video 30 giây cách lấy mã Highlands qua Zalo",
              "gioi-thieu/": "Ai làm trang, cách kiểm tra mã, liên hệ"}
     codes = "\n".join(f"- {v['title']} (hạn {D['expires']})" for v in D["vouchers"])
     llms = f"""# {S['name']}
