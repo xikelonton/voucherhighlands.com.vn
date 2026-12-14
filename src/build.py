@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Site tĩnh voucherhighlands.com.vn. Sửa data.json rồi chạy: python3 build.py -> ../dist/"""
-import json, os, html, datetime
+import json, os, re, html, datetime
 from art import SPRITE, use, voucher_art, GROUP_ART
+
+# Ảnh đại diện mỗi nhóm món (ảnh thật, khác nhau giữa các nhóm)
+GROUP_PIC = {"Cà phê phin": "Bạc Xỉu Đá", "PhinĐI": "PhinĐI Kem Sữa", "Cà phê máy": "Latte", "Trà": "Trà Sen Vàng",
+             "Freeze": "Cookies & Cream", "Đồ uống khác": "Chanh Đá Xay"}
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -169,6 +173,7 @@ details{border-radius:12px}details[open]{box-shadow:0 2px 10px rgba(90,30,20,.08
 .sz.no{color:#b9aca3;background:#f4efea;font-weight:600}.sz.no i{background:#cfc4bb}
 body[data-z=S] .sz:not([data-z=S]),body[data-z=M] .sz:not([data-z=M]),body[data-z=L] .sz:not([data-z=L]){opacity:.25}
 body[data-z=S] .sz[data-z=S],body[data-z=M] .sz[data-z=M],body[data-z=L] .sz[data-z=L]{transform:scale(1.12)}
+.dimg{object-fit:cover;border-radius:12px;background:#fff;display:block}.mi>.dimg{flex:0 0 56px;width:56px;height:56px}.cakes .dimg{width:72px;height:72px}.gcards .dimg{width:52px;height:52px}.combo .dimg{flex:0 0 52px;width:52px;height:52px}.eq .dimg{width:64px;height:64px}h2 .dimg.hi{display:inline-block;width:34px;height:34px;vertical-align:-9px;margin-right:8px;border-radius:9px}.vs .vimg{flex:0 0 auto;width:30px;height:44px;object-fit:cover;border-radius:6px}
 .mi:target{outline:3px solid #e0a11b;outline-offset:2px}
 .cakes{grid-template-columns:1fr 1fr}.cakes li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px}
 .cakes svg{width:42px;height:42px}.cakes b{font-size:14px;line-height:1.3}.cakes i{font-style:normal;font-weight:800;color:var(--brand)}
@@ -226,7 +231,7 @@ h1{font-size:34px}.ph-art{width:120px;height:120px}
 footer .wrap{max-width:1160px}
 }
 @media(min-width:1024px) and (max-width:1199px){nav a svg{display:none}}
-.gcards a{display:grid;grid-template-columns:40px 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;gap:0 8px}.gcards a svg{grid-row:1/4;width:40px;height:40px}.gcards b{font-size:14px;line-height:1.25}.gcards span{font-size:12px}.gcards i{font-size:13px}
+.gcards a{display:grid;grid-template-columns:40px 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;gap:0 8px}.gcards a svg,.gcards a .dimg{grid-row:1/4;width:40px;height:40px}.gcards b{font-size:14px;line-height:1.25}.gcards span{font-size:12px}.gcards i{font-size:13px}
 """
 # 11/12/2026: giống site cũ. Máy tính: bấm "Lấy mã" hiện mã QR (mã nằm trong Zalo mini app, chỉ mở trên điện thoại).
 # Điện thoại: chuyển thẳng sang link lấy mã như cũ.
@@ -369,6 +374,25 @@ def save_txt(v):
     return "Miễn phí 1 ly"
 
 
+def _slug(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.replace("Đ", "D").replace("đ", "d"))
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+MON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "img", "mon")
+
+
+def dish(name, fallback, cls="", size=160):
+    # 14/12 (Long): ảnh món thật từ highlandscoffee.com.vn (src/img/mon/<slug>.webp). Món chưa có ảnh thì dùng hình tự vẽ.
+    f = _slug(name) + ".webp"
+    if os.path.exists(os.path.join(MON_DIR, f)):
+        c = f' class="dimg {cls}"' if cls else ' class="dimg"'
+        return f'<img{c} src="/img/mon/{f}" width="{size}" height="{size}" loading="lazy" decoding="async" alt="{E(name)} Highlands Coffee">'
+    return use(fallback, cls)
+
+
 def photo(v, href, eager):
     # 13/12 (Long): ảnh khuyến mãi thật của từng mã (ảnh Highlands, ghi nguồn), bấm ảnh cũng lấy mã.
     if not v.get("img"):
@@ -401,10 +425,17 @@ def cards(page_id, eager=2):
     return '<div class="tks">' + "".join(out) + "</div>" + js
 
 
+def vthumb(v):
+    # Ảnh nhỏ = ảnh khuyến mãi thật của chính mã đó (mỗi mã một ảnh), chưa có ảnh thì dùng hình tự vẽ.
+    if v.get("img"):
+        return f'<img class="vimg" src="{v["img"]}" width="72" height="108" loading="lazy" decoding="async" alt="">'
+    return use(voucher_art(v))
+
+
 def side(page_id):
     # Máy tính: cột phải dính theo khi cuộn, luôn có danh sách mã để lấy ngay.
     items = "".join(
-        f'<a class="vs" href="{aff(v["id"], page_id)}" data-src="{v["id"]}-side" rel="nofollow sponsored">{use(voucher_art(v))}'
+        f'<a class="vs" href="{aff(v["id"], page_id)}" data-src="{v["id"]}-side" rel="nofollow sponsored">{vthumb(v)}'
         f'<span><b>{E(v["short"])}</b><small>{E(v["cond"])}</small></span><i>Lấy mã</i></a>' for v in D["vouchers"])
     return (f'<aside class="side" aria-label="Mã dùng được hôm nay"><div class="side-in"><p class="side-h">🎟️ {len(D["vouchers"])} mã dùng được hôm nay</p>'
             f'<p class="side-s">Hạn {D["expires"]} · kiểm {D["checked"][:5]}</p>{items}<a class="side-all" href="/#ma">Xem chi tiết từng mã →</a></div></aside>')
@@ -413,7 +444,7 @@ def side(page_id):
 def vstrip(page_id, title="Mã dùng được hôm nay"):
     # Dải mã nhỏ cuộn ngang cho các trang nội dung: bấm là lấy mã ngay, không phải quay về trang chủ.
     items = "".join(
-        f'<a class="vs" href="{aff(v["id"], page_id)}" data-src="{v["id"]}-strip" rel="nofollow sponsored">{use(voucher_art(v))}'
+        f'<a class="vs" href="{aff(v["id"], page_id)}" data-src="{v["id"]}-strip" rel="nofollow sponsored">{vthumb(v)}'
         f'<span><b>{E(v["short"])}</b><small>{E(v["cond"])}</small></span></a>' for v in D["vouchers"])
     return (f'<div class="vs-h"><span>🎟️ {E(title)}</span><a href="/#ma">Xem tất cả</a></div>'
             f'<div class="vstrip" aria-label="Mã giảm giá đang có">{items}</div>')
@@ -510,7 +541,7 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
     # 3. Mua 1 tặng 1
     body = f"""<span class="stamp">Tình trạng {dd}: Mua 2 tặng 1 đang có · Mua 1 tặng 1 chưa có đợt mới</span>
 <h2>Mua 2 tặng 1 tháng {month}</h2>
-<div class="eq" aria-hidden="true"><figure>{use("d-tra")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">+</span><figure>{use("d-mt")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">=</span><figure>{use("d-phin")}<figcaption><b>Tặng ly S</b>cà phê</figcaption></figure></div><ul><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L</li><li>Tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S</li><li>Hạn {D['expires']}, dùng tại quầy, 1 mã mỗi hóa đơn</li></ul>
+<div class="eq" aria-hidden="true"><figure>{dish("Trà Thạch Đào", "d-tra")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">+</span><figure>{dish("Freeze Trà Xanh", "d-mt")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">=</span><figure>{dish("Phin Đen Đá", "d-phin")}<figcaption><b>Tặng ly S</b>cà phê</figcaption></figure></div><ul><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L</li><li>Tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S</li><li>Hạn {D['expires']}, dùng tại quầy, 1 mã mỗi hóa đơn</li></ul>
 <p>Mẹo: đi 3 người thì 2 người gọi trà hoặc Freeze cỡ L, người thứ ba nhận ly cà phê tặng. Ví dụ 2 Trà Thạch Đào L (130K) là có thêm 1 Phin Đen Đá S (29K).</p>
 <a class="btn" data-src="2t1" href="{aff('2t1', 'mua-1-tang-1')}" rel="nofollow sponsored">Lấy mã Mua 2 tặng 1</a>
 <h2>Highlands có mua 1 tặng 1 không?</h2><p>Tháng {month} chưa thấy mã Mua 1 tặng 1 trong Zalo. Những đợt trước mã này lên bất chợt và hết rất nhanh. Các bài cũ trên mạng ghi "thứ 3, thứ 5" hay "thứ 3, thứ 6", nhưng Highlands không công bố lịch cố định nào.</p>
@@ -533,19 +564,19 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
     for g in D["menu"]:
         gid = slugify(g["group"])
         ga = GROUP_ART.get(g['group'], 'd-hot')
-        r = "".join(f"<li class='mi' id='{slugify(n)}'>{use(ga)}<div><b>{E(n)}</b><span class='szs'>" + "".join(
+        r = "".join(f"<li class='mi' id='{slugify(n)}'>{dish(n, ga)}<div><b>{E(n)}</b><span class='szs'>" + "".join(
             f"<span class='sz{'' if v else ' no'}' data-z='{z}'><i>{z}</i>{k(v)}</span>" for z, v in (("S", s), ("M", m), ("L", l))) + "</span></div></li>"
             for n, s, m, l in g["items"])
-        tabs += f"<section class='mg' aria-labelledby='{gid}'><h2 id='{gid}'>{use(ga, 'hi')}{E(g['group'])} Highlands</h2><ul class='mlist'>{r}</ul></section>"
+        tabs += f"<section class='mg' aria-labelledby='{gid}'><h2 id='{gid}'>{dish(GROUP_PIC.get(g['group'], ''), ga, 'hi')}{E(g['group'])} Highlands</h2><ul class='mlist'>{r}</ul></section>"
         toc += f'<a href="#{gid}">{E(g["group"])}</a>'
         ps = [x for it in g["items"] for x in it[1:] if x]
-        quick += f"<a href='#{gid}'>{use(GROUP_ART.get(g['group'], 'd-hot'))}<b>{E(g['group'])}</b><span>{len(g['items'])} món</span><i>{min(ps)}K – {max(ps)}K</i></a>"
+        quick += f"<a href='#{gid}'>{dish(GROUP_PIC.get(g['group'], ''), ga)}<b>{E(g['group'])}</b><span>{len(g['items'])} món</span><i>{min(ps)}K – {max(ps)}K</i></a>"
         sections.append({"@type": "MenuSection", "name": g["group"], "hasMenuItem": [
             {"@type": "MenuItem", "name": n, "offers": [
                 {"@type": "Offer", "name": f"Cỡ {sz}", "price": v * 1000, "priceCurrency": "VND"}
                 for sz, v in (("S", s), ("M", m), ("L", l)) if v]} for n, s, m, l in g["items"]]})
     cp = [c[1] for c in D["cakes"]]
-    quick += f"<a href='#banh'>{use('d-banh')}<b>Bánh</b><span>{len(cp)} loại</span><i>{min(cp)}K – {max(cp)}K</i></a>"
+    quick += f"<a href='#banh'>{dish('Tiramisu', 'd-banh')}<b>Bánh</b><span>{len(cp)} loại</span><i>{min(cp)}K – {max(cp)}K</i></a>"
     toc += '<a href="#banh">Bánh</a><a href="#goi-gi-cho-re">Gọi gì cho rẻ</a>'
     sections.append({"@type": "MenuSection", "name": "Bánh", "hasMenuItem": [
         {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": p * 1000, "priceCurrency": "VND"}} for n, p in D["cakes"]]})
@@ -560,14 +591,14 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
     hot = "<ul class='hot'>" + "".join(f"<li><a href='#{slugify(n)}'>{E(n)}</a>: {pr(n)}.</li>" for n in hot_names) + "</ul>"
     item_faqs = [(f"{n} Highland giá bao nhiêu?", f"{n} giá {pr(n)} tại quầy (kiểm {D['menu_checked']}).") for n in hot_names[:4]]
     nitems = sum(len(g["items"]) for g in D["menu"])
-    cr = "".join(f"<li>{use('d-banh')}<b>{E(n)}</b><i>{p}K</i></li>" for n, p in D["cakes"])
+    cr = "".join(f"<li>{dish(n, 'd-banh')}<b>{E(n)}</b><i>{p}K</i></li>" for n, p in D["cakes"])
     body = f"""<span class="stamp">Giá kiểm {D['menu_checked']} trên order.highlandscoffee.com.vn</span>
 <div class="tldr">Menu Highlands Coffee {month}: cà phê phin rẻ nhất 29K (cỡ S), PhinĐI 45–55K, trà 45–65K, Freeze 55–69K, MatchaĐI 59–75K, bánh từ 14K. Giá tại quầy, có thể chênh nhẹ ở sân bay và khu du lịch.</div>
 <div class="toc mtoc" role="navigation" aria-label="Mục lục menu">{toc}</div>
 <h2 id="tom-tat">Thực đơn Highlands theo nhóm món</h2><div class="gcards">{quick}</div>
-<p>Bảng dưới có {nitems} đồ uống và {len(cp)} loại bánh. Mỗi đồ uống ghi giá cỡ S, M, L; dấu – là cỡ đó không bán. Cỡ lớn hơn thường đắt thêm 4K – 10K.</p>
+<p>Bảng dưới có {nitems} đồ uống và {len(cp)} loại bánh. Mỗi đồ uống ghi giá cỡ S, M, L; dấu – là cỡ đó không bán. Ảnh món: Highlands Coffee (highlandscoffee.com.vn). Cỡ lớn hơn thường đắt thêm 4K – 10K.</p>
 <div class="szpick" role="group" aria-label="Xem giá theo cỡ ly"><span>Xem giá cỡ:</span><button type="button" class="on" data-z="">Tất cả</button><button type="button" data-z="S">S</button><button type="button" data-z="M">M</button><button type="button" data-z="L">L</button></div>
-{tabs}<section class="mg" aria-labelledby="banh"><h2 id="banh">{use("d-banh", "hi")}Bánh Highlands</h2><ul class="cakes">{cr}</ul></section>
+{tabs}<section class="mg" aria-labelledby="banh"><h2 id="banh">{dish("Croissant", "d-banh", "hi")}Bánh Highlands</h2><ul class="cakes">{cr}</ul></section>
 <div class="mcta">{use("i-tk")}<div><b>Gọi đủ 135K là giảm 30K</b><span>Lấy mã miễn phí qua Zalo trước khi ra quầy.</span></div><a class="btn" href="/#ma" data-src="menu-cta">Xem mã</a></div>
 <h2 id="hoi-nhieu">Giá các món hay được hỏi</h2>{hot}
 <script>(function(){{var t=document.querySelector(".mtoc"),h=document.getElementById("hd");if(!t||!h)return;
@@ -575,7 +606,7 @@ function top(){{t.style.top=h.offsetHeight+"px"}}top();addEventListener("resize"
 var ls=[].slice.call(t.querySelectorAll("a")),ss=ls.map(function(a){{return document.querySelector(a.getAttribute("href"))}});
 if("IntersectionObserver" in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{var i=ss.indexOf(e.target);ls.forEach(function(a,j){{a.classList.toggle("on",i===j)}});var a=ls[i];if(a)t.scrollTo({{left:a.offsetLeft-16,behavior:"smooth"}})}}}})}},{{rootMargin:"-45% 0px -50% 0px"}});ss.forEach(function(x){{x&&io.observe(x)}})}}
 var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e){{var b=e.target.closest("button");if(!b)return;p.querySelectorAll("button").forEach(function(x){{x.classList.toggle("on",x===b)}});document.body.dataset.z=b.dataset.z}})}})();</script>
-<h2 id="goi-gi-cho-re">Gọi gì cho rẻ</h2><div class="combo"><div>{use("d-phin")}<span>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</span></div><div>{use("d-banh")}<span>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</span></div><div>{use("i-people")}<span>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>. Xem <a href="/">mã còn dùng được hôm nay</a>.</span></div><div>{use("i-gift")}<span>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L: xem <a href="/highlands-mua-1-tang-1/">mã Mua 2 tặng 1</a> trước khi gọi.</span></div></div>
+<h2 id="goi-gi-cho-re">Gọi gì cho rẻ</h2><div class="combo"><div>{dish("Phin Sữa Đá", "d-phin")}<span>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</span></div><div>{dish("Bánh Mì Que Pate", "d-banh")}<span>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</span></div><div>{use("i-people")}<span>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>. Xem <a href="/">mã còn dùng được hôm nay</a>.</span></div><div>{use("i-gift")}<span>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L: xem <a href="/highlands-mua-1-tang-1/">mã Mua 2 tặng 1</a> trước khi gọi.</span></div></div>
 <p>Đi muộn thì xem <a href="/gio-mo-cua-highlands/">giờ đóng cửa Highlands</a> trước.</p>
 <p class="src">Nguồn giá: order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
     urls.append(page("menu-highlands-coffee/", f"Menu Highland Coffee {month} – Bảng Giá Highlands Từng Món S/M/L",
