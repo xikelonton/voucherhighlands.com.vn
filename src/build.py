@@ -532,6 +532,7 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
 <tr><td>Muốn dùng 2 mã 1 hóa đơn</td><td>Tách thành 2 hóa đơn</td></tr>
 <tr><td>Mã hết hạn</td><td>Mã tháng thường hết vào ngày cuối tháng</td></tr></table></div>
 <h2>Mã đang có</h2>{cards('ma-giam-gia')}
+<p>Tìm mã UUDAI3, UUDAI4? Xem <a href="/uudai3-uudai4-highlands/">UUDAI3, UUDAI4 Highlands còn dùng được không</a>.</p>
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}. Giá món theo order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
     urls.append(page("ma-giam-gia-highlands-coffee/", f"Mã Giảm Giá Highland Coffee {month} – Bảng Mã Theo Hóa Đơn",
                      f"Bảng mã giảm giá Highlands Coffee tháng {month} theo mức hóa đơn 135K–500K, cách gom món cho đủ ngưỡng và lý do mã bị từ chối.",
@@ -577,6 +578,7 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
                 for sz, v in (("S", s), ("M", m), ("L", l)) if v]} for n, s, m, l in g["items"]]})
     cp = [c[1] for c in D["cakes"]]
     quick += f"<a href='#banh'>{dish('Tiramisu', 'd-banh')}<b>Bánh</b><span>{len(cp)} loại</span><i>{min(cp)}K – {max(cp)}K</i></a>"
+    toc = ('<a href="#mon-moi">Món mới</a>' if D.get("menu_new") else "") + toc
     toc += '<a href="#banh">Bánh</a><a href="#goi-gi-cho-re">Gọi gì cho rẻ</a>'
     sections.append({"@type": "MenuSection", "name": "Bánh", "hasMenuItem": [
         {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": p * 1000, "priceCurrency": "VND"}} for n, p in D["cakes"]]})
@@ -592,13 +594,21 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
     item_faqs = [(f"{n} Highland giá bao nhiêu?", f"{n} giá {pr(n)} tại quầy (kiểm {D['menu_checked']}).") for n in hot_names[:4]]
     nitems = sum(len(g["items"]) for g in D["menu"])
     cr = "".join(f"<li>{dish(n, 'd-banh')}<b>{E(n)}</b><i>{p}K</i></li>" for n, p in D["cakes"])
+    # 14/12 (Long duyệt kế hoạch bài): mục món mới, lấy từ order.highlandscoffee.com.vn
+    cake_p = dict(D["cakes"])
+    def from_p(n):
+        return f"{cake_p[n]}K" if n in cake_p else pr(n)
+    newl = [n for n in D.get("menu_new", []) if n in cake_p or n in allit]
+    mon_moi = ("<h2 id=\"mon-moi\">Món mới ở Highlands tháng " + D["month"].split("/")[0] + "</h2><ul class='hot'>" +
+               "".join(f"<li><a href='#{'banh' if n in cake_p else slugify(n)}'>{E(n)}</a>: {from_p(n)}.</li>" for n in newl) +
+               f"</ul><p>Đây là các món đang bán trên trang đặt hàng chính thức của Highlands mà menu tháng trước chưa có, kiểm {D['menu_checked']}. Món nào chỉ ghi một giá là trang đặt hàng chỉ bán một cỡ.</p>") if newl else ""
     body = f"""<span class="stamp">Giá kiểm {D['menu_checked']} trên order.highlandscoffee.com.vn</span>
-<div class="tldr">Menu Highlands Coffee {month}: cà phê phin rẻ nhất 29K (cỡ S), PhinĐI 45–55K, trà 45–65K, Freeze 55–69K, MatchaĐI 59–75K, bánh từ 14K. Giá tại quầy, có thể chênh nhẹ ở sân bay và khu du lịch.</div>
+<div class="tldr">Menu Highlands Coffee {month} (nhiều người gọi tắt là 2Land): cà phê phin rẻ nhất 29K (cỡ S), PhinĐI 45–55K, trà 45–65K, Freeze 55–69K, MatchaĐI 59–75K, bánh từ 14K. Giá tại quầy, có thể chênh nhẹ ở sân bay và khu du lịch.</div>
 <div class="toc mtoc" role="navigation" aria-label="Mục lục menu">{toc}</div>
-<h2 id="tom-tat">Thực đơn Highlands theo nhóm món</h2><div class="gcards">{quick}</div>
+{mon_moi}<h2 id="tom-tat">Thực đơn Highlands theo nhóm món</h2><div class="gcards">{quick}</div>
 <p>Bảng dưới có {nitems} đồ uống và {len(cp)} loại bánh. Mỗi đồ uống ghi giá cỡ S, M, L; dấu – là cỡ đó không bán. Ảnh món: Highlands Coffee (highlandscoffee.com.vn). Cỡ lớn hơn thường đắt thêm 4K – 10K.</p>
 <div class="szpick" role="group" aria-label="Xem giá theo cỡ ly"><span>Xem giá cỡ:</span><button type="button" class="on" data-z="">Tất cả</button><button type="button" data-z="S">S</button><button type="button" data-z="M">M</button><button type="button" data-z="L">L</button></div>
-{tabs}<section class="mg" aria-labelledby="banh"><h2 id="banh">{dish("Croissant", "d-banh", "hi")}Bánh Highlands</h2><ul class="cakes">{cr}</ul></section>
+{tabs}<section class="mg" aria-labelledby="banh"><h2 id="banh">{dish("Croissant", "d-banh", "hi")}Bánh Highlands giá bao nhiêu</h2><ul class="cakes">{cr}</ul></section>
 <div class="mcta">{use("i-tk")}<div><b>Gọi đủ 135K là giảm 30K</b><span>Lấy mã miễn phí qua Zalo trước khi ra quầy.</span></div><a class="btn" href="/#ma" data-src="menu-cta">Xem mã</a></div>
 <h2 id="hoi-nhieu">Giá các món hay được hỏi</h2>{hot}
 <script>(function(){{var t=document.querySelector(".mtoc"),h=document.getElementById("hd");if(!t||!h)return;
@@ -612,7 +622,9 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
     urls.append(page("menu-highlands-coffee/", f"Menu Highland Coffee {month} – Bảng Giá Highlands Từng Món S/M/L",
                      f"Menu Highlands {month}: giá từng món cỡ S, M, L (cà phê từ 29K, trà, Freeze, MatchaĐI, bánh từ 14K), kèm cách gom món dùng mã giảm giá.",
                      "Menu Highland Coffee và bảng giá Highlands mới nhất", body,
-                     [("Món rẻ nhất ở Highlands là gì?", "Đồ uống: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S 29K. Đồ ăn: Bánh Mì Que Chấm Sữa 14K."),
+                     [("Bánh Highlands giá bao nhiêu?", f"Bánh ở Highlands từ {min(cp)}K đến {max(cp)}K: " + ", ".join(f"{n} {p}K" for n, p in D["cakes"][:4]) + f"; bánh kem từ {max(cp)}K (kiểm {D['menu_checked']})."),
+                      ("2Land là gì?", "2Land là cách gọi tắt Highlands Coffee của giới trẻ (đọc gần giống \"Highland\"). Menu 2Land chính là menu Highlands ở trang này."),
+                      ("Món rẻ nhất ở Highlands là gì?", "Đồ uống: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S 29K. Đồ ăn: Bánh Mì Que Chấm Sữa 14K."),
                       ("Món đắt nhất là gì?", "MatchaĐI Dừa Mây cỡ L 75K."),
                       ("Cà phê sữa Highlands giá bao nhiêu?", "Phin Sữa Đá 29K cỡ S, 39K cỡ M, 45K cỡ L. Bạc Xỉu Đá cùng giá."),
                       ("Trà Highlands giá bao nhiêu?", "Trà Thạch Đào, Trà Thanh Đào, Trà Thạch Vải, Trà Sen Vàng, Trà Xanh Đậu Đỏ đều 45K cỡ S, 55K cỡ M, 65K cỡ L. Trà Sen Vàng Cốm Non chỉ có cỡ M 55K và L 65K."),
@@ -636,6 +648,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                      "Highlands mấy giờ mở cửa, mấy giờ đóng cửa?", body,
                      [("Highlands mấy giờ đóng cửa?", "Đa số cửa hàng mặt phố đóng lúc 23:00, trong tòa văn phòng 22:00, cửa hàng giờ hành chính 18:00. Vài điểm ở sân bay Tân Sơn Nhất mở 24/24."),
                       ("Highlands mở cửa từ mấy giờ?", "Đa số mở từ 7:00, một số cửa hàng mở sớm từ 6:00 hoặc 6:30."),
+                      ("2Land mấy giờ đóng cửa?", "2Land là cách gọi tắt Highlands Coffee, giờ giống hệt: đa số đóng 23:00, tòa văn phòng 22:00."),
                       ("Highlands có mở 24/24 không?", "Chỉ một số điểm trong sân bay Tân Sơn Nhất. Cửa hàng mặt phố thường đóng lúc 23:00."),
                       ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa", art="i-clock", top=vstrip("gio-mo-cua", "Lấy mã trước khi đi")))
     # 5b. Khuyến mãi ngân hàng, ví, chương trình có thời hạn (bot thêm vào data.json "promos")
@@ -676,6 +689,37 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                      (f"Tháng {month} có {len(live)} ưu đãi Highlands khi trả bằng thẻ: " + "; ".join(p["name"] + " (đến " + dm(p["end"]) + ")" for p in live) + ". Mã giảm giá Zalo vẫn dùng riêng, mỗi hóa đơn 1 mã.") if live else "",
                      extra=[{"@type": "ItemList", "name": f"Ưu đãi thẻ Highlands tháng {month}", "itemListElement": [{"@type": "ListItem", "position": i, "item": o} for i, o in enumerate(plist, 1)]}] if plist else None))
     # 6. Giới thiệu
+    # 14/12 (Long): trang UUDAI3/UUDAI4 – 2 trang ưu đãi không thường xuyên của Highlands. Kiểm tay, ghi vào data.json "uudai".
+    U = D.get("uudai", {}).get("log", [])
+    if U:
+        st = {"ket-thuc": "Đã kết thúc", "dang-chay": "Đang chạy"}
+        last = U[-1]
+        u3, u4 = st.get(last[1], last[1]), st.get(last[2], last[2])
+        logr = "".join(f"<tr><td>{E(a)}</td><td>{st.get(b, b)}</td><td>{st.get(c, c)}</td></tr>" for a, b, c in reversed(U[-10:]))
+        body = f"""<span class="stamp">Kiểm {last[0]}: UUDAI3 {u3.lower()} · UUDAI4 {u4.lower()}</span>
+<h2>Tình trạng UUDAI3, UUDAI4 hôm nay</h2><div class="tbl"><table><tr><th>Trang</th><th>Từng là (theo trang tổng hợp)</th><th>Kiểm {last[0][:5]}</th></tr>
+<tr><td>uudai3</td><td>Mua 2 ly trà cỡ lớn (hoặc 2 ly cỡ vừa cùng dòng) được tặng 1 bánh</td><td>{u3}</td></tr>
+<tr><td>uudai4</td><td>Mua 3 được 4</td><td>{u4}</td></tr></table></div>
+<p>Cột "từng là" theo mô tả trên trang tổng hợp roma.vn. Highlands đã gỡ thể lệ cũ nên chưa đối chiếu được với nguồn chính thức; khi có đợt mới, thể lệ ghi trên trang của Highlands mới là chuẩn.</p>
+<h2>UUDAI3, UUDAI4 là gì?</h2>
+<p>Đây không phải mã gõ ở quầy. "uudai3" và "uudai4" là đường dẫn của hai trang ưu đãi trên tên miền chính thức promo.highlandscoffee.com.vn. Highlands chỉ mở các trang này theo từng đợt, không định kỳ. Trong đợt, trang có nút nhận mã; nhận xong thì đưa mã cho thu ngân quét. Hết đợt, trang chuyển sang dòng "Chương trình khuyến mãi này đã kết thúc" và gợi ý đặt món qua đối tác giao hàng.</p>
+<h2>Cách tự kiểm tra khi nghe tin có đợt mới</h2><ol><li>Mở promo.highlandscoffee.com.vn/uudai3 hoặc /uudai4 trên điện thoại.</li><li>Thấy dòng "đã kết thúc" là chưa có đợt mới.</li><li>Thấy nút nhận mã thì đọc kỹ thể lệ: món áp dụng, cỡ ly, ngày hết hạn.</li></ol>
+<p>Cẩn thận trang giả: chỉ nhận mã trên tên miền highlandscoffee.com.vn hoặc Zalo mini app Highlands, không đưa số điện thoại hay mã OTP cho trang khác.</p>
+<h2>Trong lúc chờ: {n} mã dùng được hôm nay</h2>
+<p>Các mã tháng {month} trong Zalo mini app Highlands vẫn còn hạn đến {D['expires']}, gồm cả <a href="/highlands-mua-1-tang-1/">Mua 2 tặng 1</a>. Bảng theo mức hóa đơn ở trang <a href="/ma-giam-gia-highlands-coffee/">mã giảm giá Highlands</a>.</p>
+{cards('uudai')}
+<h2>Ghi lại các lần kiểm</h2><div class="tbl"><table><tr><th>Ngày</th><th>UUDAI3</th><th>UUDAI4</th></tr>{logr}</table></div>
+<p class="src">Nguồn: promo.highlandscoffee.com.vn/uudai3 và /uudai4 (kiểm {last[0]}); mô tả đợt cũ: roma.vn; mã hiện có: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
+        urls.append(page("uudai3-uudai4-highlands/", f"UUDAI3, UUDAI4 Highlands Là Gì? Còn Dùng Được Không ({last[0][:5]})",
+                         f"uudai3, uudai4 là 2 trang ưu đãi không thường xuyên của Highlands. Kiểm {last[0]}: UUDAI3 {u3.lower()}, UUDAI4 {u4.lower()}. Kèm {n} mã còn dùng hôm nay.",
+                         "UUDAI3, UUDAI4 Highlands là gì, còn dùng được không?", body,
+                         [("UUDAI3 Highlands là gì?", f"Là trang ưu đãi promo.highlandscoffee.com.vn/uudai3 của Highlands, chỉ mở theo đợt. Kiểm {last[0]}: {u3.lower()}."),
+                          ("UUDAI4 Highlands là gì?", f"Là trang ưu đãi promo.highlandscoffee.com.vn/uudai4, theo trang tổng hợp từng là ưu đãi mua 3 được 4. Kiểm {last[0]}: {u4.lower()}."),
+                          ("Gõ UUDAI3 hay UUDAI4 ở quầy có được giảm không?", "Đây là tên trang ưu đãi, không phải mã nhập ở quầy. Mã chỉ có khi trang đang chạy đợt và bạn bấm nhận."),
+                          ("Khi nào Highlands mở lại UUDAI3, UUDAI4?", "Highlands không công bố lịch. Trang này ghi lại tình trạng mỗi lần kiểm; trong lúc chờ có thể dùng mã tháng trong Zalo mini app.")],
+                         "UUDAI3, UUDAI4 Highlands",
+                         ans=f"Kiểm {last[0]}: cả hai trang UUDAI3 và UUDAI4 của Highlands đang báo đã kết thúc. Hôm nay vẫn có {n} mã khác trong Zalo mini app dùng được đến {D['expires']}."))
+
     body = f"""<p>Voucher Highlands Hôm Nay là trang tổng hợp độc lập, không thuộc Highlands Coffee. Mỗi sáng trang mở Zalo mini app Highlands, ghi lại mã đang có, ngưỡng hóa đơn và hạn dùng, rồi gỡ mã đã hết.</p>
 <h2>Cách kiểm tra</h2><ul class="feat"><li>{use("i-tk")}<span>Mã: đối chiếu trực tiếp trong Zalo mini app Highlands, ghi ngày kiểm ở mỗi mã.</span></li><li>{use("i-bill")}<span>Giá món: đối chiếu trên order.highlandscoffee.com.vn.</span></li><li>{use("i-store")}<span>Giờ mở cửa: theo trang hệ thống cửa hàng chính thức.</span></li><li>{use("i-shield")}<span>Thông tin chỉ thấy ở 1 nguồn thì ghi rõ "chưa chắc" hoặc không đăng.</span></li></ul>
 <h2>Liên hệ</h2><p>Báo mã sai hoặc hết hạn qua <a href="{S['fb_page']}" rel="nofollow">trang Facebook</a>.</p>
@@ -699,6 +743,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
              "khuyen-mai-highlands/": "Khuyến mãi Highlands khi trả bằng thẻ ngân hàng/ví: chương trình còn hạn, điều kiện thẻ",
              "menu-highlands-coffee/": "Menu Highlands Coffee kèm giá từng món cỡ S/M/L và bánh",
              "gio-mo-cua-highlands/": "Giờ mở cửa, đóng cửa Highlands theo loại cửa hàng",
+             "uudai3-uudai4-highlands/": "UUDAI3, UUDAI4 Highlands là gì, tình trạng mỗi lần kiểm",
              "gioi-thieu/": "Ai làm trang, cách kiểm tra mã, liên hệ"}
     codes = "\n".join(f"- {v['title']} (hạn {D['expires']})" for v in D["vouchers"])
     llms = f"""# {S['name']}
