@@ -789,11 +789,12 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
     # 6. Bản đồ quán (15/12, src/quan.py; danh sách quán cập nhật hằng tuần theo tools/cap-nhat-quan.md)
     import quan
     QD = quan.load()
-    quan.write_assets(OUT, QD)
+    QS = quan.summary(QD)
+    quan.write_assets(OUT, QD, QS)
     nq = len(QD["stores"])
     urls.append(page(quan.SLUG, f"Bản Đồ {nq} Quán Highlands Coffee Toàn Quốc – Tìm Quán Gần Nhất",
                      f"Bản đồ {nq} quán Highlands Coffee cả nước (kiểm {QD['checked'][:5]}): tìm quán gần bạn, quanh một địa điểm, giờ mở cửa từng quán, 10 quán mới mở.",
-                     "Bản đồ quán Highlands Coffee gần bạn", quan.body(QD, vstrip("ban-do", "Lấy mã trước khi ra quán")),
+                     "Bản đồ quán Highlands Coffee gần bạn", quan.body(QD, QS, vstrip("ban-do", "Lấy mã trước khi ra quán")),
                      [("Highlands Coffee có bao nhiêu quán?", f"Trang hệ thống cửa hàng của Highlands liệt kê {nq} quán (kiểm {QD['checked']}), nhiều nhất ở TP.HCM và Hà Nội."),
                       ("Làm sao tìm quán Highlands gần nhất?", "Bấm Quanh tôi trên bản đồ và cho phép lấy vị trí, trang hiện các quán trong bán kính bạn chọn, gần nhất lên đầu, kèm nút chỉ đường."),
                       ("Tìm quán Highlands quanh một địa điểm khác thế nào?", "Gõ tên đường, quận, trung tâm thương mại hoặc tỉnh vào ô tìm, hoặc chạm giữ một điểm trên bản đồ."),

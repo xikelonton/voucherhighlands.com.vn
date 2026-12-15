@@ -9,6 +9,6 @@ Mục "10 quán Highlands mới mở" tự sắp xếp theo ngày quán lên tra
 3. Chép file về repo, chạy `python3 tools/nhap-quan.py <file>`: in quán mới mở / quán biến mất; dừng nếu file gom thiếu (<90%).
 4. `cd src && python3 build.py`, commit "Cập nhật quán dd/mm: +N quán mới", push main (VPS tự kéo ~10 phút).
 5. Không có quán mới thì vẫn cập nhật ngày kiểm (checked) để trang ghi đúng ngày.
-6. Site cũ voucher-highlands.com.vn: đẩy cùng file JSON lên theme v2 (assets/ban-do/quan.json) qua hv.sh.
+6. Site cũ voucher-highlands.com.vn: chạy tools/xuat-site-cu.sh (sau build), commit; trên máy Long chép tools/site-cu/assets-ban-do/quan.json vào theme v2 assets/ban-do/quan.json (sao lưu bản cũ) rồi hv.sh theme-push assets/ban-do/quan.json. Template site cũ: tools/site-cu/page-ban-do-quan-highlands.php.
 
 Bản đồ cần CSP nginx cho: img-src https://tile.openstreetmap.org ; connect-src https://nominatim.openstreetmap.org
