@@ -118,8 +118,8 @@ CSS_JS = r"""<link rel="stylesheet" href="/js/leaflet.css">
 <script src="/js/leaflet.js"></script>
 <script>(function(){var M=document.getElementById("bdMap"),msg=document.getElementById("bdMsg"),list=document.getElementById("bdList"),R=document.getElementById("bdR");
 if(!window.L){msg.textContent="Không tải được bản đồ, hãy tải lại trang.";return}
-var map=L.map(M,{preferCanvas:true,zoomControl:true,doubleClickZoom:false}).setView([16.2,106.3],5);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a>'}).addTo(map);
+var VN=L.latLngBounds([7.3,101.8],[23.6,117.6]);var map=L.map(M,{preferCanvas:true,zoomControl:true,doubleClickZoom:false,minZoom:5,maxBounds:VN.pad(.05),maxBoundsViscosity:1}).setView([16.2,106.3],5);function inVN(a,b){return VN.contains([a,b])}
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,minZoom:5,bounds:VN.pad(.3),attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a>'}).addTo(map);
 var S=[],mk={},here=null,ring=null,me=null;
 function ev(n,p){if(typeof gtag==="function")gtag("event",n,p||{})}
 function fold(t){return(t||"").replace(/đ/g,"d").replace(/Đ/g,"D").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
@@ -142,8 +142,10 @@ S.forEach(function(s){if(s[4]==null)return;mk[s[0]]=L.circleMarker([s[4],s[5]],{
 msg.textContent=Object.keys(mk).length+" quán Highlands trên bản đồ. Bấm Quanh tôi hoặc gõ địa điểm để tìm quán gần.";
 var h=/^#q(\d+)$/.exec(location.hash);if(h)focus(h[1])}).catch(function(){msg.textContent="Không tải được danh sách quán, hãy tải lại trang."});
 document.getElementById("bdMe").addEventListener("click",function(){if(!navigator.geolocation){msg.textContent="Trình duyệt không cho lấy vị trí. Hãy gõ địa điểm.";return}
-msg.textContent="Đang lấy vị trí của bạn…";navigator.geolocation.getCurrentPosition(function(p){ev("map_locate",{result:"ok"});around(p.coords.latitude,p.coords.longitude,"bạn")},
-function(){ev("map_locate",{result:"denied"});msg.textContent="Chưa lấy được vị trí (bạn chưa cho phép). Hãy gõ địa điểm, hoặc chạm giữ trên bản đồ."},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
+msg.textContent="Đang lấy vị trí của bạn…";navigator.geolocation.getCurrentPosition(function(p){var a=p.coords.latitude,b=p.coords.longitude,acc=Math.round(p.coords.accuracy||0);
+if(!inVN(a,b)){ev("map_locate",{result:"outside"});msg.textContent="Vị trí trình duyệt báo nằm ngoài Việt Nam (thường do VPN hoặc máy tính đoán theo mạng). Hãy gõ địa chỉ của bạn vào ô tìm.";return}
+ev("map_locate",{result:"ok",accuracy:acc});around(a,b,"bạn");if(acc>1500)msg.textContent+=" Lưu ý: vị trí chỉ ước lượng (lệch khoảng "+Math.round(acc/1000)+" km, máy tính không có GPS). Nếu sai, gõ địa chỉ hoặc chạm giữ đúng chỗ bạn đứng trên bản đồ."},
+function(e){ev("map_locate",{result:e&&e.code===3?"timeout":"denied"});msg.textContent=e&&e.code===3?"Lấy vị trí quá lâu. Hãy thử lại hoặc gõ địa điểm.":"Chưa lấy được vị trí (trình duyệt chưa cho phép). Hãy gõ địa điểm, hoặc chạm giữ trên bản đồ."},{enableHighAccuracy:true,timeout:15000,maximumAge:0})});
 R.addEventListener("change",function(){if(here)around(here[0],here[1],"điểm đã chọn")});
 map.on("contextmenu dblclick",function(e){ev("map_pick");around(e.latlng.lat,e.latlng.lng,"điểm đã chọn")});
 document.getElementById("bdF").addEventListener("submit",function(e){e.preventDefault();var q=document.getElementById("bdQ").value.trim();if(!q)return;ev("map_search",{q:q.slice(0,60)});
@@ -152,4 +154,4 @@ var geo=hit.filter(function(s){return s[4]!=null});
 if(hit.length&&hit.length<=60){show(hit.map(function(s){return[s,null]}),hit.length+" quán khớp “"+q+"”.");if(geo.length){map.fitBounds(geo.map(function(s){return[s[4],s[5]]}),{padding:[30,30],maxZoom:16})}if(geo.length===1){here=[geo[0][4],geo[0][5]];mk[geo[0][0]].openPopup()}return}
 msg.textContent="Đang tìm “"+q+"”…";
 fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=vn&accept-language=vi&q="+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(a){
-if(a&&a[0])around(+a[0].lat,+a[0].lon,"“"+q+"”");else if(hit.length)show(hit.slice(0,60).map(function(s){return[s,null]}),hit.length+" quán khớp “"+q+"”, hiện 60 quán đầu.");else msg.textContent="Không tìm thấy “"+q+"”. Thử ghi rõ hơn, vd thêm quận hoặc tỉnh."}).catch(function(){msg.textContent="Không tìm được địa điểm lúc này. Thử gõ tên quận hoặc tên quán."})})})();</script>"""
+if(a&&a[0]&&inVN(+a[0].lat,+a[0].lon))around(+a[0].lat,+a[0].lon,"“"+q+"”");else if(hit.length)show(hit.slice(0,60).map(function(s){return[s,null]}),hit.length+" quán khớp “"+q+"”, hiện 60 quán đầu.");else msg.textContent="Không tìm thấy “"+q+"”. Thử ghi rõ hơn, vd thêm quận hoặc tỉnh."}).catch(function(){msg.textContent="Không tìm được địa điểm lúc này. Thử gõ tên quận hoặc tên quán."})})})();</script>"""
