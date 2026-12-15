@@ -263,9 +263,9 @@ if(typeof gtag==="function")gtag("event","voucher_qr_shown",{placement:src,page_
 
 
 NAV_ART = {"": "i-tk", "ma-giam-gia-highlands-coffee/": "i-bill", "highlands-mua-1-tang-1/": "i-gift", "khuyen-mai-highlands/": "i-card",
-           "menu-highlands-coffee/": "d-pd", "gio-mo-cua-highlands/": "i-clock", "gioi-thieu/": "i-shield"}
+           "menu-highlands-coffee/": "d-pd", "gio-mo-cua-highlands/": "i-clock", "ban-do-highlands/": "i-store", "gioi-thieu/": "i-shield"}
 NAV_SUB = {"": "Mã còn dùng được", "ma-giam-gia-highlands-coffee/": "Theo mức hóa đơn", "highlands-mua-1-tang-1/": "Tháng này có không",
-           "khuyen-mai-highlands/": "Thẻ ngân hàng, ví", "menu-highlands-coffee/": "Giá từng món S/M/L", "gio-mo-cua-highlands/": "Mở, đóng cửa mấy giờ",
+           "khuyen-mai-highlands/": "Thẻ ngân hàng, ví", "menu-highlands-coffee/": "Giá từng món S/M/L", "gio-mo-cua-highlands/": "Mở, đóng cửa mấy giờ", "ban-do-highlands/": "Quán gần bạn",
            "gioi-thieu/": "Cách kiểm tra mã"}
 # Logo R2 (Long chốt 14/12/2026): hạt cà phê nâu thành dấu %, mặt trời vàng mọc trên cao nguyên.
 # Tự vẽ, không dùng logo/chữ của Highlands Coffee. PNG/ICO trong src/static (tạo bằng tools/xuat-logo.js).
@@ -279,6 +279,7 @@ PAGES = [  # slug, nav label, icon
     ("khuyen-mai-highlands/", "Ưu đãi thẻ", "💳"),
     ("menu-highlands-coffee/", "Menu & giá", "☕"),
     ("gio-mo-cua-highlands/", "Giờ mở cửa", "🕖"),
+    ("ban-do-highlands/", "Bản đồ quán", "📍"),
     ("gioi-thieu/", "Giới thiệu", "ℹ️"),
 ]
 
@@ -286,7 +287,7 @@ PAGES = [  # slug, nav label, icon
 # 14/12: chân trang link tới mọi trang (trang video, UUDAI trước chỉ có 1 link nội bộ).
 FOOT_LINKS = " · ".join(f'<a href="/{u}">{t}</a>' for u, t in [
     ("", "Voucher hôm nay"), ("ma-giam-gia-highlands-coffee/", "Mã giảm giá Highlands"), ("highlands-mua-1-tang-1/", "Mua 1 tặng 1"),
-    ("khuyen-mai-highlands/", "Khuyến mãi thẻ"), ("menu-highlands-coffee/", "Menu Highlands"), ("gio-mo-cua-highlands/", "Giờ mở cửa Highlands"),
+    ("khuyen-mai-highlands/", "Khuyến mãi thẻ"), ("menu-highlands-coffee/", "Menu Highlands"), ("gio-mo-cua-highlands/", "Giờ mở cửa Highlands"), ("ban-do-highlands/", "Bản đồ quán Highlands"),
     ("uudai3-uudai4-highlands/", "UUDAI3, UUDAI4"), ("video-cach-lay-ma-highlands/", "Video cách lấy mã"), ("gioi-thieu/", "Giới thiệu")])
 
 
@@ -785,6 +786,20 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
 <h2>Cách kiểm tra</h2><ul class="feat"><li>{use("i-tk")}<span>Mã: đối chiếu trực tiếp trong Zalo mini app Highlands, ghi ngày kiểm ở mỗi mã.</span></li><li>{use("i-bill")}<span>Giá món: đối chiếu trên order.highlandscoffee.com.vn.</span></li><li>{use("i-store")}<span>Giờ mở cửa: theo trang hệ thống cửa hàng chính thức.</span></li><li>{use("i-shield")}<span>Thông tin chỉ thấy ở 1 nguồn thì ghi rõ "chưa chắc" hoặc không đăng.</span></li></ul>
 <h2>Liên hệ</h2><p>Báo mã sai hoặc hết hạn qua <a href="{S['fb_page']}" rel="nofollow">trang Facebook</a>.</p>
 <h2>Liên kết tiếp thị</h2><p>Một số nút "Lấy mã" là liên kết tiếp thị. Bạn không trả thêm đồng nào, mã vẫn miễn phí.</p>"""
+    # 6. Bản đồ quán (15/12, src/quan.py; danh sách quán cập nhật hằng tuần theo tools/cap-nhat-quan.md)
+    import quan
+    QD = quan.load()
+    quan.write_assets(OUT, QD)
+    nq = len(QD["stores"])
+    urls.append(page(quan.SLUG, f"Bản Đồ {nq} Quán Highlands Coffee Toàn Quốc – Tìm Quán Gần Nhất",
+                     f"Bản đồ {nq} quán Highlands Coffee cả nước (kiểm {QD['checked'][:5]}): tìm quán gần bạn, quanh một địa điểm, giờ mở cửa từng quán, 10 quán mới mở.",
+                     "Bản đồ quán Highlands Coffee gần bạn", quan.body(QD, vstrip("ban-do", "Lấy mã trước khi ra quán")),
+                     [("Highlands Coffee có bao nhiêu quán?", f"Trang hệ thống cửa hàng của Highlands liệt kê {nq} quán (kiểm {QD['checked']}), nhiều nhất ở TP.HCM và Hà Nội."),
+                      ("Làm sao tìm quán Highlands gần nhất?", "Bấm Quanh tôi trên bản đồ và cho phép lấy vị trí, trang hiện các quán trong bán kính bạn chọn, gần nhất lên đầu, kèm nút chỉ đường."),
+                      ("Tìm quán Highlands quanh một địa điểm khác thế nào?", "Gõ tên đường, quận, trung tâm thương mại hoặc tỉnh vào ô tìm, hoặc chạm giữ một điểm trên bản đồ."),
+                      ("Quán Highlands nào mới mở?", "Mục 10 quán mới mở ở trang này liệt kê quán mới nhất lên đầu, cập nhật mỗi tuần."),
+                      ("Quán nào dùng được mã giảm giá Zalo?", "Đa số quán mặt phố và trong trung tâm thương mại. Quán ở sân bay không nhận mã Zalo.")],
+                     "Bản đồ quán", art="i-store"))
     urls.append(page("gioi-thieu/", "Giới Thiệu – Voucher Highlands Hôm Nay", "Ai làm trang Voucher Highlands Hôm Nay, cách kiểm tra mã mỗi sáng và liên hệ.",
                      "Giới thiệu", body, None, "Giới thiệu", art="i-shield"))
     import shutil
@@ -804,6 +819,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
              "khuyen-mai-highlands/": "Khuyến mãi Highlands khi trả bằng thẻ ngân hàng/ví: chương trình còn hạn, điều kiện thẻ",
              "menu-highlands-coffee/": "Menu Highlands Coffee kèm giá từng món cỡ S/M/L và bánh",
              "gio-mo-cua-highlands/": "Giờ mở cửa, đóng cửa Highlands theo loại cửa hàng",
+             "ban-do-highlands/": "Bản đồ quán Highlands toàn quốc, tìm quán gần nhất, 10 quán mới mở",
              "uudai3-uudai4-highlands/": "UUDAI3, UUDAI4 Highlands là gì, tình trạng mỗi lần kiểm",
              "video-cach-lay-ma-highlands/": "Video 30 giây cách lấy mã Highlands qua Zalo",
              "gioi-thieu/": "Ai làm trang, cách kiểm tra mã, liên hệ"}
