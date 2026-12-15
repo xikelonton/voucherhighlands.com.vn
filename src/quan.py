@@ -1,7 +1,8 @@
 """Trang bản đồ quán Highlands (/ban-do-highlands/) + tài nguyên dùng chung cho site cũ.
 
 Dữ liệu: src/quan/highlands-quan.json, gom từ trang hệ thống cửa hàng chính thức (cách làm: tools/cap-nhat-quan.md).
-Ranh giới Việt Nam: src/quan/vn.json, từ Natural Earth 10m bản góc nhìn Việt Nam (có Hoàng Sa, Trường Sa), public domain.
+Ranh giới Việt Nam: src/quan/vn.json, từ Natural Earth 10m bản góc nhìn Việt Nam (có Hoàng Sa, Trường Sa), public domain,
+nới rộng ~3 km (shapely buffer(0.03).simplify(0.004)) để quán ven biển/đảo không bị che.
 Bản đồ: Leaflet 1.9.4 tự host (BSD-2), nền OpenStreetMap, phần ngoài Việt Nam bị che. Tìm địa điểm: Nominatim (OSM).
 JS/CSS dùng chung 2 site: ban-do.js / ban-do.css đọc cấu hình window.HV_BD = {data, vn, ma}.
 """
@@ -176,7 +177,7 @@ CSS = r""".bd{--r:#b3261e;--ink:#2b1d14;--mute:#7a6a5a;--line:#eee2d4;--bg:#f6f0
 JS = r"""(function(){var C=window.HV_BD||{},M=document.getElementById("bdMap"),msg=document.getElementById("bdMsg"),list=document.getElementById("bdList");
 if(!M)return;if(!window.L){msg.textContent="Không tải được bản đồ, hãy tải lại trang.";return}
 var VN=L.latLngBounds([7.3,101.8],[23.6,117.6]),KM=2;
-var map=L.map(M,{preferCanvas:true,doubleClickZoom:false,minZoom:5,maxBounds:VN.pad(.05),maxBoundsViscosity:1}).setView([16.2,106.3],5);map.attributionControl.setPrefix(false);
+var map=L.map(M,{preferCanvas:true,doubleClickZoom:false,minZoom:5,maxBounds:VN.pad(.05),maxBoundsViscosity:1}).setView([16.2,106.3],5);map.attributionControl.setPrefix(false);map.createPane("bdMask").style.zIndex=350;
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,minZoom:5,bounds:VN.pad(.3),attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a>'}).addTo(map);
 var S=[],mk={},here=null,ring=null,me=null,meAcc=null,VNP=null;
 function ev(n,p){if(typeof gtag==="function")gtag("event",n,p||{})}
@@ -205,7 +206,7 @@ function focus(id){var s=S.filter(function(x){return x[0]==id})[0];if(!s||s[4]==
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-q]");if(a){e.preventDefault();focus(a.getAttribute("data-q"))}
 var b=e.target.closest&&e.target.closest(".bd-km button");if(b){KM=+b.getAttribute("data-km");[].forEach.call(document.querySelectorAll(".bd-km button"),function(x){x.classList.toggle("on",x===b)});if(here)around(here[0],here[1],"điểm đã chọn")}});
 fetch(C.vn).then(function(r){return r.json()}).then(function(P){VNP=P;
-var world=[[-89,-179],[-89,179],[89,179],[89,-179]];L.polygon([world].concat(P),{stroke:false,fillColor:"#f6f0e8",fillOpacity:1,interactive:false}).addTo(map);
+var world=[[-89,-179],[-89,179],[89,179],[89,-179]];L.polygon([world].concat(P),{pane:"bdMask",renderer:L.svg({pane:"bdMask"}),stroke:false,fillColor:"#f6f0e8",fillOpacity:1,interactive:false}).addTo(map);
 L.polygon(P,{color:"#b3261e",weight:1.2,opacity:.55,fill:false,interactive:false}).addTo(map);
 [["Quần đảo Hoàng Sa",16.5,112.0],["Quần đảo Trường Sa",9.6,113.6]].forEach(function(x){L.marker([x[1],x[2]],{interactive:false,icon:L.divIcon({className:"bd-lbl",html:x[0]+"<br>(Việt Nam)",iconSize:[130,30],iconAnchor:[65,-8]})}).addTo(map)})}).catch(function(){});
 fetch(C.data).then(function(r){return r.json()}).then(function(d){S=d.stores;var n=0;
