@@ -109,6 +109,7 @@ def tool_html(sm, km_label="Tìm quán gần tôi", ph="Gõ quận, đường, T
     return f"""<div class="bd"><div class="bd-stats">{stats}</div>
 <div class="bd-box"><button type="button" class="bd-near" id="bdMe">📍 {E(km_label)}</button>
 <form id="bdF" class="bd-f" role="search"><input id="bdQ" type="search" placeholder="{E(ph)}" aria-label="Tìm quán quanh địa điểm" autocomplete="off"><button type="submit" aria-label="Tìm">Tìm</button></form>
+<a class="bd-gm" href="https://www.google.com/maps/search/Highlands+Coffee/" target="_blank" rel="noopener nofollow" data-src="ban-do-gmaps">Hoặc mở Google Maps tìm Highlands gần tôi ↗</a>
 <div class="bd-km" role="group" aria-label="Bán kính"><span>Trong vòng</span><button type="button" data-km="1">1 km</button><button type="button" data-km="2" class="on">2 km</button><button type="button" data-km="5">5 km</button><button type="button" data-km="10">10 km</button></div></div>
 <p class="bd-msg" id="bdMsg" aria-live="polite">Đang tải bản đồ…</p>
 <div id="bdMap" class="bd-map" aria-label="Bản đồ quán Highlands Coffee tại Việt Nam"></div>
@@ -150,7 +151,7 @@ CSS = r""".bd{--r:#b3261e;--ink:#2b1d14;--mute:#7a6a5a;--line:#eee2d4;--bg:#f6f0
 .bd-stats b{display:block;font-size:1.5em;line-height:1.1;color:var(--r)}.bd-stats span{font-size:.78em;color:var(--mute)}
 .bd-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
 .bd-near{width:100%;background:var(--r);color:#fff;border:0;border-radius:12px;padding:14px;font:700 1.05em/1 system-ui,sans-serif;cursor:pointer}
-.bd-near:hover{filter:brightness(.92)}
+.bd-near:hover{filter:brightness(.92)}.bd-gm{text-align:center;font-size:.9em;font-weight:600;color:#1a5fb4!important}
 .bd-f{display:flex;gap:6px}.bd-f input{flex:1;min-width:0;padding:12px;border:1px solid #d8c9b8;border-radius:10px;font:inherit;font-size:16px}
 .bd-f button{border:0;border-radius:10px;padding:0 16px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
 .bd-km{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.9em;color:var(--mute)}
@@ -216,6 +217,9 @@ var h=/^#q(\d+)$/.exec(location.hash);if(h)focus(h[1])}).catch(function(){msg.te
 document.getElementById("bdMe").addEventListener("click",function(){if(!navigator.geolocation){msg.textContent="Trình duyệt không cho lấy vị trí. Hãy gõ địa điểm.";return}
 msg.textContent="Đang lấy vị trí của bạn…";navigator.geolocation.getCurrentPosition(function(p){var a=p.coords.latitude,b=p.coords.longitude,acc=Math.round(p.coords.accuracy||0);
 if(!inVN(a,b)){ev("map_locate",{result:"outside"});msg.innerHTML="Vị trí trình duyệt báo nằm ngoài Việt Nam.<small>Thường do bật VPN hoặc máy tính đoán vị trí theo mạng. Hãy tắt VPN, hoặc gõ địa chỉ của bạn.</small>";return}
+if(acc>3000){ev("map_locate",{result:"coarse",accuracy:acc});here=null;if(ring){map.removeLayer(ring);ring=null}setMe(a,b,acc);map.fitBounds(L.latLng(a,b).toBounds(Math.min(acc,25000)*2),{padding:[10,10]});
+var nIn=S.filter(function(s){return s[4]!=null&&km(a,b,s[4],s[5])*1000<=acc}).length;list.innerHTML="";
+msg.innerHTML="Trình duyệt chỉ biết bạn ở khu vực này (sai số khoảng "+Math.round(acc/1000)+" km), có "+nIn+" quán trong vùng.<small>Máy tính không có GPS nên vị trí chỉ đoán theo mạng. Gõ địa chỉ của bạn, hoặc kéo chấm xanh / chạm giữ đúng chỗ bạn đứng để xem quán gần nhất.</small>";document.getElementById("bdQ").focus();return}
 ev("map_locate",{result:"ok",accuracy:acc});around(a,b,"bạn",acc>1000?"Vị trí chỉ ước lượng, có thể lệch khoảng "+(acc>=2000?Math.round(acc/1000)+" km":acc+" m")+" (máy tính không có GPS). Kéo chấm xanh tới đúng chỗ bạn đứng.":"");setMe(a,b,acc)},
 function(e){ev("map_locate",{result:e&&e.code===3?"timeout":"denied"});msg.innerHTML=e&&e.code===3?"Lấy vị trí quá lâu.<small>Thử lại, hoặc gõ địa điểm.</small>":"Chưa lấy được vị trí.<small>Hãy cho phép trình duyệt dùng vị trí, hoặc gõ địa điểm / chạm giữ trên bản đồ.</small>"},{enableHighAccuracy:true,timeout:15000,maximumAge:0})});
 map.on("contextmenu dblclick",function(e){if(!inVN(e.latlng.lat,e.latlng.lng))return;ev("map_pick");around(e.latlng.lat,e.latlng.lng,"điểm đã chọn")});
