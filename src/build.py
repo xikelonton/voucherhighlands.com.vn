@@ -483,11 +483,11 @@ HOURS = [("Mặt phố (64% số quán)", "7:00 – 23:00", 7, 23), ("Mở sớm
          ("Phục vụ giờ hành chính", "7:00 – 18:00, có nơi nghỉ Chủ nhật", 7, 18),
          ("Sân bay Tân Sơn Nhất", "3 điểm mở 24/24", 0, 24)]
 
-# 14/12/2026: đếm trên trang hệ thống cửa hàng highlandscoffee.com.vn (735 quán hiện trên trang, 630 quán ghi giờ rõ).
+# 15/12/2026: đếm trên danh sách đầy đủ 1222 quán của trang hệ thống cửa hàng highlandscoffee.com.vn (999 quán ghi giờ rõ).
 # Cột: vùng, số quán, mở 7:00, đóng 23:00, đóng 22:00. Đếm lại khi sửa (xem tools/dem-gio-cua-hang.md).
-HOURS_STAT = {"checked": "14/12/2026", "listed": 735, "n": 630, "open7": 550, "open_early": 45, "c23": 405, "c22": 161, "c_early": 54,
-              "rows": [("Cả nước", 630, 550, 405, 161), ("TP.HCM", 324, 290, 217, 83), ("Hà Nội", 87, 81, 65, 12),
-                       ("Tỉnh, thành khác", 219, 179, 123, 66), ("Trong TTTM", 49, 30, 16, 33)]}
+HOURS_STAT = {"checked": "15/12/2026", "listed": 1222, "n": 999, "open7": 882, "open_early": 56, "c23": 712, "c22": 206, "c_early": 62,
+              "rows": [("Cả nước", 999, 882, 712, 206), ("TP.HCM", 322, 288, 217, 82), ("Hà Nội", 196, 182, 161, 16),
+                       ("Tỉnh, thành khác", 481, 412, 334, 108), ("Trong TTTM", 97, 65, 39, 58)]}
 
 
 def pct(a, b):
@@ -682,18 +682,18 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
 <h2>Highlands mấy giờ mở cửa?</h2><p>Đa số mở lúc <b>7:00</b>. Có """ + str(HS['open_early']) + """ quán mở sớm 6:00 – 6:30, quán trong trung tâm thương mại thường mở 8:00 vì theo giờ của tòa nhà.</p>
 <h2>Theo loại cửa hàng</h2>""" + hours_bars() + """
 <h2>Hà Nội, TP.HCM và các tỉnh</h2>""" + hours_table() + """
-<p>Hà Nội có tỷ lệ quán mở đến 23:00 cao nhất. Ở các tỉnh, gần 1/3 số quán đóng 22:00. Số liệu đếm trên """ + str(HS['listed']) + """ quán đang hiện trên trang hệ thống cửa hàng, bỏ qua quán không ghi giờ rõ.</p>
+<p>Hà Nội có tỷ lệ quán mở đến 23:00 cao nhất. Ở các tỉnh, khoảng 1/5 số quán đóng 22:00. Số liệu đếm trên """ + str(HS['listed']) + """ quán đang hiện trên trang hệ thống cửa hàng, bỏ qua quán không ghi giờ rõ.</p>
 <h2>Cách xem giờ của đúng cửa hàng gần bạn</h2><ol><li>Mở trang hệ thống cửa hàng trên highlandscoffee.com.vn.</li><li>Chọn tỉnh và quận.</li><li>Mỗi cửa hàng ghi giờ mở và đóng cửa.</li></ol>
 <p>Lưu ý: mã giảm giá Zalo không dùng ở cửa hàng sân bay, nên nếu định dùng mã thì chọn cửa hàng mặt phố.</p>
-<p class="src">Nguồn: highlandscoffee.com.vn, mục hệ thống cửa hàng, đếm """ + HS['checked'] + """ (lần đối chiếu trước 21/11/2026).</p>"""
+<p class="src">Nguồn: highlandscoffee.com.vn, mục hệ thống cửa hàng, đếm """ + HS['checked'] + """ (lần đối chiếu trước 14/12/2026).</p>"""
     urls.append(page("gio-mo-cua-highlands/", f"Highlands Mấy Giờ Mở Cửa, Đóng Cửa? Thống Kê {HS['n']} Quán {HS['checked'][3:]}",
                      f"Đếm {HS['n']} quán trên trang chính thức ({HS['checked'][:5]}): {pct(HS['open7'], HS['n'])} mở 7:00, {pct(HS['c23'], HS['n'])} đóng 23:00, {pct(HS['c22'], HS['n'])} đóng 22:00. Giờ ở Hà Nội, TP.HCM, Vincom, AEON, sân bay.",
                      "Highlands mấy giờ mở cửa, mấy giờ đóng cửa?", body,
                      [("Highlands mấy giờ đóng cửa?", f"{pct(HS['c23'], HS['n'])} số quán đóng lúc 23:00, {pct(HS['c22'], HS['n'])} đóng lúc 22:00 (nhiều nhất trong trung tâm thương mại, tòa văn phòng), quán giờ hành chính đóng 17:00 – 18:00. 3 điểm ở sân bay Tân Sơn Nhất mở 24/24."),
                       ("Highlands mở cửa từ mấy giờ?", f"{pct(HS['open7'], HS['n'])} số quán mở lúc 7:00, một số quán mở sớm 6:00 hoặc 6:30, quán trong trung tâm thương mại thường mở 8:00."),
-                      ("Highlands Hà Nội mấy giờ đóng cửa?", "Đa số đóng 23:00: 65 trên 87 quán ở Hà Nội có ghi giờ (75%). 12 quán đóng 22:00, vài quán trong tòa văn phòng đóng sớm hơn."),
-                      ("Highlands TP.HCM mấy giờ đóng cửa?", "217 trên 324 quán (67%) đóng 23:00, 83 quán (26%) đóng 22:00. Quán trong tòa văn phòng, bệnh viện có thể đóng 17:00 – 19:00."),
-                      ("Highlands trong Vincom, AEON mấy giờ đóng cửa?", "Thường đóng 22:00 theo giờ trung tâm thương mại: 33 trên 49 quán trong TTTM. Nhiều quán mở 8:00, có nơi 10:00."),
+                      ("Highlands Hà Nội mấy giờ đóng cửa?", "Đa số đóng 23:00: 161 trên 196 quán ở Hà Nội có ghi giờ (82%). 16 quán đóng 22:00, vài quán trong tòa văn phòng đóng sớm hơn."),
+                      ("Highlands TP.HCM mấy giờ đóng cửa?", "217 trên 322 quán (67%) đóng 23:00, 82 quán (25%) đóng 22:00. Quán trong tòa văn phòng, bệnh viện có thể đóng 17:00 – 19:00."),
+                      ("Highlands trong Vincom, AEON mấy giờ đóng cửa?", "Thường đóng 22:00 theo giờ trung tâm thương mại: 58 trên 97 quán trong TTTM. Nhiều quán mở 8:00, có nơi 10:00."),
                       ("Highlands sân bay mở đến mấy giờ?", "Ở Tân Sơn Nhất có 3 điểm mở 24/24 (ga quốc tế và 2 kiosk). Quán ở các sân bay khác đa số 7:00 – 23:00. Mã Zalo không dùng được ở sân bay."),
                       ("2Land mấy giờ đóng cửa?", "2Land là cách gọi tắt Highlands Coffee, giờ giống hệt: đa số đóng 23:00, tòa văn phòng 22:00."),
                       ("Highlands có mở 24/24 hay qua đêm không?", "Chỉ 3 điểm trong sân bay Tân Sơn Nhất. Quán ngoài sân bay đóng muộn nhất lúc 23:00."),
