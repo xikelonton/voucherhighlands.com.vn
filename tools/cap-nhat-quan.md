@@ -4,7 +4,7 @@ Trang: /ban-do-highlands/ (src/quan.py). Dữ liệu: src/quan/highlands-quan.js
 Mục "10 quán Highlands mới mở" tự sắp xếp theo ngày quán lên trang Highlands (mới nhất lên đầu), không phải sửa tay.
 
 1. Trong Chrome trên máy Long mở https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html (cloud bị chặn host này).
-2. Chạy tools/gom-quan.js trong trang (mất ~1 phút) → Chrome tải `highlands-quan.json` vào Downloads
+2. Chạy tools/gom-quan.js trong trang (vài giây; lấy đủ mọi quán bằng 1 lần gọi page_size lớn, Long đồng ý 15/12/2026; KHÔNG dùng cách chọn từng tỉnh, ô tỉnh không lọc thật) → Chrome tải `highlands-quan.json` vào Downloads
    (có thể hiện dưới tên tạm *.tmp cùng kích thước nếu Chrome chưa đổi tên xong).
 3. Chép file về repo, chạy `python3 tools/nhap-quan.py <file>`: in quán mới mở / quán biến mất; dừng nếu file gom thiếu (<90%).
 4. `cd src && python3 build.py`, commit "Cập nhật quán dd/mm: +N quán mới", push main (VPS tự kéo ~10 phút).
