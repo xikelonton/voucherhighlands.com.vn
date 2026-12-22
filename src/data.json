@@ -103,6 +103,142 @@
    ]
   ]
  },
+ "dong_goi": {
+  "checked": "22/12/2026",
+  "items": [
+   {
+    "id": "lon",
+    "name": "Cà phê sữa đóng lon Highlands (lốc 6 lon × 185ml)",
+    "kind": "Lon uống liền",
+    "price": 95,
+    "unit": 6,
+    "unit_name": "lon",
+    "note": "Hạn dùng 18 tháng, lắc đều, uống lạnh ngon hơn"
+   },
+   {
+    "id": "3in1-20",
+    "name": "Cà phê hòa tan 3 trong 1 (hộp 20 gói × 17g)",
+    "kind": "Gói hòa tan",
+    "price": 75,
+    "unit": 20,
+    "unit_name": "gói",
+    "bulk": [
+     [
+      2,
+      135
+     ],
+     [
+      3,
+      191.25
+     ]
+    ],
+    "note": "1 gói + 75ml nước nóng; uống đá dùng 2 gói"
+   },
+   {
+    "id": "3in1-50",
+    "name": "Cà phê hòa tan 3 trong 1 (hộp 50 gói × 17g)",
+    "kind": "Gói hòa tan",
+    "price": 179,
+    "unit": 50,
+    "unit_name": "gói",
+    "bulk": [
+     [
+      2,
+      322.2
+     ],
+     [
+      3,
+      456.45
+     ]
+    ]
+   },
+   {
+    "id": "tt-200",
+    "name": "Cà phê rang xay Truyền Thống 200g",
+    "kind": "Rang xay",
+    "price": 105,
+    "grams": 200,
+    "bulk": [
+     [
+      2,
+      189
+     ],
+     [
+      3,
+      267.75
+     ]
+    ]
+   },
+   {
+    "id": "tt-500",
+    "name": "Cà phê rang xay Truyền Thống 500g",
+    "kind": "Rang xay",
+    "price": 245,
+    "grams": 500,
+    "bulk": [
+     [
+      2,
+      441
+     ],
+     [
+      3,
+      624.75
+     ]
+    ]
+   },
+   {
+    "id": "tt-1kg",
+    "name": "Cà phê rang xay Truyền Thống 1kg",
+    "kind": "Rang xay",
+    "price": 445,
+    "grams": 1000,
+    "bulk": [
+     [
+      2,
+      801
+     ],
+     [
+      3,
+      1134.75
+     ]
+    ]
+   },
+   {
+    "id": "culi",
+    "name": "Cà phê rang xay Culi 200g",
+    "kind": "Rang xay",
+    "price": 135,
+    "grams": 200,
+    "bulk": [
+     [
+      2,
+      243
+     ],
+     [
+      3,
+      344.25
+     ]
+    ]
+   },
+   {
+    "id": "fcr",
+    "name": "Cà phê rang xay Full City Roast 1kg",
+    "kind": "Rang xay",
+    "price": 665,
+    "grams": 1000,
+    "bulk": [
+     [
+      2,
+      1197
+     ],
+     [
+      3,
+      1695.75
+     ]
+    ]
+   }
+  ]
+ },
  "menu": [
   {
    "group": "Cà phê phin",
