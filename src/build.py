@@ -658,6 +658,7 @@ if("IntersectionObserver" in window){{var io=new IntersectionObserver(function(e
 var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e){{var b=e.target.closest("button");if(!b)return;p.querySelectorAll("button").forEach(function(x){{x.classList.toggle("on",x===b)}});document.body.dataset.z=b.dataset.z}})}})();</script>
 <h2 id="goi-gi-cho-re">Gọi gì cho rẻ</h2><div class="combo"><div>{dish("Phin Sữa Đá", "d-phin")}<span>Rẻ nhất: Phin Sữa Đá, Phin Đen Đá, Bạc Xỉu cỡ S, đều 29K.</span></div><div>{dish("Bánh Mì Que Pate", "d-banh")}<span>Ăn sáng nhanh: Phin Sữa Đá S + Bánh Mì Que Pate = 48K.</span></div><div>{use("i-people")}<span>Đi nhóm: gom đủ 135K / 169K / 199K / 249K rồi dùng <a href="/ma-giam-gia-highlands-coffee/">mã giảm theo hóa đơn</a>. Xem <a href="/">mã còn dùng được hôm nay</a>.</span></div><div>{use("i-gift")}<span>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L: xem <a href="/highlands-mua-1-tang-1/">mã Mua 2 tặng 1</a> trước khi gọi.</span></div></div>
 <p>Đi muộn thì xem <a href="/gio-mo-cua-highlands/">giờ đóng cửa Highlands</a> trước.</p>
+<p>Mua cà phê về nhà: xem <a href="/ca-phe-lon-highlands/">giá cà phê lon, cà phê gói Highlands</a>.</p>
 <p class="src">Nguồn giá: order.highlandscoffee.com.vn, kiểm {D['menu_checked']}.</p>"""
     urls.append(page("menu-highlands-coffee/", f"Menu Highland Coffee {month} – Bảng Giá Highlands Từng Món S/M/L",
                      f"Menu Highlands {month}: giá từng món cỡ S, M, L (cà phê từ 29K, trà, Freeze, MatchaĐI, bánh từ 14K), kèm cách gom món dùng mã giảm giá.",
@@ -736,6 +737,50 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                      (f"Tháng {month} có {len(live)} ưu đãi Highlands khi trả bằng thẻ: " + "; ".join(p["name"] + " (đến " + dm(p["end"]) + ")" for p in live) + ". Mã giảm giá Zalo vẫn dùng riêng, mỗi hóa đơn 1 mã.") if live else "",
                      extra=[{"@type": "ItemList", "name": f"Ưu đãi thẻ Highlands tháng {month}", "itemListElement": [{"@type": "ListItem", "position": i, "item": o} for i, o in enumerate(plist, 1)]}] if plist else None))
     # 6. Giới thiệu
+    # 22/12 (lịch bài đã duyệt 14/12): cà phê lon / gói Highlands, giá từ order.highlandscoffee.com.vn (data.json "dong_goi").
+    DG = D.get("dong_goi")
+    if DG:
+        def dot(x):
+            return f"{x:,.0f}".replace(",", ".")
+        def vnd(k):
+            return f"{dot(k * 1000)}đ" if k % 1 or k >= 1000 else f"{int(k)}K"
+        def per(it, k=None, q=1):
+            k = it["price"] if k is None else k
+            if it.get("unit"):
+                return f"{dot(k * 1000 / (it['unit'] * q))}đ/{it['unit_name']}"
+            return f"{dot(k * 1000 / (it['grams'] * q) * 100)}đ/100g"
+        dgi = {it["id"]: it for it in DG["items"]}
+        rows = "".join(f"<tr><td>{E(it['name'])}</td><td>{E(it['kind'])}</td><td><b>{vnd(it['price'])}</b></td><td>{per(it)}</td></tr>" for it in DG["items"])
+        brows = "".join(f"<tr><td>{E(it['name'])}</td>" + "".join(f"<td>{vnd(k)} ({per(it, k, q)})</td>" for q, k in it["bulk"]) + "</tr>" for it in DG["items"] if it.get("bulk"))
+        lon, tt = dgi["lon"], dgi["tt-1kg"]
+        lon_1 = dot(round(lon["price"] * 1000 / lon["unit"], -2))
+        tt_ly = (dot(round(tt["price"] * 20, -2)), dot(round(tt["price"] * 25, -2)))
+        pss = allit["Phin Sữa Đá"][0]
+        body = f"""<span class="stamp">Giá kiểm {DG['checked']} trên order.highlandscoffee.com.vn</span>
+<h2 id="lon">Cà phê lon Highlands giá bao nhiêu?</h2>
+<p>Highlands bán cà phê sữa đóng lon theo <b>lốc 6 lon 185ml giá {vnd(lon['price'])}</b>, tức khoảng {lon_1}đ một lon. {E(lon['note'])}. Trên trang đặt hàng chính thức chỉ có một vị là cà phê sữa, không có lựa chọn mua lẻ từng lon.</p>
+<h2 id="bang-gia">Bảng giá cà phê đóng gói Highlands</h2>
+<div class="tbl"><table><tr><th>Sản phẩm</th><th>Loại</th><th>Giá</th><th>Quy ra</th></tr>{rows}</table></div>
+<p>Moka 200g đang ghi "Liên hệ" nên không có trong bảng.</p>
+<h2 id="mua-nhieu">Mua 2, mua 3 được giảm bao nhiêu?</h2>
+<p>Gói hòa tan và rang xay đang có giá mua nhiều: mua 2 giảm 10%, mua 3 giảm 15% (trang đặt hàng tự tính). Lốc lon không có mức này.</p>
+<div class="tbl"><table><tr><th>Sản phẩm</th><th>Mua 2</th><th>Mua 3</th></tr>{brows}</table></div>
+<h2 id="chon-loai-nao">Nên chọn loại nào?</h2>
+<ul class="hot"><li><b>Cần uống ngay, mang đi xa:</b> lon, khoảng {lon_1}đ/lon, không cần pha.</li><li><b>Pha nhanh ở văn phòng:</b> gói 3 trong 1, rẻ nhất khi lấy 3 hộp 50 gói ({per(dgi['3in1-50'], dgi['3in1-50']['bulk'][1][1], 3)}). {E(dgi['3in1-20']['note'])}.</li><li><b>Pha phin ở nhà:</b> rang xay Truyền Thống 1kg. Nếu mỗi ly dùng 20–25g bột (ước tính, tùy khẩu vị) thì tiền cà phê khoảng {tt_ly[0]}–{tt_ly[1]}đ/ly, so với Phin Sữa Đá cỡ S {pss}K tại quầy (chưa tính sữa, đường).</li></ul>
+<h2 id="dung-ma">Có dùng mã giảm giá được không?</h2>
+<p>Các mã BIGORDER trên trang đặt hàng ghi rõ <b>không áp dụng cho cà phê đóng gói</b> và bình giữ nhiệt. Mã tháng trong Zalo mini app là mã giảm theo hóa đơn tại quầy; muốn tiết kiệm khi uống tại quán thì xem <a href="/#ma" data-src="ca-phe-lon-box">{n} mã còn dùng hôm nay</a> và <a href="/menu-highlands-coffee/">menu kèm giá</a>.</p>
+<h2 id="mua-o-dau">Mua ở đâu?</h2>
+<p>Giá trên là giá ở trang đặt hàng chính thức order.highlandscoffee.com.vn (giao tận nơi, hotline 1900 1755). Lon và gói còn bán ở siêu thị, cửa hàng tiện lợi và sàn thương mại điện tử; giá mỗi nơi khác nhau, có thể so với bảng trên trước khi mua. Chúng tôi chưa kiểm giá ở các nơi đó.</p>
+<p class="src">Nguồn: order.highlandscoffee.com.vn, mục Cà Phê Đóng Gói và CPG Sale Off, kiểm {DG['checked']}. Thành phần lon theo nhãn trên trang: cà phê cô đặc 3%, nước, đường, sữa gầy 4%, bột kem…</p>"""
+        urls.append(page("ca-phe-lon-highlands/", f"Cà Phê Lon Highlands Giá Bao Nhiêu? Lon, Gói Hòa Tan, Rang Xay ({DG['checked'][3:]})",
+                         f"Cà phê lon Highlands: lốc 6 lon 185ml {vnd(lon['price'])} (~{lon_1}đ/lon). Kèm giá cà phê gói 3 trong 1, rang xay Truyền Thống, Culi; mua 2 giảm 10%, mua 3 giảm 15%.",
+                         "Cà phê lon Highlands giá bao nhiêu? Kèm giá cà phê gói, rang xay", body,
+                         [("Cà phê lon Highlands giá bao nhiêu?", f"Lốc 6 lon 185ml giá {vnd(lon['price'])} trên trang đặt hàng chính thức, khoảng {lon_1}đ/lon (kiểm {DG['checked']})."),
+                          ("Cà phê lon Highlands có mấy vị?", "Trang đặt hàng chính thức chỉ bán cà phê sữa đóng lon 185ml."),
+                          ("Cà phê gói Highlands giá bao nhiêu?", f"Hòa tan 3 trong 1: hộp 20 gói {vnd(dgi['3in1-20']['price'])}, hộp 50 gói {vnd(dgi['3in1-50']['price'])}. Rang xay Truyền Thống 200g {vnd(dgi['tt-200']['price'])}, Culi 200g {vnd(dgi['culi']['price'])}."),
+                          ("Mua cà phê đóng gói Highlands có dùng mã giảm giá được không?", "Mã BIGORDER trên trang đặt hàng không áp dụng cho cà phê đóng gói. Gói và rang xay có giá mua nhiều: 2 sản phẩm giảm 10%, 3 sản phẩm giảm 15%.")],
+                         "Cà phê lon Highlands",
+                         ans=f"Cà phê lon Highlands bán theo lốc 6 lon 185ml giá {vnd(lon['price'])}, khoảng {lon_1}đ/lon (kiểm {DG['checked']}). Gói hòa tan từ {vnd(dgi['3in1-20']['price'])}/20 gói, rang xay từ {vnd(dgi['tt-200']['price'])}/200g."))
     # 14/12 (Long): GSC báo "Video isn't on a watch page" cho video ở trang chủ → trang xem video riêng, video là nội dung chính.
     vld = {"@type": "VideoObject", "@id": S["domain"] + "/video-cach-lay-ma-highlands/#video", "name": "Cách lấy voucher Highlands miễn phí qua Zalo",
            "description": "Hướng dẫn 30 giây: chọn mã hợp hóa đơn, bấm Lấy mã ngay, nhận mã trong Zalo mini app Highlands và đưa nhân viên quét tại quầy.",
@@ -823,6 +868,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
              "ban-do-highlands/": "Bản đồ quán Highlands toàn quốc, tìm quán gần nhất, 10 quán mới mở",
              "uudai3-uudai4-highlands/": "UUDAI3, UUDAI4 Highlands là gì, tình trạng mỗi lần kiểm",
              "video-cach-lay-ma-highlands/": "Video 30 giây cách lấy mã Highlands qua Zalo",
+             "ca-phe-lon-highlands/": "Giá cà phê lon, cà phê gói hòa tan, rang xay Highlands và mức giảm khi mua nhiều",
              "gioi-thieu/": "Ai làm trang, cách kiểm tra mã, liên hệ"}
     codes = "\n".join(f"- {v['title']} (hạn {D['expires']})" for v in D["vouchers"])
     llms = f"""# {S['name']}
