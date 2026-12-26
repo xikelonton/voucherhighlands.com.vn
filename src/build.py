@@ -403,7 +403,7 @@ def iso(dmy):
 
 def save_txt(v):
     if v["id"] == "20pt":
-        return "Tối đa 20%"
+        return "Tiết kiệm 20%"
     if v["off"] and v["min"]:
         return f"Tiết kiệm ~{round(v['off'] * 100 / v['min'])}%"
     return "Miễn phí 1 ly"
@@ -456,7 +456,7 @@ def cards(page_id, eager=2):
 <a class="tk-l" href="{href}" data-src="{v['id']}-img" rel="nofollow sponsored" aria-label="Lấy mã {E(v['short'])} {E(v['cond'])}">{use(voucher_art(v))}<small>{lab}</small><span class="v">{E(big)}</span></a>
 <div class="tk-r">{photo(v, href, i < eager)}{best}<h3>{E(v['short'])} <span>{E(v['cond'])}</span></h3>
 <p class="full">{E(v['title'])}</p><p class="note">{E(v['note'])}</p>
-<p class="meta"><span class="sv">{save_txt(v)}</span> <span class="ok">✓ Kiểm {D['checked'][:5]}</span> <span class="left" data-exp="{D['expires_iso']}">HSD {D['expires'][:5]}</span></p>
+<p class="meta"><span class="sv">{save_txt(v)}</span> <span class="ok">✓ Kiểm {v.get('checked', D['checked'])[:5]}</span> <span class="left" data-exp="{D['expires_iso']}">HSD {D['expires'][:5]}</span></p>
 <a class="btn" data-src="{v['id']}" href="{href}" rel="nofollow sponsored">Lấy mã ngay <span aria-hidden="true">→</span></a></div></article>""")
     js = ("<script>(function(){var n=new Date();document.querySelectorAll('.left[data-exp]').forEach(function(e){"
           "var d=Math.ceil((new Date(e.dataset.exp+'T23:59:59+07:00')-n)/864e5);"
@@ -482,11 +482,13 @@ def side(page_id):
             f'<p class="side-s">Hạn {D["expires"]} · kiểm {D["checked"][:5]}</p>{items}<a class="side-all" href="/#ma">Xem chi tiết từng mã →</a></div></aside>')
 
 
-def vstrip(page_id, title="Mã dùng được hôm nay"):
+def vstrip(page_id, title="Mã dùng được hôm nay", first=()):
     # Dải mã nhỏ cuộn ngang cho các trang nội dung: bấm là lấy mã ngay, không phải quay về trang chủ.
+    # first: id mã đưa lên đầu (vd. mã hợp 1–2 người).
+    vs = sorted(D["vouchers"], key=lambda v: first.index(v["id"]) if v["id"] in first else len(first))
     items = "".join(
         f'<a class="vs" href="{aff(v["id"], page_id)}" data-src="{v["id"]}-strip" rel="nofollow sponsored">{vthumb(v)}'
-        f'<span><b>{E(v["short"])}</b><small>{E(v["cond"])}</small></span></a>' for v in D["vouchers"])
+        f'<span><b>{E(v["short"])}</b><small>{E(v["cond"])}</small></span></a>' for v in vs)
     return (f'<div class="vs-h"><span>🎟️ {E(title)}</span><a href="/#ma">Xem tất cả</a></div>'
             f'<div class="vstrip" aria-label="Mã giảm giá đang có">{items}</div>')
 
@@ -542,9 +544,11 @@ def build():
     urls = []
     # 1. Trang chủ
     have = {v["id"] for v in D["vouchers"]}
+    b11 = [v for v in D["vouchers"] if v["id"].startswith("1t1")]  # mã Mua 1 tặng 1 của tháng, có thể trống
+    t11 = f", {len(b11)} mã Mua 1 tặng 1" if b11 else ""
     picks = "".join(f'<button type="button" data-p="{i}">{t}</button>' for i, t in
-                    (("30k", "2 người"), ("40k", "3 người"), ("65k", "4 người"), ("20pt", "Nhóm 6+"), ("2t1", "Mua 3 ly")) if i in have)
-    ans_home = f"Hôm nay {dd} có {n} mã Highlands Coffee còn dùng được đến {D['expires']}: {money_codes()}, 1 mã Mua 2 tặng 1 và 1 mã giảm đến 20% cho đơn từ 500K. Mã lấy miễn phí trong Zalo mini app Highlands, dùng tại quầy, mỗi hóa đơn 1 mã."
+                    (("1t1", "Mua 1 ly"), ("30k", "2 người"), ("40k", "3 người"), ("65k", "4 người"), ("20pt", "Nhóm 6+"), ("2t1", "Mua 3 ly")) if i in have)
+    ans_home = f"Hôm nay {dd} có {n} mã Highlands Coffee còn dùng được đến {D['expires']}: {money_codes()}{t11}, 1 mã Mua 2 tặng 1 và 1 mã giảm 20% cho đơn từ 500K (14h–17h). Mã lấy miễn phí trong Zalo mini app Highlands, dùng tại quầy, mỗi hóa đơn 1 mã."
     body = f"""<div class="hero" id="ma"><span class="stamp">✓ Hôm nay <span id="dd">{dd}</span>: {n} mã còn dùng được</span><script>(function(){{var d=new Date(),e=document.getElementById("dd");if(e&&d<=new Date("{D['expires_iso']}T23:59:59+07:00"))e.textContent=("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)}})();</script>
 <p class="lead">Bấm <b>Lấy mã ngay</b>, Zalo mở ra, nhận mã và đưa nhân viên quét tại quầy. Miễn phí, mỗi hóa đơn 1 mã.</p>
 {('<div class="pick" role="group" aria-label="Chọn mã theo số người"><b>Đi mấy người?</b>' + picks + '</div>') if picks else ''}</div>
@@ -565,9 +569,9 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
 <li>{use("i-star")}<span>Có app HighlandsĐI thì đưa thêm mã thành viên để tích điểm.</span></li></ol>
 <a class="vlink" href="/video-cach-lay-ma-highlands/"><img src="/video/huong-dan-lay-ma.jpg" width="120" height="213" loading="lazy" alt="Video cách lấy mã Highlands"><span><b>Xem video 30 giây</b> cách lấy mã trong Zalo và dùng tại quầy</span></a>
 <p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
-    faqs = RULES + [("Voucher Highland hôm nay có những mã nào?", f"Hôm nay có {n} mã Highlands còn hạn đến {D['expires']}: {money_codes()}, Mua 2 tặng 1 và giảm đến 20% cho đơn từ 500K. Tất cả lấy miễn phí trong Zalo mini app Highlands."), ("Bao giờ có mã tháng mới?", "Mã tháng mới thường lên đầu tháng. Trang này cập nhật ngay khi có.")]
+    faqs = RULES + [("Voucher Highland hôm nay có những mã nào?", f"Hôm nay có {n} mã Highlands còn hạn đến {D['expires']}: {money_codes()}{t11}, Mua 2 tặng 1 và giảm 20% cho đơn từ 500K (14h–17h). Tất cả lấy miễn phí trong Zalo mini app Highlands."), ("Bao giờ có mã tháng mới?", "Mã tháng mới thường lên đầu tháng. Trang này cập nhật ngay khi có.")]
     urls.append(page("", f"Voucher Highland Hôm Nay {dd}: {n} Mã Highlands Coffee Còn Dùng",
-                     f"Voucher Highland hôm nay {dd}: mã Highlands giảm 30K–65K theo hóa đơn, Mua 2 tặng 1, giảm 20% đơn 500K. Ghi rõ ngưỡng, hạn dùng và ngày kiểm tra.",
+                     f"Voucher Highland hôm nay {dd}: mã Highlands giảm 30K–65K theo hóa đơn, {'Mua 1 tặng 1, ' if b11 else ''}Mua 2 tặng 1, giảm 20% đơn 500K. Ghi rõ ngưỡng, hạn dùng và ngày kiểm tra.",
                      f"Voucher Highland hôm nay: {n} mã còn dùng được", body, faqs, None, True, "", [offers_list()]))
     # 2. Mã giảm giá
     mx = max(v["min"] for v in D["vouchers"]) or 1
@@ -579,8 +583,8 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
     body = f"""<span class="stamp">Bảng mã tháng {month} · kiểm tra {D['checked']}</span>
 <div class="tldr">Mã giảm giá Highlands Coffee xếp theo <b>mức hóa đơn</b>, để biết gọi thêm gì cho đủ ngưỡng và vì sao mã đôi khi bị quầy từ chối.</div>
 <h2>Bảng mã theo hóa đơn</h2>{ladder}<div class="tbl"><table><tr><th>Hóa đơn từ</th><th>Giảm</th><th>Tương đương</th><th>Hạn</th></tr>{rows}
-<tr><td>500K</td><td>đến 20%</td><td>≤20%</td><td>{D['expires'][:5]}</td></tr></table></div>
-<p>Ngoài ra có mã <a href="/highlands-mua-1-tang-1/">Highland mua 2 tặng 1</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">khuyến mãi Highlands theo thẻ</a>.</p>
+<tr><td>500K (14h–17h)</td><td>20%</td><td>20%</td><td>{D['expires'][:5]}</td></tr></table></div>
+<p>Ngoài ra có mã <a href="/highlands-mua-1-tang-1/">Highland {'mua 1 tặng 1, ' if b11 else ''}mua 2 tặng 1</a>. Trả bằng thẻ ngân hàng thì xem thêm <a href="/khuyen-mai-highlands/">khuyến mãi Highlands theo thẻ</a>.</p>
 <h2>Thiếu vài nghìn cho đủ ngưỡng thì gọi thêm gì</h2>
 <p>Món rẻ nhất để bù là Bánh Mì Que Chấm Sữa 14K, Bánh Mì Que Pate 19K, hoặc nâng 1 ly lên cỡ lớn hơn (thường thêm 4–10K). Ví dụ 2 Trà cỡ M (110K) + 1 Bánh Chuối 29K = 139K, đủ dùng mã -30K.</p>
 <h2>Lấy mã rồi mà quầy báo không dùng được</h2><div class="tbl"><table><tr><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
@@ -596,24 +600,39 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{{pick:b.dataset.p}})}})
     urls.append(page("ma-giam-gia-highlands-coffee/", f"Mã Giảm Giá Highland Coffee {month} – Bảng Mã Theo Hóa Đơn",
                      f"Bảng mã giảm giá Highlands Coffee tháng {month} theo mức hóa đơn 135K–500K, cách gom món cho đủ ngưỡng và lý do mã bị từ chối.",
                      f"Mã giảm giá Highland Coffee tháng {month}", body, RULES + [("Mã giảm giá Highlands lấy ở đâu?", "Trong Zalo mini app Highlands, miễn phí. Không cần mua mã của ai."), ("Mã Highland nào lời nhất?", "Tính theo phần trăm thì mã giảm 65K cho hóa đơn từ 249K lời nhất, khoảng 26%. Đi 1–2 người thì mã giảm 30K cho đơn từ 135K dễ dùng hơn."), ("Có mã Highlands cho ShopeeFood, GrabFood không?", "Mã Zalo không dùng khi đặt giao hàng. Đặt qua ứng dụng thì dùng mã của chính ứng dụng đó.")], "Mã giảm giá", True, art="i-tk", top=vstrip("ma-giam-gia"), ans=
-                     f"Tháng {month} Highlands Coffee có các mã giảm tiền theo hóa đơn: {money_codes()}, cộng mã giảm đến 20% cho đơn từ 500K. Ngưỡng tính trên tổng tiền trước giảm, mỗi hóa đơn 1 mã, hạn {D['expires']}, chỉ dùng tại quầy, không dùng ở sân bay hay khi đặt ShopeeFood, GrabFood.",
+                     f"Tháng {month} Highlands Coffee có các mã giảm tiền theo hóa đơn: {money_codes()}, cộng mã giảm 20% cho đơn từ 500K trong khung 14h–17h. Ngưỡng tính trên tổng tiền trước giảm, mỗi hóa đơn 1 mã, hạn {D['expires']}, chỉ dùng tại quầy, không dùng ở sân bay hay khi đặt ShopeeFood, GrabFood.",
                      extra=[offers_list()]))
     # 3. Mua 1 tặng 1
-    body = f"""<span class="stamp">Tình trạng {dd}: Mua 2 tặng 1 đang có · Mua 1 tặng 1 chưa có đợt mới</span>
+    if b11:
+        st11 = f"Mua 1 tặng 1 đang có ({len(b11)} mã) · Mua 2 tặng 1 đang có"
+        sec11 = f'<h2>Mua 1 tặng 1 tháng {month}</h2>' + "".join(
+            f'<h3>{"Dành cho khách mới" if v["id"] == "1t1moi" else "Ai cũng dùng được"}</h3><ul><li>{E(v["title"])}</li><li>{E(v["note"])}</li>'
+            f'<li>Hạn {D["expires"]}, dùng tại quầy, 1 mã mỗi hóa đơn, không dùng ngày Lễ, Tết</li></ul>'
+            f'<p><a class="btn" data-src="{v["id"]}" href="{aff(v["id"], "mua-1-tang-1")}" rel="nofollow sponsored">Lấy mã {"khách mới" if v["id"] == "1t1moi" else "Mua 1 tặng 1"}</a></p>' for v in b11)
+        qa11 = f"Có. Tháng {month} có {len(b11)} mã Mua 1 tặng 1 trong Zalo mini app Highlands, hạn {D['expires']}."
+        cell11 = "Có: " + "; ".join(E(v["title"]) for v in b11)
+        ans11 = (f"Có. Tháng {month} Highlands có {len(b11)} mã Mua 1 tặng 1: " + "; ".join(v["title"][0].lower() + v["title"][1:] for v in b11)
+                 + f". Ngoài ra có mã Mua 2 tặng 1 cho Trà, Freeze, MatchaĐI cỡ L. Mã miễn phí trong Zalo mini app Highlands, hạn {D['expires']}, dùng tại quầy, mỗi hóa đơn 1 mã.")
+        src11 = f" Điều kiện mã Mua 1 tặng 1: đọc bảng chương trình tháng {month} ngày {b11[0].get('checked', D['checked'])}, chưa thử tại quầy."
+    else:
+        st11, sec11, cell11, src11 = "Mua 2 tặng 1 đang có · Mua 1 tặng 1 chưa có đợt mới", "", "Chưa có", ""
+        qa11 = f"Tháng {month} chưa thấy mã Mua 1 tặng 1 trong Zalo."
+        ans11 = f"Tháng {month} Highlands chưa có mã Mua 1 tặng 1. Đang có mã Mua 2 tặng 1: mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L, tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S. Mã miễn phí trong Zalo mini app Highlands, hạn {D['expires']}, dùng tại quầy, mỗi hóa đơn 1 mã."
+    body = f"""<span class="stamp">Tình trạng {dd}: {st11}</span>
+{sec11}
 <h2>Mua 2 tặng 1 tháng {month}</h2>
 <div class="eq" aria-hidden="true"><figure>{dish("Trà Thạch Đào", "d-tra")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">+</span><figure>{dish("Freeze Trà Xanh", "d-mt")}<figcaption><b>Ly L</b>Trà/Freeze/MatchaĐI</figcaption></figure><span class="op">=</span><figure>{dish("Phin Đen Đá", "d-phin")}<figcaption><b>Tặng ly S</b>cà phê</figcaption></figure></div><ul><li>Mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L</li><li>Tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S</li><li>Hạn {D['expires']}, dùng tại quầy, 1 mã mỗi hóa đơn</li></ul>
 <p>Mẹo: đi 3 người thì 2 người gọi trà hoặc Freeze cỡ L, người thứ ba nhận ly cà phê tặng. Ví dụ 2 Trà Thạch Đào L (130K) là có thêm 1 Phin Đen Đá S (29K).</p>
 <a class="btn" data-src="2t1" href="{aff('2t1', 'mua-1-tang-1')}" rel="nofollow sponsored">Lấy mã Mua 2 tặng 1</a>
-<h2>Highlands có mua 1 tặng 1 không?</h2><p>Tháng {month} chưa thấy mã Mua 1 tặng 1 trong Zalo. Những đợt trước mã này lên bất chợt và hết rất nhanh. Các bài cũ trên mạng ghi "thứ 3, thứ 5" hay "thứ 3, thứ 6", nhưng Highlands không công bố lịch cố định nào.</p>
+<h2>Highlands có mua 1 tặng 1 không?</h2><p>{qa11} Các bài cũ trên mạng ghi "thứ 3, thứ 5" hay "thứ 3, thứ 6", nhưng Highlands không công bố lịch cố định nào.</p>
 <p>Muốn biết ngay khi có đợt mới, theo dõi trang Facebook "Voucher Highlands Hôm Nay", bài cập nhật mỗi sáng.</p>
-<h2>Ghi lại theo tháng</h2><div class="tbl"><table><tr><th>Tháng</th><th>Mua 1 tặng 1</th><th>Mua 2 tặng 1</th></tr><tr><td>{month}</td><td>Chưa có</td><td>Có (Trà/Freeze/MatchaĐI L → cà phê S)</td></tr></table></div>
-<p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
-    urls.append(page("highlands-mua-1-tang-1/", f"Highland Mua 1 Tặng 1, Mua 2 Tặng 1 Tháng {month} – Có Không?",
+<h2>Ghi lại theo tháng</h2><div class="tbl"><table><tr><th>Tháng</th><th>Mua 1 tặng 1</th><th>Mua 2 tặng 1</th></tr><tr><td>{month}</td><td>{cell11}</td><td>Có (Trà/Freeze/MatchaĐI L → cà phê S)</td></tr></table></div>
+<p class="src">Nguồn: Zalo mini app Highlands, đối chiếu {D['checked']}.{src11}</p>"""
+    urls.append(page("highlands-mua-1-tang-1/", f"Highland Mua 1 Tặng 1, Mua 2 Tặng 1 Tháng {month} – {'Đang Có' if b11 else 'Có Không?'}",
                      f"Highlands mua 1 tặng 1 tháng {month} có không, mua 2 tặng 1 áp dụng món nào, ly tặng cỡ gì và cách biết khi có đợt mới.",
                      "Highlands mua 1 tặng 1 và mua 2 tặng 1", body,
                      [("Ly tặng có đổi size được không?", "Ly tặng là cỡ S theo điều kiện mã. Muốn lớn hơn thì hỏi quầy có cho bù tiền không."),
-                      ("Mua 2 tặng 1 có dùng chung mã giảm tiền được không?", "Không, mỗi hóa đơn chỉ 1 mã.")], "Mua 1 tặng 1", False, art="i-gift", top=vstrip("mua-1-tang-1"), ans=
-                     f"Tháng {month} Highlands chưa có mã Mua 1 tặng 1. Đang có mã Mua 2 tặng 1: mua 2 ly Trà, Freeze hoặc MatchaĐI cỡ L, tặng 1 ly PhinĐi, Phin Đen Đá hoặc Bạc Xỉu cỡ S. Mã miễn phí trong Zalo mini app Highlands, hạn {D['expires']}, dùng tại quầy, mỗi hóa đơn 1 mã."))
+                      ("Mua 2 tặng 1 có dùng chung mã giảm tiền được không?", "Không, mỗi hóa đơn chỉ 1 mã.")], "Mua 1 tặng 1", False, art="i-gift", top=vstrip("mua-1-tang-1", first=("1t1", "1t1moi", "2t1")), ans=ans11))
     # 4. Menu
     def slugify(t):
         import unicodedata, re as _re
@@ -696,6 +715,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
     HS = HOURS_STAT
     body = """""" + f"""<span class="stamp">Đếm {HS['n']} quán trên trang cửa hàng chính thức, kiểm {HS['checked']}</span>
 <div class="tldr">Highlands mở cửa lúc <b>7:00</b> ({pct(HS['open7'], HS['n'])} số quán) và đóng cửa lúc <b>23:00</b> ({pct(HS['c23'], HS['n'])}) hoặc <b>22:00</b> ({pct(HS['c22'], HS['n'])}). Quán trong trung tâm thương mại thường đóng 22:00, quán trong tòa văn phòng có thể đóng 18:00, 3 điểm ở sân bay Tân Sơn Nhất mở 24/24.</div>
+{vstrip("gio-mo-cua", "Đi 1–2 người, lấy mã này trước", first=("1t1", "30k", "1t1moi", "2t1"))}
 <p class="ans">Trước khi đi: hôm nay có <b>{n} mã Highlands</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="gio-mo-cua-box">Xem mã hôm nay</a> · <a href="/menu-highlands-coffee/">Menu và giá từng món</a></p>
 """ + """<h2>Highlands mấy giờ đóng cửa?</h2><p>Quán mặt phố thường đóng lúc <b>23:00</b>. Khoảng 1/4 số quán đóng sớm hơn lúc 22:00, nhiều nhất là quán trong trung tâm thương mại và tòa văn phòng. Quán phục vụ giờ hành chính đóng 17:00 – 18:00. Đi muộn thì xem giờ của đúng quán theo cách ở dưới.</p>
 <h2>Highlands mấy giờ mở cửa?</h2><p>Đa số mở lúc <b>7:00</b>. Có """ + str(HS['open_early']) + """ quán mở sớm 6:00 – 6:30, quán trong trung tâm thương mại thường mở 8:00 vì theo giờ của tòa nhà.</p>
@@ -705,8 +725,8 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
 <h2>Cách xem giờ của đúng cửa hàng gần bạn</h2><ol><li>Mở trang hệ thống cửa hàng trên highlandscoffee.com.vn.</li><li>Chọn tỉnh và quận.</li><li>Mỗi cửa hàng ghi giờ mở và đóng cửa.</li></ol>
 <p>Lưu ý: mã giảm giá Zalo không dùng ở cửa hàng sân bay, nên nếu định dùng mã thì chọn cửa hàng mặt phố.</p>
 <p class="src">Nguồn: highlandscoffee.com.vn, mục hệ thống cửa hàng, đếm """ + HS['checked'] + """ (lần đối chiếu trước 14/12/2026).</p>"""
-    urls.append(page("gio-mo-cua-highlands/", f"Highlands Mấy Giờ Mở Cửa, Đóng Cửa? Thống Kê {HS['n']} Quán {HS['checked'][3:]}",
-                     f"Đếm {HS['n']} quán trên trang chính thức ({HS['checked'][:5]}): {pct(HS['open7'], HS['n'])} mở 7:00, {pct(HS['c23'], HS['n'])} đóng 23:00, {pct(HS['c22'], HS['n'])} đóng 22:00. Giờ ở Hà Nội, TP.HCM, Vincom, AEON, sân bay.",
+    urls.append(page("gio-mo-cua-highlands/", f"Highlands Mở Cửa 7:00, Đóng Cửa 22:00–23:00 ({HS['checked'][3:]})",
+                     f"Highlands mấy giờ mở cửa, đóng cửa: đa số mở 7:00, đóng 23:00; trong Vincom, AEON đóng 22:00; sân bay Tân Sơn Nhất 24/24. Đếm {HS['n']} quán, kèm giờ ở Hà Nội, TP.HCM.",
                      "Highlands mấy giờ mở cửa, mấy giờ đóng cửa?", body,
                      [("Highlands mấy giờ đóng cửa?", f"{pct(HS['c23'], HS['n'])} số quán đóng lúc 23:00, {pct(HS['c22'], HS['n'])} đóng lúc 22:00 (nhiều nhất trong trung tâm thương mại, tòa văn phòng), quán giờ hành chính đóng 17:00 – 18:00. 3 điểm ở sân bay Tân Sơn Nhất mở 24/24."),
                       ("Highlands mở cửa từ mấy giờ?", f"{pct(HS['open7'], HS['n'])} số quán mở lúc 7:00, một số quán mở sớm 6:00 hoặc 6:30, quán trong trung tâm thương mại thường mở 8:00."),
@@ -716,7 +736,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                       ("Highlands sân bay mở đến mấy giờ?", "Ở Tân Sơn Nhất có 3 điểm mở 24/24 (ga quốc tế và 2 kiosk). Quán ở các sân bay khác đa số 7:00 – 23:00. Mã Zalo không dùng được ở sân bay."),
                       ("2Land mấy giờ đóng cửa?", "2Land là cách gọi tắt Highlands Coffee, giờ giống hệt: đa số đóng 23:00, tòa văn phòng 22:00."),
                       ("Highlands có mở 24/24 hay qua đêm không?", "Chỉ 3 điểm trong sân bay Tân Sơn Nhất. Quán ngoài sân bay đóng muộn nhất lúc 23:00."),
-                      ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa", art="i-clock", top=vstrip("gio-mo-cua", "Lấy mã trước khi đi")))
+                      ("Chủ nhật Highlands có mở không?", "Có, đa số mở cả tuần. Một số cửa hàng trong khu văn phòng nghỉ Chủ nhật.")], "Giờ mở cửa", art="i-clock"))
     # 5b. Khuyến mãi ngân hàng, ví, chương trình có thời hạn (bot thêm vào data.json "promos")
     tday = iso(D["today"])
     live = [p for p in D.get("promos", []) if p["start"] <= tday <= p["end"]]
@@ -761,7 +781,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
            "thumbnailUrl": [S["domain"] + "/video/huong-dan-lay-ma.jpg"], "contentUrl": S["domain"] + "/video/huong-dan-lay-ma.mp4",
            "uploadDate": "2026-11-26T08:00:00+07:00", "duration": "PT30S", "inLanguage": "vi"}
     body = f"""<figure class="watch"><video controls preload="metadata" playsinline width="1080" height="1920" poster="/video/huong-dan-lay-ma.jpg"><source src="/video/huong-dan-lay-ma.mp4" type="video/mp4"></video><figcaption>Video 30 giây · quay trên chính trang này</figcaption></figure>
-<h2>Trong video có gì</h2><ol><li>Chọn mã hợp với tổng hóa đơn (tháng này: {money_codes()}, Mua 2 tặng 1).</li><li>Bấm "Lấy mã ngay": Zalo mini app Highlands mở ra, bấm nhận mã. Miễn phí, không cần đăng ký thêm.</li><li>Ra quầy gọi món trước, đưa mã cho nhân viên quét rồi mới trả tiền. Mỗi hóa đơn dùng 1 mã.</li></ol>
+<h2>Trong video có gì</h2><ol><li>Chọn mã hợp với tổng hóa đơn (tháng này: {money_codes()}{t11}, Mua 2 tặng 1).</li><li>Bấm "Lấy mã ngay": Zalo mini app Highlands mở ra, bấm nhận mã. Miễn phí, không cần đăng ký thêm.</li><li>Ra quầy gọi món trước, đưa mã cho nhân viên quét rồi mới trả tiền. Mỗi hóa đơn dùng 1 mã.</li></ol>
 <p>Hôm nay có <b>{n} mã</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="video-box">Xem mã hôm nay</a> · <a href="/ma-giam-gia-highlands-coffee/">Bảng mã theo hóa đơn</a></p>
 <p class="src">Video do Voucher Highlands Hôm Nay quay ngày 26/11/2026. Mã: Zalo mini app Highlands, đối chiếu {D['checked']}.</p>"""
     urls.append(page("video-cach-lay-ma-highlands/", "Video Cách Lấy Mã Highlands Miễn Phí Qua Zalo (30 Giây)",

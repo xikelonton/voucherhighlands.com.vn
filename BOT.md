@@ -12,7 +12,7 @@ Chỉ sửa repo này. Không đụng voucher-highlands.com.vn, 2ly.vn, nginx, F
    "voucher Highlands tháng MM/YYYY Zalo", "Highlands Coffee khuyến mãi tháng MM YYYY", "Highlands mua 1 tặng 1 tháng MM", fanpage/website highlandscoffee.com.vn.
    Chỉ nhận khi: nguồn chính thức HOẶC ≥ 2 nguồn độc lập khớp giá trị, ngưỡng hóa đơn, hạn. Không dùng voucher-highlands.com.vn làm nguồn.
    Thẻ mã hiển thị bằng hình SVG tự vẽ (`src/art.py`, KHÔNG dùng ảnh có logo/sản phẩm Highlands). Mã mới không cần ảnh; muốn đổi hình thì thêm `"art": "<id symbol>"` (vd. d-tra, d-frz, d-phin, d-duo, i-gift) vào mã trong data.json. Mã nên có `badge` dạng "-50K", "2+1", "-20%".
-   Mua 1 tặng 1 có đợt mới đã xác minh: sửa đoạn trạng thái trong trang Mua 1 tặng 1 (build.py) cho đúng.
+   Mua 1 tặng 1: thêm/xóa mã trong `vouchers` với id bắt đầu bằng `1t1` (khách mới: `1t1moi`), trang Mua 1 tặng 1 tự đổi theo. Mỗi mã có thể có `checked` riêng.
 3b. Khuyến mãi mới ngoài mã Zalo (trang /khuyen-mai-highlands/, dữ liệu `promos` trong `src/data.json`). Mỗi lượt:
    - Tìm: "Highlands Coffee ưu đãi thẻ ngân hàng tháng MM/YYYY", "Highlands Coffee MoMo/ZaloPay/ShopeePay tháng MM", "Highlands Coffee món mới tháng MM YYYY khuyến mãi", trang khuyến mãi của các ngân hàng/ví (vietcombank, sacombank, vpbank, vib, techcombank, momo.vn...).
    - Chỉ thêm khi: chương trình có tên riêng (ngân hàng, ví, dịp lễ, món mới), có trang CHÍNH THỨC của ngân hàng/ví/Highlands hoặc ≥ 2 nguồn độc lập khớp nhau, có ngày bắt đầu và kết thúc rõ, còn ≥ 5 ngày. Không lấy đợt năm trước, không lấy trang tổng hợp làm nguồn, không dùng voucher-highlands.com.vn.

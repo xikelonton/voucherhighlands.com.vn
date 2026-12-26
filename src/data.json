@@ -4,7 +4,7 @@
   "name": "Voucher Highlands Hôm Nay",
   "allow_index": true,
   "aff_url": "https://shorten.asia/Wrdb63MD",
-    "aff_deep": "https://go.isclix.com/deep_link/v6/6622255119898047919/6709203674879803188?sub4=oneatweb&url_enc=aHR0cHM6Ly96YWxvLm1lL3MvMzI3NDExNjI5MTI3MzEyMDY3L2dhbWVzL2FmZmlsaWF0ZQ%3D%3D",
+  "aff_deep": "https://go.isclix.com/deep_link/v6/6622255119898047919/6709203674879803188?sub4=oneatweb&url_enc=aHR0cHM6Ly96YWxvLm1lL3MvMzI3NDExNjI5MTI3MzEyMDY3L2dhbWVzL2FmZmlsaWF0ZQ%3D%3D",
   "fb_page": "https://web.facebook.com/profile.php?id=61585818105377",
   "ga4": "G-V3J8L7J8JZ"
  },
@@ -70,15 +70,40 @@
    "cond": "Trà/Freeze/MatchaĐI L"
   },
   {
+   "id": "1t1",
+   "badge": "1+1",
+   "title": "Mua 1 Trà hoặc MatchaĐI cỡ L, tặng 1 PhinĐI Choco hoặc PhinĐI Kem Sữa cỡ S",
+   "min": 0,
+   "off": 0,
+   "note": "Đi 1–2 người là dùng được. Freeze không tính trong mã này.",
+   "img": "/img/voucher-highlands-mua-1-tang-1-phindi.webp",
+   "short": "Mua 1 tặng 1",
+   "cond": "Trà/MatchaĐI L",
+   "checked": "26/12/2026"
+  },
+  {
+   "id": "1t1moi",
+   "badge": "1+1",
+   "title": "Khách mới: mua 1 Trà hoặc Freeze cỡ L, tặng 1 Chanh Đá Xay hoặc Chanh Dây Đá Viên cỡ M",
+   "min": 0,
+   "off": 0,
+   "note": "Chỉ dành cho khách mới. Khách cũ dùng mã Mua 1 tặng 1 PhinĐI.",
+   "img": "/img/voucher-highlands-khach-moi-mua-1-tang-1.webp",
+   "short": "Mua 1 tặng 1",
+   "cond": "Khách mới, Trà/Freeze L",
+   "checked": "26/12/2026"
+  },
+  {
    "id": "20pt",
    "badge": "-20%",
-   "title": "Giảm đến 20% cho hóa đơn từ 500K",
+   "title": "Giảm 20% cho hóa đơn từ 500K, khung giờ 14h–17h",
    "min": 500000,
    "off": 0,
-   "note": "Cho đơn họp nhóm. Nhiều nguồn ghi chỉ dùng 14h–17h, xem điều kiện trong Zalo trước khi gọi.",
+   "note": "Cho đơn họp nhóm. Chỉ dùng từ 14h đến 17h.",
    "img": "/img/voucher-highlands-giam-20-500k.webp",
    "short": "Giảm 20%",
-   "cond": "Đơn từ 500K"
+   "cond": "Đơn từ 500K, 14h–17h",
+   "checked": "26/12/2026"
   }
  ],
  "menu_checked": "14/12/2026",
