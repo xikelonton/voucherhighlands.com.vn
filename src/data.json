@@ -4,13 +4,14 @@
   "name": "Voucher Highlands Hôm Nay",
   "allow_index": true,
   "aff_url": "https://shorten.asia/Wrdb63MD",
+    "aff_deep": "https://go.isclix.com/deep_link/v6/6622255119898047919/6709203674879803188?sub4=oneatweb&url_enc=aHR0cHM6Ly96YWxvLm1lL3MvMzI3NDExNjI5MTI3MzEyMDY3L2dhbWVzL2FmZmlsaWF0ZQ%3D%3D",
   "fb_page": "https://web.facebook.com/profile.php?id=61585818105377",
   "ga4": "G-V3J8L7J8JZ"
  },
  "today": "26/12/2026",
  "checked": "01/12/2026",
  "month": "12/2026",
- "expires": "31/12/2026",
+ "expires": "30/12/2026",
  "vouchers": [
   {
    "id": "65k",
@@ -416,7 +417,7 @@
    45
   ]
  ],
- "expires_iso": "2026-12-31",
+ "expires_iso": "2026-12-30",
  "promos": [
   {
    "id": "vcb-jcb-apple-pay",

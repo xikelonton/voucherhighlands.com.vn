@@ -29,6 +29,25 @@ def aff(src, page):
     return f"{u}{sep}sub1={quote(src)}&sub2={quote(page)}"
 
 
+# Gắn nguồn đơn AccessTrade (26/12/2026). Link gốc vẫn là shorten.asia (dự phòng khi JS tắt);
+# script đổi sang deep link cùng đích, kèm sub1–3 và utm_* để báo cáo "Report utm" tách được site/kênh/chiến dịch.
+AFF_JS = """<script>(function(){var B=%s,K="vhn_src",T=2592e6,q=new URLSearchParams(location.search),r="",o=null;
+function g(k){return(q.get(k)||"").replace(/[^\\w.-]/g,"").slice(0,60)}
+try{r=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+var m="",c=g("utm_campaign")||g("gad_campaignid");
+if(q.has("gclid")||q.has("gbraid")||q.has("wbraid")||q.has("gad_source"))m="google_ads";
+else if(g("utm_source"))m=g("utm_source");
+else if(r&&r!==location.hostname)m=/(^|\\.)google\\./.test(r)?"google_seo":/bing\\./.test(r)?"bing_seo":/facebook|fb\\./.test(r)?"facebook":/zalo/.test(r)?"zalo":/tiktok/.test(r)?"tiktok":/chatgpt|openai|perplexity|gemini/.test(r)?"ai":"ref_"+r.slice(0,40);
+try{if(m)localStorage.setItem(K,JSON.stringify({m:m,c:c,t:Date.now()}));o=JSON.parse(localStorage.getItem(K)||"null")}catch(e){o=m?{m:m,c:c,t:Date.now()}:null}
+if(!o||Date.now()-o.t>T)o={m:"direct",c:""};
+var pg=location.pathname.replace(/^\\/|\\/$/g,"").replace(/\\//g,"_")||"trang-chu";
+function f(a){if(!a||!/shorten\\.asia\\/Wrdb63MD/.test(a.href))return;var s=a.dataset.src||"nut",e=encodeURIComponent;
+a.href=B+"&sub1="+e("vhn_"+s)+"&sub2="+e(pg)+"&sub3="+e(o.m+(o.c?"_"+o.c:""))+"&utm_source=voucherhighlands&utm_medium="+e(o.m)+"&utm_campaign="+e(o.c||"khong")+"&utm_content="+e(pg+"_"+s)}
+function all(){document.querySelectorAll("a[href*=shorten]").forEach(f)}
+document.addEventListener("click",function(e){f(e.target.closest&&e.target.closest("a[href*=shorten]"))},true);
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",all):all()})();</script>""" % json.dumps(S.get("aff_deep", "")) if S.get("aff_deep") else ""
+
+
 CSS = """
 :root{--bg:#fbf7f2;--card:#fff;--ink:#2a1d17;--mute:#6f625b;--brand:#a3241c;--brand2:#7a1a14;--ok:#1f7a4d;--line:#eadfd5}
 *{box-sizing:border-box}.upd{margin:-6px 0 10px;color:var(--mute);font-size:13px}html{-webkit-text-size-adjust:100%}#ma{scroll-margin-top:110px}
@@ -255,7 +274,7 @@ lib.src="/js/qrcode.min.js";lib.onload=cb;
 lib.onerror=function(){c.textContent="Không tải được mã QR, hãy mở trang này trên điện thoại."};document.head.appendChild(lib)}
 function hide(){m.hidden=true}m.addEventListener("click",function(e){if(e.target===m||e.target.classList.contains("qr-x"))hide()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*=shorten]");
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*=shorten],a[href*=isclix]");
 if(!a||a.hasAttribute("data-direct")||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
 var u=a.href,src=a.dataset.src||"";d.href=u;c.innerHTML="";m.hidden=false;
 load(function(){c.innerHTML="";new QRCode(c,{text:u,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})});
@@ -336,7 +355,7 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
     if S["ga4"]:
         ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={S["ga4"]}"></script>'
               f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{S["ga4"]}");'
-              'document.addEventListener("click",function(e){var a=e.target.closest("a[href*=shorten]");if(a)gtag("event","click_voucher",{placement:a.dataset.src||"",page_path:location.pathname,device:(!/Android|iPhone|iPad|iPod|Mobile|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))?"desktop":"mobile",transport_type:"beacon"})});</script>')
+              'document.addEventListener("click",function(e){var a=e.target.closest("a[href*=shorten],a[href*=isclix]");if(a)gtag("event","click_voucher",{placement:a.dataset.src||"",page_path:location.pathname,device:(!/Android|iPhone|iPad|iPod|Mobile|Zalo|FBAN|FBAV|Instagram/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))?"desktop":"mobile",transport_type:"beacon"})});</script>')
     doc = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
@@ -346,7 +365,7 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
 <meta property="og:image" content="{S["domain"]}/img/voucher-highlands-hom-nay-og.jpg"><meta name="twitter:card" content="summary_large_image">
 {preload}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#a3241c">
 <style>{CSS}</style>
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>{ga}
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>{AFF_JS}{ga}
 </head><body{" class=has-sticky" if stick else ""}>{SPRITE}<header id="hd"><div class="wrap"><div class="top"><a class="logo" href="/"><i>{LOGO_HD}</i><span>Voucher Highlands<small>Mã còn dùng được hôm nay</small></span></a><span class="hact"><a class="cta" href="/#ma" data-src="top-cta">{use("i-tk")}Lấy mã</a><button type="button" class="mbtn" aria-label="Mở menu" aria-controls="mnav" aria-expanded="false"><i></i><i></i><i></i></button></span></div><nav aria-label="Menu chính">{nav}</nav></div></header>{drawer}
 <script>(function(){{var h=document.getElementById("hd"),t=0;function f(){{h.classList.toggle("sc",scrollY>24)}}addEventListener("scroll",function(){{if(!t){{t=1;requestAnimationFrame(function(){{f();t=0}})}}}},{{passive:true}});f();var a=h.querySelector("nav a.on");if(a&&a.scrollIntoView)a.parentNode.scrollLeft=a.offsetLeft-16;
 var m=document.getElementById("mnav"),b=h.querySelector(".mbtn");function sh(o){{m.hidden=!o;b.setAttribute("aria-expanded",o);document.documentElement.classList.toggle("lock",o);if(o)m.querySelector(".mnav-x").focus()}}
