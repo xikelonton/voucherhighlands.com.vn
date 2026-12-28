@@ -785,7 +785,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                       *item_faqs,
                       ("Menu Highland ở sân bay có khác không?", "Cửa hàng sân bay và khu du lịch có thể bán giá cao hơn bảng này và không nhận mã giảm giá Zalo."),
                       ("Dùng mã giảm giá cho món nào trong menu?", "Mã giảm theo tổng hóa đơn nên áp dụng cho mọi món tại quầy khi đủ ngưỡng, mỗi hóa đơn 1 mã. Mã Mua 2 tặng 1 chỉ cho nhóm món ghi trong điều kiện mã.")],
-                     "Menu & giá", extra=[menu_ld], art="d-pd", top=vstrip("menu", "Lấy mã trước khi gọi món")))
+                     "Menu & giá", extra=[menu_ld], art="d-pd", top=vstrip("menu", "Đi 1–2 người, lấy mã này trước", first=("30k", "1t1", "1t1moi", "2t1"))))
     # 5. Giờ mở cửa (14/12: số liệu đếm cả nước, tiêu đề nêu "thống kê" để tăng CTR khi Google đã trả lời sẵn giờ)
     HS = HOURS_STAT
     body = """""" + f"""<span class="stamp">Đếm {HS['n']} quán trên trang cửa hàng chính thức, kiểm {HS['checked']}</span>
