@@ -5,7 +5,7 @@
 <meta property="og:title" content="Voucher Highland Hôm Nay 28/12: 8 Mã Highlands Coffee Còn Dùng"><meta property="og:description" content="Voucher Highland hôm nay 28/12: mã Highlands giảm 30K–65K theo hóa đơn, Mua 1 tặng 1, Mua 2 tặng 1, giảm 20% đơn 500K. Ghi rõ ngưỡng, hạn dùng và ngày kiểm tra.">
 <meta property="og:url" content="https://voucherhighlands.com.vn/"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Voucher Highlands Hôm Nay">
 <meta property="og:image" content="https://voucherhighlands.com.vn/img/voucher-highlands-hom-nay-og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#a3241c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-title" content="Voucher HL"><meta name="theme-color" content="#a3241c">
 <style>
 :root{--bg:#fbf7f2;--card:#fff;--ink:#2a1d17;--mute:#6f625b;--brand:#a3241c;--brand2:#7a1a14;--ok:#1f7a4d;--line:#eadfd5}
 *{box-sizing:border-box}.upd{margin:-6px 0 10px;color:var(--mute);font-size:13px}html{-webkit-text-size-adjust:100%}#ma{scroll-margin-top:110px}
@@ -348,4 +348,26 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 if(!a||a.hasAttribute("data-direct")||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
 var u=a.href,src=a.dataset.src||"";d.href=u;c.innerHTML="";m.hidden=false;
 load(function(){c.innerHTML="";new QRCode(c,{text:u,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})});
-if(typeof gtag==="function")gtag("event","voucher_qr_shown",{placement:src,page_path:location.pathname})})})();</script></body></html>
+if(typeof gtag==="function")gtag("event","voucher_qr_shown",{placement:src,page_path:location.pathname})})})();</script><div id="ql" class="ql" role="region" aria-labelledby="qlT" hidden><button type="button" class="ql-x" aria-label="Đóng">×</button>
+<p id="qlT" class="ql-t">Lần tới lấy mã nhanh hơn</p>
+<p>Mã hiện tại ghi hạn 30/12. Mã tháng 1/2027 thường có trong những ngày đầu tháng, trang cập nhật mỗi sáng.</p>
+<p id="qlI" hidden>Bấm nút <b>Chia sẻ</b> của trình duyệt, chọn <b>Thêm vào MH chính</b>.</p><p id="qlO" hidden>Mở menu <b>⋮</b> của trình duyệt, chọn <b>Thêm vào màn hình chính</b>.</p>
+<div class="ql-a"><button type="button" class="btn" id="qlB" hidden>Thêm vào màn hình chính</button></div></div>
+<style>.ql{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 12px 34px rgba(60,20,10,.24)}.ql[hidden],.ql [hidden]{display:none}
+.ql p{margin:0 0 6px;font-size:14px;line-height:1.5}.ql .ql-t{font-size:16px;font-weight:800;color:var(--brand);padding-right:36px}.ql-x{position:absolute;top:0;right:2px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer}
+.ql-a{display:flex;flex-wrap:wrap;gap:8px}.ql-a .btn{margin:4px 0 0;padding:11px 16px;font-size:15px;border:0;cursor:pointer;font-family:inherit}</style>
+<script>(function(){var U=navigator.userAgent,b=document.getElementById("ql"),K="vhn_ql_dong",F="vhn_da_lay",bip=null,ios=/iPhone|iPad|iPod/i.test(U);
+if(!/Android|iPhone|iPad|iPod/i.test(U)||/FBAN|FBAV|FB_IAB|Zalo|Instagram|TikTok|musical_ly|Bytedance|; wv\)|Line\//i.test(U)||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)return;
+function ga(n,p){if(typeof gtag==="function")gtag("event",n,Object.assign({page_path:location.pathname},p||{}))}
+function $(i){return document.getElementById(i)}
+function nghi(){try{return Date.now()-(+localStorage.getItem(K)||0)<6048e5}catch(e){return false}}
+function dong(){b.hidden=true;try{localStorage.setItem(K,Date.now())}catch(e){}}
+function ve(){$("qlB").hidden=!bip;$("qlI").hidden=!!bip||!ios;$("qlO").hidden=!!bip||ios}
+function hien(){var t=0;try{t=+sessionStorage.getItem(F)||0}catch(e){}if(!t||document.visibilityState!=="visible"||Date.now()-t<1500)return;
+try{sessionStorage.removeItem(F)}catch(e){}if(nghi()||!b.hidden)return;ve();b.hidden=false;ga("pwa_prompt_shown",{source:"after_code",kind:bip?"android":ios?"ios":"other"})}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();bip=e;ve()});
+addEventListener("appinstalled",function(){dong();ga("pwa_installed")});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a[href*=shorten],a[href*=isclix]"))try{sessionStorage.setItem(F,Date.now())}catch(x){}},true);
+document.addEventListener("visibilitychange",hien);addEventListener("pageshow",hien);
+b.addEventListener("click",function(e){if(e.target.closest(".ql-x")){dong();ga("pwa_prompt_dismissed")}else if(e.target.closest(".ql-z"))ga("join_group",{placement:"quay_lai"})});
+$("qlB").addEventListener("click",function(){if(!bip)return;var p=bip;bip=null;p.prompt();p.userChoice.then(function(c){ga("pwa_prompt_choice",{outcome:c.outcome});dong()})})})();</script></body></html>

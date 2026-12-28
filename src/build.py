@@ -268,6 +268,36 @@ footer .fl{display:block;margin-top:10px;line-height:2}footer .fl a{color:inheri
 """
 # 11/12/2026: giống site cũ. Máy tính: bấm "Lấy mã" hiện mã QR (mã nằm trong Zalo mini app, chỉ mở trên điện thoại).
 # Điện thoại: chuyển thẳng sang link lấy mã như cũ.
+# Khối "Lần tới lấy mã nhanh hơn": chỉ hiện trên điện thoại khi khách đã bấm lấy mã rồi quay lại trang.
+# Đóng thì 7 ngày không hiện. Trình duyệt trong Zalo/Facebook không thêm được vào màn hình chính nên bỏ qua.
+# Có link nhóm Zalo thì điền "zalo_group" trong SITE để hiện thêm nút. Sự kiện GA4 trùng tên với 2ly.vn.
+QUAY_LAI = ("""<div id="ql" class="ql" role="region" aria-labelledby="qlT" hidden><button type="button" class="ql-x" aria-label="Đóng">×</button>
+<p id="qlT" class="ql-t">Lần tới lấy mã nhanh hơn</p>
+<p>%s</p>
+<p id="qlI" hidden>Bấm nút <b>Chia sẻ</b> của trình duyệt, chọn <b>Thêm vào MH chính</b>.</p><p id="qlO" hidden>Mở menu <b>⋮</b> của trình duyệt, chọn <b>Thêm vào màn hình chính</b>.</p>
+<div class="ql-a"><button type="button" class="btn" id="qlB" hidden>Thêm vào màn hình chính</button>%s</div></div>
+<style>.ql{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 12px 34px rgba(60,20,10,.24)}.ql[hidden],.ql [hidden]{display:none}
+.ql p{margin:0 0 6px;font-size:14px;line-height:1.5}.ql .ql-t{font-size:16px;font-weight:800;color:var(--brand);padding-right:36px}.ql-x{position:absolute;top:0;right:2px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer}
+.ql-a{display:flex;flex-wrap:wrap;gap:8px}.ql-a .btn{margin:4px 0 0;padding:11px 16px;font-size:15px;border:0;cursor:pointer;font-family:inherit}</style>
+<script>(function(){var U=navigator.userAgent,b=document.getElementById("ql"),K="vhn_ql_dong",F="vhn_da_lay",bip=null,ios=/iPhone|iPad|iPod/i.test(U);
+if(!/Android|iPhone|iPad|iPod/i.test(U)||/FBAN|FBAV|FB_IAB|Zalo|Instagram|TikTok|musical_ly|Bytedance|; wv\\)|Line\\//i.test(U)||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)return;
+function ga(n,p){if(typeof gtag==="function")gtag("event",n,Object.assign({page_path:location.pathname},p||{}))}
+function $(i){return document.getElementById(i)}
+function nghi(){try{return Date.now()-(+localStorage.getItem(K)||0)<6048e5}catch(e){return false}}
+function dong(){b.hidden=true;try{localStorage.setItem(K,Date.now())}catch(e){}}
+function ve(){$("qlB").hidden=!bip;$("qlI").hidden=!!bip||!ios;$("qlO").hidden=!!bip||ios}
+function hien(){var t=0;try{t=+sessionStorage.getItem(F)||0}catch(e){}if(!t||document.visibilityState!=="visible"||Date.now()-t<1500)return;
+try{sessionStorage.removeItem(F)}catch(e){}if(nghi()||!b.hidden)return;ve();b.hidden=false;ga("pwa_prompt_shown",{source:"after_code",kind:bip?"android":ios?"ios":"other"})}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();bip=e;ve()});
+addEventListener("appinstalled",function(){dong();ga("pwa_installed")});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a[href*=shorten],a[href*=isclix]"))try{sessionStorage.setItem(F,Date.now())}catch(x){}},true);
+document.addEventListener("visibilitychange",hien);addEventListener("pageshow",hien);
+b.addEventListener("click",function(e){if(e.target.closest(".ql-x")){dong();ga("pwa_prompt_dismissed")}else if(e.target.closest(".ql-z"))ga("join_group",{placement:"quay_lai"})});
+$("qlB").addEventListener("click",function(){if(!bip)return;var p=bip;bip=null;p.prompt();p.userChoice.then(function(c){ga("pwa_prompt_choice",{outcome:c.outcome});dong()})})})();</script>""".replace("\\\\", "\\")
+            .replace("%s", f"Mã hiện tại ghi hạn {D['expires'][:5]}. Mã tháng {NEXT_M} thường có trong những ngày đầu tháng, trang cập nhật mỗi sáng.", 1)
+            .replace("%s", f'<a class="btn ql-z" href="{S["zalo_group"]}" target="_blank" rel="noopener">Vào nhóm Zalo nhận mã</a>' if S.get("zalo_group") else "", 1))
+
+
 QR = """<div id="qr" class="qr" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qrT">
 <button type="button" class="qr-x" aria-label="Đóng">×</button>
 <p id="qrT" class="qr-t">Quét mã để lấy voucher trên điện thoại</p>
@@ -375,7 +405,7 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="{S["name"]}">
 <meta property="og:image" content="{S["domain"]}/img/voucher-highlands-hom-nay-og.jpg"><meta name="twitter:card" content="summary_large_image">
-{preload}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#a3241c">
+{preload}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-title" content="Voucher HL"><meta name="theme-color" content="#a3241c">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>{AFF_JS}{ga}
 </head><body{" class=has-sticky" if stick else ""}>{SPRITE}<header id="hd"><div class="wrap"><div class="top"><a class="logo" href="/"><i>{LOGO_HD}</i><span>Voucher Highlands<small>{f"Chờ hạn mới tháng {NEXT_M}" if HET else "Mã còn dùng được hôm nay"}</small></span></a><span class="hact"><a class="cta" href="/#ma" data-src="top-cta">{use("i-tk")}Lấy mã</a><button type="button" class="mbtn" aria-label="Mở menu" aria-controls="mnav" aria-expanded="false"><i></i><i></i><i></i></button></span></div><nav aria-label="Menu chính">{nav}</nav></div></header>{drawer}
@@ -386,7 +416,7 @@ document.addEventListener("keydown",function(e){{if(e.key==="Escape"&&!m.hidden)
 <main class="wrap{' two' if slug else ''}"><div class="col"><div class="ph"><div><h1>{E(h1)}</h1><p class="upd">Cập nhật {D["today"]}</p></div>{use(art, "ph-art") if art else ""}</div>{top}{('<p class="tldr ans">' + ans + "</p>") if ans else ""}{body}{faq_html(faqs) if faqs else ""}</div>{side(slug.strip("/") or "home") if slug else ""}</main>{sticky(slug or "home") if stick else ""}
 <footer><div class="wrap">Trang tổng hợp độc lập, không thuộc Highlands Coffee. Mã lấy miễn phí trong Zalo mini app Highlands; một số nút là liên kết tiếp thị.
 Theo dõi bài mỗi sáng trên <a href="{S["fb_page"]}" rel="me">Facebook</a>. Cập nhật {D["checked"]}.
-<p class="fl">{FOOT_LINKS}</p></div></footer>{QR}</body></html>"""
+<p class="fl">{FOOT_LINKS}</p></div></footer>{QR}{QUAY_LAI}</body></html>"""
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8").write(doc)
     return url
