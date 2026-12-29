@@ -4,13 +4,14 @@
   "name": "Voucher Highlands Hôm Nay",
   "allow_index": true,
   "aff_url": "https://shorten.asia/Wrdb63MD",
+  "aff_deep": "https://go.isclix.com/deep_link/v6/6622255119898047919/6709203674879803188?sub4=oneatweb&url_enc=aHR0cHM6Ly96YWxvLm1lL3MvMzI3NDExNjI5MTI3MzEyMDY3L2dhbWVzL2FmZmlsaWF0ZQ%3D%3D",
   "fb_page": "https://web.facebook.com/profile.php?id=61585818105377",
   "ga4": "G-V3J8L7J8JZ"
  },
- "today": "22/12/2026",
+ "today": "29/12/2026",
  "checked": "01/12/2026",
  "month": "12/2026",
- "expires": "31/12/2026",
+ "expires": "30/12/2026",
  "vouchers": [
   {
    "id": "65k",
@@ -64,20 +65,49 @@
    "min": 0,
    "off": 0,
    "note": "Ly tặng là cỡ S, chọn 1 trong 3 món cà phê.",
+   "dk": "gọi đủ 2 ly cỡ L thuộc Trà, Freeze hoặc MatchaĐI trong 1 hóa đơn.",
    "img": "/img/voucher-highlands-mua-2-tang-1.webp",
    "short": "Mua 2 tặng 1",
    "cond": "Trà/Freeze/MatchaĐI L"
   },
   {
+   "id": "1t1",
+   "badge": "1+1",
+   "title": "Mua 1 Trà hoặc MatchaĐI cỡ L, tặng 1 PhinĐI Choco hoặc PhinĐI Kem Sữa cỡ S",
+   "min": 0,
+   "off": 0,
+   "note": "Đi 1–2 người là dùng được. Freeze không tính trong mã này.",
+   "dk": "ly mua phải là Trà hoặc MatchaĐI cỡ L.",
+   "img": "/img/voucher-highlands-mua-1-tang-1-phindi.webp",
+   "short": "Mua 1 tặng 1",
+   "cond": "Trà/MatchaĐI L",
+   "checked": "29/12/2026"
+  },
+  {
+   "id": "1t1moi",
+   "badge": "1+1",
+   "title": "Khách mới: mua 1 Trà hoặc Freeze cỡ L, tặng 1 Chanh Đá Xay hoặc Chanh Dây Đá Viên cỡ M",
+   "min": 0,
+   "off": 0,
+   "note": "Chỉ dành cho khách mới. Khách cũ dùng mã Mua 1 tặng 1 PhinĐI.",
+   "dk": "phải là khách mới, ly mua là Trà hoặc Freeze cỡ L.",
+   "img": "/img/voucher-highlands-khach-moi-mua-1-tang-1.webp",
+   "short": "Mua 1 tặng 1",
+   "cond": "Khách mới, Trà/Freeze L",
+   "checked": "29/12/2026"
+  },
+  {
    "id": "20pt",
    "badge": "-20%",
-   "title": "Giảm đến 20% cho hóa đơn từ 500K",
+   "title": "Giảm 20% cho hóa đơn từ 500K, khung giờ 14h–17h",
    "min": 500000,
    "off": 0,
-   "note": "Cho đơn họp nhóm. Nhiều nguồn ghi chỉ dùng 14h–17h, xem điều kiện trong Zalo trước khi gọi.",
+   "note": "Cho đơn họp nhóm. Chỉ dùng từ 14h đến 17h.",
+   "dk": "hóa đơn đủ 500K trước khi giảm, quét mã trong khung 14h–17h.",
    "img": "/img/voucher-highlands-giam-20-500k.webp",
    "short": "Giảm 20%",
-   "cond": "Đơn từ 500K"
+   "cond": "Đơn từ 500K, 14h–17h",
+   "checked": "29/12/2026"
   }
  ],
  "menu_checked": "14/12/2026",
@@ -552,7 +582,7 @@
    45
   ]
  ],
- "expires_iso": "2026-12-31",
+ "expires_iso": "2026-12-30",
  "promos": [
   {
    "id": "vcb-jcb-apple-pay",
