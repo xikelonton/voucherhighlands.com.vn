@@ -138,7 +138,7 @@ def body(d, sm, vstrip_html):
 {new_html(sm)}
 <h2 id="so-quan">Số quán theo tỉnh, thành</h2>
 {prov_html(sm)}
-<p class="bd-sub">Đếm theo địa chỉ quán (tên tỉnh cũ). {sm['n'] - sm['nmap']} quán chưa có vị trí chính xác nên không hiện trên bản đồ, vẫn tìm được theo tên. Quán sân bay không nhận mã Zalo.</p>
+<p class="bd-sub">Đếm theo địa chỉ quán (tên tỉnh cũ). {sm['n'] - sm['nmap']} quán chưa có vị trí chính xác nên không hiện trên bản đồ, vẫn tìm được theo tên. Quán sân bay không nhận mã Zalo, quán khác xem mã ở trang <a href="/">voucher Highland</a>.</p>
 <p class="src">Nguồn: highlandscoffee.com.vn, mục hệ thống cửa hàng, kiểm {d['checked']}. Bản đồ © OpenStreetMap, ranh giới Việt Nam theo Natural Earth.</p>
 <link rel="stylesheet" href="/js/leaflet.css"><link rel="stylesheet" href="/js/ban-do.css">
 <script>window.HV_BD={{data:"/ban-do-highlands/quan.json",vn:"/ban-do-highlands/vn.json",ma:"/#ma"}};</script>

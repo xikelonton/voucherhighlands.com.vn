@@ -67,6 +67,8 @@ summary{font-weight:700;cursor:pointer}.src{font-size:13px;color:var(--mute);mar
 footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 
 /* 12/2026 giao diện mobile: thẻ mã dạng vé, hình minh họa tự vẽ */
+.slo{margin:0 0 4px;font-size:18px;line-height:1.3;font-weight:800;color:var(--brand)}
+.hero .gia{margin:8px 0 0}
 .ph{display:flex;align-items:center;gap:12px;margin:14px 0 4px}.ph>div{flex:1;min-width:0}.ph h1{margin:0 0 4px}.ph .upd{margin:0}
 .ph-art{flex:0 0 auto;width:84px;height:84px;padding:8px;border-radius:22px;background:radial-gradient(circle at 30% 30%,#fff,#f6e6d8);box-shadow:inset 0 0 0 1px var(--line)}
 @media(min-width:640px){.ph-art{width:110px;height:110px}}
@@ -264,9 +266,10 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",all
 var m=document.getElementById("mnav"),b=h.querySelector(".mbtn");function sh(o){m.hidden=!o;b.setAttribute("aria-expanded",o);document.documentElement.classList.toggle("lock",o);if(o)m.querySelector(".mnav-x").focus()}
 b.addEventListener("click",function(){sh(m.hidden)});m.addEventListener("click",function(e){if(e.target===m||e.target.closest(".mnav-x"))sh(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)sh(false)})})();</script>
-<main class="wrap"><div class="col"><div class="ph"><div><h1>Voucher Highland hôm nay: 8 mã còn dùng được</h1><p class="upd">Cập nhật 29/12/2026</p></div></div><div class="hero" id="ma"><span class="stamp">✓ Hôm nay <span id="dd">29/12</span>: 8 mã còn dùng được</span><script>(function(){var d=new Date(),e=document.getElementById("dd");if(!e)return;if(d<=new Date("2026-12-30T23:59:59+07:00"))e.textContent=("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2);else e.parentNode.textContent="8 mã tháng 12, hạn 30/12/2026, đang chờ cập nhật hạn mới"})();</script>
+<main class="wrap"><div class="col"><div class="ph"><div><p class="slo">Khoan trả tiền, xem mã đã!</p><h1>Voucher Highlands hôm nay: 8 mã còn dùng được</h1><p class="upd">Cập nhật 29/12/2026</p></div></div><div class="hero" id="ma"><span class="stamp">✓ Hôm nay <span id="dd">29/12</span>: 8 mã còn dùng được</span><script>(function(){var d=new Date(),e=document.getElementById("dd");if(!e)return;if(d<=new Date("2026-12-30T23:59:59+07:00"))e.textContent=("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2);else e.parentNode.textContent="8 mã tháng 12, hạn 30/12/2026, đang chờ cập nhật hạn mới"})();</script>
 <p class="lead">Bấm <b>Lấy mã ngay</b>, Zalo mở ra, nhận mã và đưa nhân viên quét tại quầy. Miễn phí, mỗi hóa đơn 1 mã.</p>
-<div class="pick" role="group" aria-label="Chọn mã theo số người"><b>Đi mấy người?</b><button type="button" data-p="1t1">Mua 1 ly</button><button type="button" data-p="30k">2 người</button><button type="button" data-p="40k">3 người</button><button type="button" data-p="65k">4 người</button><button type="button" data-p="20pt">Nhóm 6+</button><button type="button" data-p="2t1">Mua 3 ly</button></div></div>
+<div class="pick" role="group" aria-label="Chọn mã theo số người"><b>Đi mấy người?</b><button type="button" data-p="1t1">Mua 1 ly</button><button type="button" data-p="30k">2 người</button><button type="button" data-p="40k">3 người</button><button type="button" data-p="65k">4 người</button><button type="button" data-p="20pt">Nhóm 6+</button><button type="button" data-p="2t1">Mua 3 ly</button></div>
+<p class="gia">Giá món: Phin Sữa Đá từ 29K, Trà Thạch Đào L 65K, Freeze Trà Xanh L 69K. <a href="/menu-highlands-coffee/">Xem giá đủ món</a></p></div>
 <script>(function(){var g=document.querySelector(".pick");if(!g)return;g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
 g.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});var c=document.getElementById("v-"+b.dataset.p);if(!c)return;
 document.querySelectorAll(".tk.hl").forEach(function(x){x.classList.remove("hl")});c.scrollIntoView({behavior:"smooth",block:"center"});void c.offsetWidth;c.classList.add("hl");
@@ -313,6 +316,8 @@ if(typeof gtag==="function")gtag("event","voucher_pick",{pick:b.dataset.p})})})(
 <p class="meta"><span class="sv">Tiết kiệm 20%</span> <span class="ok">✓ Kiểm 29/12</span> <span class="left" data-exp="2026-12-30" data-hsd="30/12">HSD 30/12</span></p>
 <a class="btn" data-src="20pt" href="https://shorten.asia/Wrdb63MD" rel="nofollow sponsored">Lấy mã ngay <span aria-hidden="true">→</span></a></div></article></div><script>(function(){var n=new Date();document.querySelectorAll('.left[data-exp]').forEach(function(e){var x=new Date(e.dataset.exp+'T23:59:59+07:00')-n,d=x<0?-1:Math.ceil(x/864e5);if(d<0)e.textContent='HSD '+e.dataset.hsd+', đang chờ cập nhật hạn mới';else if(d<=3){e.textContent='⏰ Còn '+(d||'<1')+' ngày';e.classList.add('hot')}else e.textContent='Còn '+d+' ngày'})})();</script>
 <p class="tldr ans">Hôm nay 29/12 có 8 mã Highlands Coffee còn dùng được đến 30/12/2026: giảm 65K cho đơn từ 249K, giảm 50K cho đơn từ 199K, giảm 40K cho đơn từ 169K, giảm 30K cho đơn từ 135K, 2 mã Mua 1 tặng 1, 1 mã Mua 2 tặng 1 và 1 mã giảm 20% cho đơn từ 500K (14h–17h). Mã lấy miễn phí trong Zalo mini app Highlands, dùng tại quầy, mỗi hóa đơn 1 mã.</p>
+<h2>Voucher Highland là gì, lấy ở đâu?</h2>
+<p>Voucher Highland (nhiều người gõ thiếu chữ s) là mã giảm giá của Highlands Coffee, dạng mã quét trên điện thoại. Có loại giảm thẳng vào hóa đơn khi đủ mức tối thiểu, có loại mua nước được tặng thêm ly. Bạn lấy mã miễn phí trong Zalo mini app Highlands, không phải mua lại của ai. Đến quán, gọi món xong thì đưa mã cho nhân viên quét rồi mới trả tiền. Mỗi hóa đơn dùng 1 mã, đi đông có thể tách hóa đơn. Mã không dùng ở quán trong sân bay và khi đặt ShopeeFood, GrabFood.</p>
 <h2>Đi mấy người thì dùng mã nào</h2><div class="tbl"><table><tr><th>Số người</th><th>Gọi gì</th><th>Tổng</th><th>Mã hợp nhất</th><th>Còn trả</th></tr>
 <tr><td>2</td><td>2 Freeze L (69K)</td><td>138K</td><td>-30K</td><td>108K</td></tr>
 <tr><td>3</td><td>3 Trà L (65K)</td><td>195K</td><td>-40K</td><td>155K</td></tr>
