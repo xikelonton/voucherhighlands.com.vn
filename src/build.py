@@ -852,6 +852,35 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
                      (f"Tháng {month} có {len(live)} ưu đãi Highlands khi trả bằng thẻ: " + "; ".join(p["name"] + " (đến " + dm(p["end"]) + ")" for p in live) + (f". {hom_nay}" if HET else ". Mã giảm giá Zalo vẫn dùng riêng, mỗi hóa đơn 1 mã.")) if live else "",
                      extra=[{"@type": "ItemList", "name": f"Ưu đãi thẻ Highlands tháng {month}", "itemListElement": [{"@type": "ListItem", "position": i, "item": o} for i, o in enumerate(plist, 1)]}] if plist else None))
     # 6. Giới thiệu
+    # 29/12 (lịch bài đã duyệt 14/12): Highlands Coffee của nước nào. Số liệu có nguồn, ghi ngày.
+    body = f"""<span class="stamp">Thông tin đối chiếu 29/12/2026</span>
+<h2 id="tra-loi">Highlands Coffee là của Việt Nam</h2>
+<p>Highlands Coffee ra đời năm 1999, do doanh nhân Việt kiều Mỹ <b>David Thái</b> sáng lập sau khi về Việt Nam năm 1995. Từ năm 2012 tập đoàn Jollibee (Philippines) góp vốn và có thời gian nắm 60%. Ngày 23/09/2026, Công ty cổ phần Quốc tế Việt Thái (VTI) của David Thái mua lại 11%, nên hiện <b>VTI giữ 51%, Jollibee 49%</b> mảng Highlands tại Việt Nam.</p>
+<h2 id="moc-thoi-gian">Các mốc chính</h2><div class="tbl"><table><tr><th>Năm</th><th>Sự kiện</th></tr>
+<tr><td>1995</td><td>David Thái về Việt Nam khởi nghiệp với cà phê</td></tr>
+<tr><td>1999</td><td>Thương hiệu Highlands Coffee ra đời</td></tr>
+<tr><td>2012</td><td>Jollibee đầu tư 25 triệu USD, nhận 49% mảng Việt Nam (lúc đó 56 cửa hàng). Cùng năm Starbucks đề nghị mua nhưng không thành</td></tr>
+<tr><td>2017</td><td>Jollibee nâng sở hữu lên 60%</td></tr>
+<tr><td>Cuối 2024</td><td>763 cửa hàng (theo Tiền Phong); David Thái khẳng định Highlands vẫn là doanh nghiệp Việt</td></tr>
+<tr><td>03/2026</td><td>Jollibee công bố đánh giá IPO Highlands tại Việt Nam, mục tiêu xong trong quý 1/2027</td></tr>
+<tr><td>Quý 2/2026</td><td>Khoảng 1.062 cửa hàng</td></tr>
+<tr><td>23/09/2026</td><td>VTI mua lại 11% từ Jollibee với giá khoảng 2.300 tỷ đồng: VTI 51%, Jollibee 49%</td></tr></table></div>
+<h2 id="philippines">Vậy Highlands có phải của Philippines không?</h2>
+<p>Không. Jollibee là cổ đông lớn từ 2012 và từng nắm quyền chi phối (60%), nhưng thương hiệu được sáng lập và điều hành bởi người Việt. Theo VnExpress (04/2025), David Thái nói Jollibee đóng vai trò cố vấn chiến lược, không tham gia điều hành hằng ngày. Sau thương vụ tháng 9/2026, phía Việt Nam đã nắm lại đa số cổ phần.</p>
+<h2 id="bao-nhieu-cua-hang">Highlands có bao nhiêu cửa hàng?</h2>
+<p>Theo báo chí, Highlands có khoảng 1.062 cửa hàng vào cuối quý 2/2026, tăng từ 763 cửa hàng cuối năm 2024 (Tiền Phong, Vietnam News). Danh sách hệ thống cửa hàng trên highlandscoffee.com.vn ngày {HOURS_STAT['checked']} có {HOURS_STAT['listed']} quán. Con số thay đổi liên tục; muốn biết quán gần nhất và giờ mở cửa, xem <a href="/ban-do-highlands/">bản đồ quán Highlands</a> và <a href="/gio-mo-cua-highlands/">giờ mở cửa</a>.</p>
+<p>Uống Highlands thì đừng quên mã: hôm nay có <b>{n} mã</b> còn dùng được đến {D['expires']}. <a href="/#ma" data-src="cua-nuoc-nao-box">Xem mã hôm nay</a> · <a href="/menu-highlands-coffee/">Menu kèm giá</a></p>
+<h2 id="nguon">Nguồn</h2><ul><li>highlandscoffee.com.vn, bài "Highlands Coffee proudly born from the Viet's land since 1999" (năm 1999, David Thái về Việt Nam 1995).</li><li>Tiền Phong, 24/09/2026: "Cha đẻ người Việt chi 2.300 tỷ mua lại cổ phần Highlands Coffee".</li><li>Vietnam News: "Highlands Coffee founder spends over $88 million to buy back stake".</li><li>VnExpress International, 19/04/2025: "Highlands Coffee remains a Vietnamese brand despite foreign investment: CEO".</li><li>Manila Bulletin, 04/03/2026: kế hoạch IPO Highlands tại Việt Nam.</li><li>World Coffee Portal, 23/09/2026 (Jollibee nắm 60% từ 2017).</li></ul>
+<p class="src">Trang này do Voucher Highlands Hôm Nay tổng hợp, không thuộc Highlands Coffee. Đối chiếu nguồn ngày 29/12/2026.</p>"""
+    urls.append(page("highlands-coffee-cua-nuoc-nao/", "Highlands Coffee Của Nước Nào? Ai Là Chủ Sở Hữu (Cập Nhật 2026)",
+                     "Highlands Coffee là thương hiệu Việt Nam do David Thái sáng lập năm 1999. Từ 23/09/2026 công ty VTI của ông giữ 51%, Jollibee (Philippines) 49%. Khoảng 1.062 cửa hàng.",
+                     "Highlands Coffee của nước nào? Ai là chủ sở hữu?", body,
+                     [("Highlands Coffee của nước nào?", "Của Việt Nam. Thương hiệu ra đời năm 1999, do David Thái, doanh nhân Việt kiều Mỹ, sáng lập."),
+                      ("Ai là chủ của Highlands Coffee?", "Từ 23/09/2026, Công ty cổ phần Quốc tế Việt Thái (VTI) của David Thái giữ 51% mảng Highlands tại Việt Nam, tập đoàn Jollibee (Philippines) giữ 49%."),
+                      ("Highlands có phải của Philippines không?", "Không. Jollibee là cổ đông lớn từ 2012, từng nắm 60%, nhưng thương hiệu do người Việt sáng lập và điều hành; từ 09/2026 phía Việt Nam nắm đa số."),
+                      ("Highlands có bao nhiêu cửa hàng?", f"Báo chí ghi khoảng 1.062 cửa hàng cuối quý 2/2026 (763 cửa hàng cuối 2024). Danh sách trên highlandscoffee.com.vn ngày {HOURS_STAT['checked']} có {HOURS_STAT['listed']} quán.")],
+                     "Highlands Coffee của nước nào",
+                     ans="Highlands Coffee là thương hiệu Việt Nam, do David Thái sáng lập năm 1999. Tập đoàn Jollibee (Philippines) góp vốn từ 2012; từ 23/09/2026 công ty VTI của David Thái giữ 51%, Jollibee 49%."))
     # 22/12 (lịch bài đã duyệt 14/12): cà phê lon / gói Highlands, giá từ order.highlandscoffee.com.vn (data.json "dong_goi").
     DG = D.get("dong_goi")
     if DG:
@@ -983,6 +1012,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
              "ban-do-highlands/": "Bản đồ quán Highlands toàn quốc, tìm quán gần nhất, 10 quán mới mở",
              "uudai3-uudai4-highlands/": "UUDAI3, UUDAI4 Highlands là gì, tình trạng mỗi lần kiểm",
              "video-cach-lay-ma-highlands/": "Video 30 giây cách lấy mã Highlands qua Zalo",
+             "highlands-coffee-cua-nuoc-nao/": "Highlands Coffee của nước nào, chủ sở hữu, các mốc chính, số cửa hàng",
              "ca-phe-lon-highlands/": "Giá cà phê lon, cà phê gói hòa tan, rang xay Highlands và mức giảm khi mua nhiều",
              "gioi-thieu/": "Ai làm trang, cách kiểm tra mã, liên hệ"}
     codes = "\n".join(f"- {v['title']} ({HSD_CU if HET else 'hạn ' + D['expires']})" for v in D["vouchers"])
