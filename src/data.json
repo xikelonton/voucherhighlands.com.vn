@@ -11,7 +11,7 @@
  "today": "31/12/2026",
  "checked": "01/12/2026",
  "month": "12/2026",
- "expires": "30/12/2026",
+ "expires": "31/12/2026",
  "vouchers": [
   {
    "id": "65k",
@@ -582,7 +582,7 @@
    45
   ]
  ],
- "expires_iso": "2026-12-30",
+ "expires_iso": "2026-12-31",
  "promos": [
   {
    "id": "vcb-jcb-apple-pay",
