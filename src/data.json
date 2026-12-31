@@ -8,10 +8,12 @@
   "fb_page": "https://web.facebook.com/profile.php?id=61585818105377",
   "ga4": "G-V3J8L7J8JZ"
  },
- "today": "31/12/2026",
- "checked": "01/12/2026",
- "month": "12/2026",
- "expires": "31/12/2026",
+ "today": "01/01/2027",
+ "checked": "01/01/2027",
+ "month": "01/2027",
+ "expires": "31/01/2027",
+ "starts": "02/01/2027",
+ "starts_iso": "2027-01-02",
  "vouchers": [
   {
    "id": "65k",
@@ -80,8 +82,7 @@
    "dk": "ly mua phải là Trà hoặc MatchaĐI cỡ L.",
    "img": "/img/voucher-highlands-mua-1-tang-1-phindi.webp",
    "short": "Mua 1 tặng 1",
-   "cond": "Trà/MatchaĐI L",
-   "checked": "30/12/2026"
+   "cond": "Trà/MatchaĐI L"
   },
   {
    "id": "1t1moi",
@@ -93,8 +94,7 @@
    "dk": "phải là khách mới, ly mua là Trà hoặc Freeze cỡ L.",
    "img": "/img/voucher-highlands-khach-moi-mua-1-tang-1.webp",
    "short": "Mua 1 tặng 1",
-   "cond": "Khách mới, Trà/Freeze L",
-   "checked": "30/12/2026"
+   "cond": "Khách mới, Trà/Freeze L"
   },
   {
    "id": "20pt",
@@ -106,8 +106,7 @@
    "dk": "hóa đơn đủ 500K trước khi giảm, quét mã trong khung 14h–17h.",
    "img": "/img/voucher-highlands-giam-20-500k.webp",
    "short": "Giảm 20%",
-   "cond": "Đơn từ 500K, 14h–17h",
-   "checked": "30/12/2026"
+   "cond": "Đơn từ 500K, 14h–17h"
   }
  ],
  "menu_checked": "14/12/2026",
@@ -582,7 +581,7 @@
    45
   ]
  ],
- "expires_iso": "2026-12-31",
+ "expires_iso": "2027-01-31",
  "promos": [
   {
    "id": "vcb-jcb-apple-pay",

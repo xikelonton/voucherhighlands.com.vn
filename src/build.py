@@ -26,6 +26,20 @@ _nx = max((_y + _m // 12, _m % 12 + 1), (int(_T[:4]), int(_T[5:7])))
 NEXT_M = f"{_nx[1]}/{_nx[0]}"  # tháng đang chờ mã
 CHO = "đang chờ cập nhật hạn mới"
 HSD_CU = f"hạn {D['expires']}, {CHO}"  # câu dùng khi mã đã qua hạn mà chưa có mã tháng mới
+# 01/01/2027: mã tháng mới có ngày bắt đầu (starts_iso) sau hôm nay -> ghi "áp dụng từ dd/mm", không ghi "còn dùng được hôm nay".
+CHUA = bool(D.get("starts_iso")) and _T < D["starts_iso"]
+TU = D.get("starts", "")[:5]
+
+
+def chua_fix(t):
+    if not CHUA:
+        return t
+    t = re.sub(r"(?:mã )?còn dùng được hôm nay|dùng được hôm nay", lambda m: ("mã " if m.group(0).startswith("mã ") else "") + f"áp dụng từ {TU}", t)
+    t = t.replace("còn dùng được đến ", f"áp dụng từ {TU} đến ")
+    t = re.sub(r"còn dùng được(?!\s*không)", f"áp dụng từ {TU}", t)
+    t = re.sub(r"Còn Dùng(?: Được)?(?: Hôm Nay)?(?! Được)(?!\s*Không)|Dùng Được Hôm Nay", f"Áp Dụng Từ {TU}", t).replace("dùng được đến ", f"áp dụng từ {TU} đến ")
+    t = t.replace("còn hạn đến ", f"áp dụng từ {TU} đến ").replace(f"(hạn {D['expires']})", f"(áp dụng {TU}–{D['expires']})")
+    return t
 
 
 def k(n):
@@ -423,7 +437,7 @@ document.addEventListener("keydown",function(e){{if(e.key==="Escape"&&!m.hidden)
 Theo dõi bài mỗi sáng trên <a href="{S["fb_page"]}" rel="me">Facebook</a>. Cập nhật {D["checked"]}.
 <p class="fl">{FOOT_LINKS}</p></div></footer>{QR}{QUAY_LAI}</body></html>"""
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
-    open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8").write(doc)
+    open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8").write(chua_fix(doc))
     return url
 
 
@@ -435,7 +449,7 @@ def offers_list():
     items = []
     for i, v in enumerate(D["vouchers"], 1):
         o = {"@type": "Offer", "name": v["title"], "description": v.get("cond", "") + ". " + v.get("note", ""),
-             "priceCurrency": "VND", "validThrough": D["expires_iso"] + "T23:59:59+07:00", "url": S["domain"] + "/#ma",
+             "priceCurrency": "VND", "validThrough": D["expires_iso"] + "T23:59:59+07:00", **({"validFrom": D["starts_iso"] + "T00:00:00+07:00"} if D.get("starts_iso") else {}), "url": S["domain"] + "/#ma",
              "offeredBy": {"@type": "Organization", "name": "Highlands Coffee"}}
         if v.get("min"):
             o["eligibleTransactionVolume"] = {"@type": "PriceSpecification", "price": v["min"], "priceCurrency": "VND"}
@@ -512,9 +526,10 @@ def cards(page_id, eager=2):
 <a class="tk-l" href="{href}" data-src="{v['id']}-img" rel="nofollow sponsored" aria-label="Lấy mã {E(v['short'])} {E(v['cond'])}">{use(voucher_art(v))}<small>{lab}</small><span class="v">{E(big)}</span></a>
 <div class="tk-r">{photo(v, href, i < eager)}{best}<h3>{E(v['short'])} <span>{E(v['cond'])}</span></h3>
 <p class="full">{E(v['title'])}</p><p class="note">{E(v['note'])}</p>{dk(v)}
-<p class="meta"><span class="sv">{save_txt(v)}</span> <span class="ok">✓ Kiểm {v.get('checked', D['checked'])[:5]}</span> <span class="left" data-exp="{D['expires_iso']}" data-hsd="{D['expires'][:5]}">HSD {D['expires'][:5]}{", " + CHO if HET else ""}</span></p>
+<p class="meta"><span class="sv">{save_txt(v)}</span> <span class="ok">✓ Kiểm {v.get('checked', D['checked'])[:5]}</span> <span class="left" data-exp="{D['expires_iso']}" data-hsd="{D['expires'][:5]}"{f' data-from="{D["starts_iso"]}" data-tu="{TU}"' if CHUA else ""}>{f"Áp dụng từ {TU}, " if CHUA else ""}HSD {D['expires'][:5]}{", " + CHO if HET else ""}</span></p>
 <a class="btn" data-src="{v['id']}" href="{href}" rel="nofollow sponsored">Lấy mã ngay <span aria-hidden="true">→</span></a></div></article>""")
     js = ("<script>(function(){var n=new Date();document.querySelectorAll('.left[data-exp]').forEach(function(e){"
+          "if(e.dataset.from&&n<new Date(e.dataset.from+'T00:00:00+07:00')){e.textContent='Áp dụng từ '+e.dataset.tu+', HSD '+e.dataset.hsd;return}"
           "var x=new Date(e.dataset.exp+'T23:59:59+07:00')-n,d=x<0?-1:Math.ceil(x/864e5);"
           "if(d<0)e.textContent='HSD '+e.dataset.hsd+', đang chờ cập nhật hạn mới';"
           "else if(d<=3){e.textContent='⏰ Còn '+(d||'<1')+' ngày';e.classList.add('hot')}"
@@ -1042,7 +1057,7 @@ var p=document.querySelector(".szpick");p&&p.addEventListener("click",function(e
 - Giá món: order.highlandscoffee.com.vn
 - Giờ mở cửa: highlandscoffee.com.vn, mục hệ thống cửa hàng
 """
-    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(llms)
+    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(chua_fix(llms))
     open(os.path.join(OUT, "ban-dung.txt"), "w").write(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("build %d/%m/%Y %H:%M") + "\n")
     open(os.path.join(OUT, "favicon.svg"), "w").write(LOGO_SVG)
     return urls
