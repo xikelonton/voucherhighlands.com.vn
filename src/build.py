@@ -578,7 +578,8 @@ def vstrip(page_id, title="Mã dùng được hôm nay", first=()):
 
 def sticky(page_id):
     v = next((x for x in D["vouchers"] if x.get("best")), D["vouchers"][0])
-    return (f'<div class="sticky"><div><b>{E(v["short"])}</b> {E(v["cond"])}<small>Miễn phí qua Zalo · 1 chạm</small></div>'
+    tu = min(x["min"] for x in D["vouchers"] if x["min"])  # câu trung tính: số mã + ngưỡng hóa đơn thấp nhất
+    return (f'<div class="sticky"><div><b>{len(D["vouchers"])} mã</b>, đơn từ {tu // 1000}K<small>Miễn phí qua Zalo</small></div>'
             f'<a class="btn" data-src="sticky" href="{aff(v["id"], page_id)}" rel="nofollow sponsored">Lấy mã →</a></div>')
 
 
