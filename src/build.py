@@ -80,6 +80,7 @@ CSS = """
 *{box-sizing:border-box}.upd{margin:-6px 0 10px;color:var(--mute);font-size:13px}html{-webkit-text-size-adjust:100%}#ma{scroll-margin-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:var(--brand)}html{scroll-behavior:smooth}
+.nle{background:#fff0c2;color:#3a1c14;border-bottom:1px solid #f0d48a;text-align:center;font-size:15px;line-height:1.5}.nle .wrap{padding-top:10px;padding-bottom:10px}
 header{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#b52a20,#8a1d16);color:#fff;transition:box-shadow .25s}
 header.sc{box-shadow:0 6px 18px rgba(80,20,10,.28)}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
@@ -381,6 +382,15 @@ def faq_html(faqs):
 SLOGAN = '<p class="slo">Khoan trả tiền, xem mã đã!</p>'  # câu dùng trong video Facebook/TikTok, chỉ hiện ở trang chủ
 
 
+def thong_bao():
+    """Thông báo ngày lễ đầu trang (data.json: thong_bao = {chu, het_ms}). Trình duyệt tự ẩn khi qua giờ het_ms."""
+    t = D.get("thong_bao")
+    if not t:
+        return ""
+    return (f'<div id="nghi-le" class="nle" role="note" hidden><div class="wrap">{t["chu"]}</div></div>'
+            f'<script>if(Date.now()<{int(t["het_ms"])})document.getElementById("nghi-le").hidden=false</script>')
+
+
 def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans="", extra=None, art=None, top=""):
     url = S["domain"] + "/" + slug
     graph = [
@@ -427,7 +437,7 @@ def page(slug, title, desc, h1, body, faqs=None, crumb=None, stick=False, ans=""
 {preload}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-title" content="Voucher HL"><meta name="theme-color" content="#a3241c">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>{AFF_JS}{ga}
-</head><body{" class=has-sticky" if stick else ""}>{SPRITE}<header id="hd"><div class="wrap"><div class="top"><a class="logo" href="/"><i>{LOGO_HD}</i><span>Voucher Highlands<small>{f"Chờ hạn mới tháng {NEXT_M}" if HET else "Mã còn dùng được hôm nay"}</small></span></a><span class="hact"><a class="cta" href="/#ma" data-src="top-cta">{use("i-tk")}Lấy mã</a><button type="button" class="mbtn" aria-label="Mở menu" aria-controls="mnav" aria-expanded="false"><i></i><i></i><i></i></button></span></div><nav aria-label="Menu chính">{nav}</nav></div></header>{drawer}
+</head><body{" class=has-sticky" if stick else ""}>{SPRITE}<header id="hd"><div class="wrap"><div class="top"><a class="logo" href="/"><i>{LOGO_HD}</i><span>Voucher Highlands<small>{f"Chờ hạn mới tháng {NEXT_M}" if HET else "Mã còn dùng được hôm nay"}</small></span></a><span class="hact"><a class="cta" href="/#ma" data-src="top-cta">{use("i-tk")}Lấy mã</a><button type="button" class="mbtn" aria-label="Mở menu" aria-controls="mnav" aria-expanded="false"><i></i><i></i><i></i></button></span></div><nav aria-label="Menu chính">{nav}</nav></div></header>{thong_bao()}{drawer}
 <script>(function(){{var h=document.getElementById("hd"),t=0;function f(){{h.classList.toggle("sc",scrollY>24)}}addEventListener("scroll",function(){{if(!t){{t=1;requestAnimationFrame(function(){{f();t=0}})}}}},{{passive:true}});f();var a=h.querySelector("nav a.on");if(a&&a.scrollIntoView)a.parentNode.scrollLeft=a.offsetLeft-16;
 var m=document.getElementById("mnav"),b=h.querySelector(".mbtn");function sh(o){{m.hidden=!o;b.setAttribute("aria-expanded",o);document.documentElement.classList.toggle("lock",o);if(o)m.querySelector(".mnav-x").focus()}}
 b.addEventListener("click",function(){{sh(m.hidden)}});m.addEventListener("click",function(e){{if(e.target===m||e.target.closest(".mnav-x"))sh(false)}});
