@@ -387,6 +387,10 @@ def thong_bao():
     t = D.get("thong_bao")
     if not t:
         return ""
+    # Hết lễ (hôm nay từ 00:00 giờ VN đã qua het_ms) thì không ghi khung vào HTML nữa.
+    dd, mm, yy = (int(x) for x in D["today"].split("/"))
+    if int(datetime.datetime(yy, mm, dd, tzinfo=datetime.timezone(datetime.timedelta(hours=7))).timestamp() * 1000) >= int(t["het_ms"]):
+        return ""
     return (f'<div id="nghi-le" class="nle" role="note" hidden><div class="wrap">{t["chu"]}</div></div>'
             f'<script>if(Date.now()<{int(t["het_ms"])})document.getElementById("nghi-le").hidden=false</script>')
 
